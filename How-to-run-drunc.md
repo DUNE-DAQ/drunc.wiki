@@ -2,19 +2,20 @@ You need to set up `dunedaq` with a relatively new nightly (post v4.1.0) to get 
 Following the instructions here is a good way to do that: https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-an-FD-development-software-area
 
 
-Then, you need to check out:
- - `druncschema` (`develop` branch)
+Then, you need to check out in `sourcecode`:
+ - `druncschema` (`74bb9553cb2a2c6c970777146921ffb1f8130190` commit)
  - `daq-cmake` (`plasorak/grpc-codegen` branch)
 
-Do one more round to `dbt-build` and `dbt-workarea-env`.
-
-Then, check out this package `drunc` (_not_ in the `sourcecode` area):
+Then (not from inside the `sourcecode` directory):
 ```bash
-git@github.com:DUNE-DAQ/drunc.git
+git clone git@github.com:DUNE-DAQ/drunc.git
 cd drunc
 pip install -e .
 cd ..
+dbt-workarea-env
+dbt-build
 ```
+
 
 You will then need to open another terminal and source `env.sh` in your working directory (this will setup `drunc` in that terminal too).
 
