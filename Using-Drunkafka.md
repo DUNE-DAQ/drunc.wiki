@@ -16,6 +16,16 @@ dbt-workarea-env
 dbt-build
 ```
 
+You will need another terminal window which starts `kafka`:
+```bash
+git clone git@github.com:DUNE-DAQ/pocket.git
+cd pocket
+SERVICES=opmon make setup.local
+eval $(make env)
+# wait for a good few minutes... during which you can execute:
+kubectl get pod -A -w
+```
+Once everything is in "Running state", you can continue.
 
 You will then need to open another terminal and source `env.sh` in your working directory (this will setup `drunc` in that terminal too).
 
