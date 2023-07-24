@@ -8,7 +8,7 @@ Then, you need to check out in `sourcecode`:
 
 Then (not from inside the `sourcecode` directory):
 ```bash
-git clone git@github.com:DUNE-DAQ/drunc.git
+git clone git@github.com:DUNE-DAQ/drunc.git -b plasorak/kafka-broadcast
 cd drunc
 pip install -e .
 cd ..
