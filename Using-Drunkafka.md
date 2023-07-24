@@ -18,6 +18,7 @@ dbt-build
 
 You will need another terminal window which starts `kafka`:
 ```bash
+unset KUBECONFIG
 git clone git@github.com:DUNE-DAQ/pocket.git
 cd pocket
 SERVICES=opmon make setup.local
