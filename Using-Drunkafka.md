@@ -26,6 +26,10 @@ eval $(make env)
 kubectl get pod -A -w
 ```
 Once everything is in "Running state", you can continue.
+Note that when you are done, you should do:
+```bash
+make destroy.local
+```
 
 You will then need to open another terminal and source `env.sh` in your working directory (this will setup `drunc` in that terminal too).
 
