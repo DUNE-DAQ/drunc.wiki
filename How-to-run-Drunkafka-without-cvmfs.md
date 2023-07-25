@@ -23,7 +23,7 @@ Then, you need to check out `drunc` and `druncschema`:
 ```bash
 git clone git@github.com:DUNE-DAQ/druncschema
 cd druncschema 
-git checkout 2a361b1c045a9229025d51aaff3cd8efeff192cc
+git checkout **2a361b1c045a9229025d51aaff3cd8efeff192cc**
 ./generate_protos
 pip install -e .
 cd ..
@@ -54,9 +54,11 @@ drunc-process-manager-shell drunc/data/process-manager.json
 
 # Stopping Kafka
 
-Note that when you are done, you should do in the shell where you ran pocket:
+Note that when you are done, you can stop Kafka from the shell where you ran pocket by doing:
 
 ```bash
 make destroy.local
 ```
+
+Alternatively, you can head to your Docker client and stop the pocketdune container.
 
