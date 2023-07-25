@@ -29,8 +29,9 @@ source venv/bin/activate
 Then, you need to check out `drunc` and `druncschema`:
 ```bash
 git clone git@github.com:DUNE-DAQ/druncschema
-cd druncschema 
+cd druncschema
 git checkout **2a361b1c045a9229025d51aaff3cd8efeff192cc**
+pip install -r requirements.txt
 ./generate_protos
 pip install -e .
 cd ..
