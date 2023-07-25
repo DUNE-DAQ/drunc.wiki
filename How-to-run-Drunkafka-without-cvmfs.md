@@ -17,6 +17,13 @@ After a couple of minutes, you should have access to the [K8s dashboard](http://
 
 Make sure the kafka pod is in "running" state before starting drunc.
 
+# Creating a python venv
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
 # Starting drunc
 
 Then, you need to check out `drunc` and `druncschema`:
