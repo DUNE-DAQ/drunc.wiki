@@ -4,7 +4,7 @@ Following the instructions here is a good way to do that: https://github.com/DUN
 
 Then, you need to check out in `sourcecode`:
  - `druncschema` (`2a361b1c045a9229025d51aaff3cd8efeff192cc ` commit)
- - `daq-cmake` (`plasorak/grpc-codegen` branch)
+ - `daq-cmake` (`74bb9553cb2a2c6c970777146921ffb1f8130190` commit)
 
 Then (not from inside the `sourcecode` directory):
 ```bash
