@@ -12,12 +12,13 @@ dbt-workarea-env
 
 # 2 packages needed
 cd sourcecode
-# This one uses gRPC 
+
 git clone git@github.com:DUNE-DAQ/druncschema -b plasorak/separate-grpc-proto
 cd druncschema
-# At some point these shenanigans will disappear...
+# We use Python to generate the gRPC protos, hence the command after
 pip install -r requirements.txt
 cd ..
+# Now use the pyGRPC to make
 git clone git@github.com:DUNE-DAQ/daq-cmake -b plasorak/grpc-codegen
 
 # rest is just DUNE-DAQ bread and butter
