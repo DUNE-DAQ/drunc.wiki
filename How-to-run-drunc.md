@@ -1,9 +1,19 @@
-Let's start with Kafka in pocket:
+Let's start with `Kafka` in `pocket`:
 ```bash
+# setup the web proxy if you are at NP04
+source ~np04daq/bin/web_proxy.sh
+
 git clone git@github.com:DUNE-DAQ/pocket.git
+
+#start up opmon, which starts Kafka
 SERVICES=opmon make setup.local
+
+# unsetup the web proxy if you are at NP04
+source ~np04daq/bin/web_proxy.sh -u
 ```
+
 You should confirm that Kafka is up before starting `drunc`. You can do that with:
+
 ```bash
 kubectl get pod -n kafka-kraft
 ```
