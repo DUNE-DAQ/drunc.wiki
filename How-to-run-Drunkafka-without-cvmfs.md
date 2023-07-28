@@ -11,11 +11,12 @@ SERVICES=opmon make setup.local
 eval $(make env)
 ```
 
-You should see that the pocket control plane is running in Docker.
+You should confirm that Kafka is up before starting `drunc`. You can do that with:
+```bash
+kubectl get pod -n kafka-kraft -w
+```
 
-After a couple of minutes, you should have access to the [K8s dashboard](http://localhost:31001/#/pod?namespace=kafka-kraft), where you will be able to check that Kafka has started.
-
-Make sure the kafka pod is in "running" state before starting drunc.
+And waiting that the `kafka-0` pod gets its `Running` status (`ctrl-c` when that is the case).
 
 # Creating a python venv
 
