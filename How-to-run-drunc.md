@@ -1,10 +1,29 @@
-You need to set up `dunedaq` with a relatively new nightly (post v4.1.0) to get the protobuf schema file generation.
-Following the instructions here is a good way to do that: https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-an-FD-development-software-area
+You need to set up `dunedaq` with a relatively new nightly (post v4.1.0):
+```bash
 
+source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
+setup_dbt latest
 
-Then, you need to check out in `sourcecode`:
- - `druncschema` (`2a361b1c045a9229025d51aaff3cd8efeff192cc ` commit)
- - `daq-cmake` (`74bb9553cb2a2c6c970777146921ffb1f8130190` commit)
+# /!\ Note the -s in the next command:
+dbt-create -c -s -n <some nightly> <some directory>
+
+cd <some directory>
+
+# install gRPC in the spack env
+spack install --reuse grpc@1.48.2%gcc@12.1.0  arch=linux-scientific7-broadwell
+spack load grpc
+
+# 2 packages needed
+cd sourcecode
+# This one uses gRPC 
+git clone git@github.com:DUNE-DAQ/daq-cmake -b plasorak/grpc-codegen
+git clone git@github.com:DUNE-DAQ/druncschema -b plasorak/separate-grpc-proto
+
+# rest is just DUNE-DAQ bread and butter
+cd ../
+dbt-workarea-env
+dbt-build
+```
 
 Then (not from inside the `sourcecode` directory):
 ```bash
