@@ -18,7 +18,7 @@ cd druncschema
 # We use Python to generate the gRPC protos, hence the command after
 pip install -r requirements.txt
 cd ..
-# Now use the pyGRPC to make
+# Now we use pyGRPC to build
 git clone git@github.com:DUNE-DAQ/daq-cmake -b plasorak/grpc-codegen
 
 # rest is just DUNE-DAQ bread and butter
@@ -33,8 +33,6 @@ git clone git@github.com:DUNE-DAQ/drunc.git
 cd drunc
 pip install -e .
 cd ..
-dbt-workarea-env
-dbt-build
 ```
 
 
@@ -42,12 +40,12 @@ You will then need to open another terminal and source `env.sh` in your working 
 
 Finally, in terminal 1:
 ```bash
-drunc-process-manager drunc/data/process-manager.json
+drunc-process-manager <drunc>/data/process-manager.json
 ```
 
 And, in terminal 2:
 ```bash
-drunc-process-manager-shell drunc/data/process-manager.json
+drunc-process-manager-shell <drunc>/data/process-manager.json
 > boot --conf-type drunc drunc/data/controller-boot-one.json
 # This last command should start 1 controller and 2 DAQ applications
 # From there, you can:
