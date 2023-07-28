@@ -1,4 +1,16 @@
-You need to set up `dunedaq` with a relatively new nightly (post v4.1.0):
+Let's start with Kafka in pocket:
+```bash
+git clone git@github.com:DUNE-DAQ/pocket.git
+SERVICES=opmon make setup.local
+```
+You should confirm that Kafka is up before starting `drunc`. You can do that with:
+```bash
+kubectl get pod -n kafka-kraft
+```
+And making sure that it the `kafka-0` pod is `Running`.
+
+
+Next, you need to set up `dunedaq` with a relatively new nightly (post v4.1.0):
 ```bash
 
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
