@@ -15,9 +15,9 @@ source ~np04daq/bin/web_proxy.sh -u
 You should confirm that Kafka is up before starting `drunc`. You can do that with:
 
 ```bash
-kubectl get pod -n kafka-kraft
+kubectl get pod -n kafka-kraft -w
 ```
-And making sure that it the `kafka-0` pod is `Running`.
+And waiting that the `kafka-0` pod gets its `Running` status.
 
 
 Next, you need to set up `dunedaq` with a relatively new nightly (post v4.1.0):
