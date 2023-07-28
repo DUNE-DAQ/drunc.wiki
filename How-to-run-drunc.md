@@ -1,3 +1,5 @@
+# Starting Kafka
+
 Let's start with `Kafka` in `pocket`:
 ```bash
 # setup the web proxy if you are at NP04
@@ -8,6 +10,8 @@ git clone git@github.com:DUNE-DAQ/pocket.git
 #start up opmon, which starts Kafka
 SERVICES=opmon make setup.local
 
+eval $(make env)
+
 # unsetup the web proxy if you are at NP04
 source ~np04daq/bin/web_proxy.sh -u
 ```
@@ -17,8 +21,9 @@ You should confirm that Kafka is up before starting `drunc`. You can do that wit
 ```bash
 kubectl get pod -n kafka-kraft -w
 ```
-And waiting that the `kafka-0` pod gets its `Running` status.
+And waiting that the `kafka-0` pod gets its `Running` status (`ctrl-c` when that is the case).
 
+# Seting up DUNE-DAQ and drunc
 
 Next, you need to set up `dunedaq` with a relatively new nightly (post v4.1.0):
 ```bash
@@ -57,6 +62,7 @@ pip install -e .
 cd ..
 ```
 
+# Running drunc process manager
 
 You will then need to open another terminal and source `env.sh` in your working directory (this will setup `drunc` in that terminal too).
 
@@ -77,4 +83,11 @@ drunc-process-manager-shell <drunc>/data/process-manager.json
 > flush # to remove the dead processes from the ps list
 ```
 
+# Stopping Kafka
+
+Note that when you are done, you can stop Kafka from the shell where you ran pocket by doing:
+
+```bash
+make destroy.local
+```
 
