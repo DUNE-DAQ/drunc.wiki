@@ -10,10 +10,6 @@ dbt-create -c -s -n <some nightly> <some directory>
 cd <some directory>
 dbt-workarea-env
 
-# install gRPC in the spack env
-spack install --reuse grpc@1.48.2%gcc@12.1.0  arch=linux-scientific7-broadwell
-spack load grpc
-
 # 2 packages needed
 cd sourcecode
 # This one uses gRPC 
