@@ -7,10 +7,14 @@ source ~np04daq/bin/web_proxy.sh
 
 git clone git@github.com:DUNE-DAQ/pocket.git
 
+cd pocket
+
 #start up opmon, which starts Kafka
 SERVICES=opmon make setup.local
 
 eval $(make env)
+
+cd ../
 
 # unsetup the web proxy if you are at NP04
 source ~np04daq/bin/web_proxy.sh -u
@@ -42,7 +46,10 @@ cd sourcecode
 
 git clone git@github.com:DUNE-DAQ/druncschema -b plasorak/separate-grpc-proto
 cd druncschema
+
+
 # We use Python to generate the gRPC protos, hence the command after
+# (setup the web proxy first if you are at NP04)
 pip install -r requirements.txt
 cd ..
 # Now we use pyGRPC to build
@@ -58,8 +65,10 @@ Then (not from inside the `sourcecode` directory):
 ```bash
 git clone git@github.com:DUNE-DAQ/drunc.git
 cd drunc
+# (setup the web proxy first if you are at NP04)
 pip install -e .
 cd ..
+# (un-setup the web proxy if you are at NP04)
 ```
 
 # Running drunc process manager
@@ -68,13 +77,13 @@ You will then need to open another terminal and source `env.sh` in your working 
 
 Finally, in terminal 1:
 ```bash
-drunc-process-manager <drunc>/data/process-manager.json
+drunc-process-manager drunc/data/process-manager.json
 ```
 
 And, in terminal 2:
 ```bash
-drunc-process-manager-shell <drunc>/data/process-manager.json
-> boot --conf-type drunc drunc/data/controller-boot-one.json
+drunc-process-manager-shell drunc/data/process-manager.json
+> boot --conf-type drunc drunc/data/controller-boot-one.json my-session
 # This last command should start 1 controller and 2 DAQ applications
 # From there, you can:
 > ps # shows the process currently running
