@@ -29,13 +29,11 @@ source venv/bin/activate
 
 Then, you need to check out `drunc` and `druncschema`:
 ```bash
-git clone git@github.com:DUNE-DAQ/druncschema
+git clone git@github.com:DUNE-DAQ/druncschema -b feature/controller
 cd druncschema
-pip install -r requirements.txt
-./generate_protos
 pip install -e .
 cd ..
-git clone git@github.com:DUNE-DAQ/drunc
+git clone git@github.com:DUNE-DAQ/drunc -b feature/controller
 cd drunc
 pip install -e .
 cd ..
@@ -50,7 +48,7 @@ drunc-process-manager drunc/data/process-manager.json
 
 And, in terminal 2:
 ```bash
-drunc-process-manager-shell drunc/data/process-manager.json
+drunc-process-manager-shell localhost:10054
 > boot --conf-type drunc drunc/data/controller-boot-one.json
 # This last command should start 1 controller and 2 DAQ applications
 # From there, you can:
@@ -58,6 +56,20 @@ drunc-process-manager-shell drunc/data/process-manager.json
 > kill # kills the process that you specify (you need to use --name, --user, --uuid or --session to select the process you want to kill)
 > restart # to restart the process
 > flush # to remove the dead processes from the ps list
+```
+
+Now you have started 2 controllers
+
+# Controlling the topcontroller
+
+You will need yet another shell to do
+```bash
+drunc-controller-shell localhost:3600
+> ls
+> man --command fsm
+> man
+> fsm conf some_int 123 some_str abc
+...
 ```
 
 # Stopping Kafka
