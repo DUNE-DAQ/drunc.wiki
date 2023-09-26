@@ -29,11 +29,11 @@ source venv/bin/activate
 
 Then, you need to check out `drunc` and `druncschema`:
 ```bash
-git clone git@github.com:DUNE-DAQ/druncschema -b feature/controller
+git clone git@github.com:DUNE-DAQ/druncschema
 cd druncschema
 pip install -e .
 cd ..
-git clone git@github.com:DUNE-DAQ/drunc -b feature/controller
+git clone git@github.com:DUNE-DAQ/drunc
 cd drunc
 pip install -e .
 cd ..
