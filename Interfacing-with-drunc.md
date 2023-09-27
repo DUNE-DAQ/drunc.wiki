@@ -55,33 +55,43 @@ message PlainText {
 ```
 
 # Self-description
+Right now all the drunc servers implement a `describe` RPC. They return a `Description` object of the format:
 
-Drunc controllers and the process manager have the ability to self-describe themselves. A `describe` RPC call can be made to the endpoint, and it should respond with a message of the format [Description](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/request_response.proto#L27). This message contains a list of [Commands](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/request_response.proto#L19) which can be sent to the endpoint.
-
-# Controller
-
-## Describing the controller's FSM
-The Controller's FSM is a bit of a weird one, you can ask the controller to `describe_fsm`. The controller will answer with data of the format [FSMCommandsDescription](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L74). This message will contain a list of [FSMCommandDescription](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L65). These commands can contain a list of [Arguments](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L46) that need to be specified for some transitions.
-
-## FSM commands
-FSM commands can be sent to the controller by using the RPC endpoint `execute_fsm_command`, by setting the `data` in the request to be and [FSMCommand](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L24). The command specifies:
 ```
-message FSMCommand{
-  string command_name = 1;
-  map<string, google.protobuf.Any> arguments = 2;
-  repeated string children_nodes = 3;
-  optional string data = 4;
+message Description {
+  string type = 1;
+  string name = 2;
+  optional string session = 3;
+  repeated CommandDescription commands = 4;
+  optional google.protobuf.Any broadcast = 5;
 }
 ```
- - `command_name` (1) is the usual `conf`, `start`, `drain_dataflow` etc.
- - `arguments` (2) are a map of argument names to values. These are defined by the FSM interfaces, and the list is accessible by doing `describe_fsm`.
- - `children_nodes` (3) is a list of children on which to execute the FSM command. If nothing is specified, the controller the command on all the children.
- - `data` (4) is a JSON string that is produced by the controller's FSM interfaces, and used to communicate between controllers. The user should not fill this out manually.
+ - `type` can be `process_manager` or `controller` right now it is a string.
+ - `name` is the name of the server.
+ - `session` is the (optional) session name.
+ - `commands` is a vector of acceptable commands to send to the endpoint.
+ - `broadcast` is a description of the broadcast service.
 
-## Status call
+`CommandDescription` is used to describe all the commands, it has the following format:
+```
+message CommandDescription {
+  string name = 1;
+  repeated string data_type = 2;
+  string help = 3;
+  string return_type = 4;
+}
+```
+ - `name` is the name of the RPC
+ - `data_type` is the format of the data that is expected inside the [`Request`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/request_response.proto#L8)'s data. This data is encoded in an `Any` format and decoded prior to command execution
+ - `help` is a string providing help
+ - `return_type` is the format of the data that should be expected inside the [`Response`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/request_response.proto#L13) if the command execution was successful.
 
-The `get_status` or `get_children_status` call can be issued at any point, the controller will return a [Status](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L83) message or a list of statuses for each of the children. There is no way to get status deeper than one of a direct child.
-
-## Include/Exclude
-
-Excluded nodes won't be passed FSM commands. This command will apply to the controller and all its descendants.
+For broadcasting, there are right now only one that the `describe` command can answer, with a description of the Kafka service that is used to broadcast the log messages:
+```
+message KafkaBroadcastHandlerConfiguration{
+  string kafka_address = 1;
+  string topic = 2;
+}
+```
+ - `kafka_address` is a bootstrap server
+ - `topic` is the Kafka topic on which this service is logging.
