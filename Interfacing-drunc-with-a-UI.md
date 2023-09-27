@@ -1,5 +1,25 @@
-# Authorisation/Authentication
-Any command to drunc sent over `gRPC` has the format described [here](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/request_response.proto#L8). This means that you will need to have a token and a user name for each command.
+# Command structure
+Any command sent to `drunc` has the same basic structure:
+```
+message Request {
+  Token token = 1;
+  optional google.protobuf.Any data = 2;
+}
+
+message Response {
+  Token token = 1;
+  optional google.protobuf.Any data = 2;
+}
+```
+
+## `Token`s
+Have the following form:
+```
+message Token {
+  string token = 1;
+  string user_name = 2;
+}
+```
 
 Right now, this token can be anything, simply because the authorisation/authentication facilities are not integrated into `drunc`. In the future, this is likely going to be an SSO token from CERN or FNAL (or nothing, if you are not running at these places or do not want to have authorisation/authentication).
 
