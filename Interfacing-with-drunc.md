@@ -23,11 +23,36 @@ message Token {
 
 Right now, this token can be anything, simply because the authorisation/authentication facilities are not integrated into `drunc`. In the future, this is likely going to be an SSO token from CERN or FNAL (or nothing, if you are not running at these places or do not want to have authorisation/authentication).
 
-# Command structure
+## Command data
 
-The command structure is described [here](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/request_response.proto#L8). The payload is a `google.protobuf.Any`, and it's not a required field.
+The payload is a `google.protobuf.Any`, and it's not a required field. This does not mean that there is no structure for the payload, in fact, the payload is dictated by schemas, but it should be packaged inside the data field of the `Request` to this format.
 
-Every time you send a command, `drunc` tries to execute it, and returns data and the sender's token (maybe we don't need the sender's token?). The format of the answers is [here](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/request_response.proto#L13). It can happen that no data is returned. If the command fails, the RPC is interrupted, and no data is returned. Sometimes, you may be able to format the error into human-readable text or stack by following the logic in [here](https://github.com/DUNE-DAQ/drunc/blob/55f0498f7732265ee808799a405962155f8ca2bc/src/drunc/controller/utils.py#L48-L58). The `Stacktrace` and `PlainText` message are defined [here](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/generic.proto).
+Similarly, the endpoint can answer (or not) with data, packaged inside an `Any` message.
+
+## Command execution
+
+Every time you send a command, `drunc` will check that you are allowed to execute the command, unpack the data to what the appropriate format and try to execute it. If all these steps are successful you should get a response with the format above, eventually data and the sender's token (PL: maybe we don't need the sender's token?). If any of the steps above fails, the RPC is interrupted, and no data is returned. Sometimes, you may be able to format the error into human-readable text or stack by carefully examining the exception that was thrown (on the client side). The logic in [here](https://github.com/DUNE-DAQ/drunc/blob/55f0498f7732265ee808799a405962155f8ca2bc/src/drunc/controller/utils.py#L48-L58) does this.
+Right now interruption can lead to a `Stacktrace` or `PlainText` messages.
+
+The `Stacktrace` message has the format:
+```
+message ExceptionNotification {
+  message StackLine{
+    string line_text = 1;
+    string line_number = 2;
+    string file = 3;
+  };
+  string error_text = 1;
+  repeated StackLine stack_trace = 2;
+}
+```
+
+and the `PlainText` is simply:
+```
+message PlainText {
+  string text = 1;
+}
+```
 
 # Self-description
 
