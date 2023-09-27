@@ -1,5 +1,21 @@
 # Controller
+```
+service Controller {
+  rpc ls                         (Request) returns (Response) {}
+  rpc describe                   (Request) returns (Response) {}
+  rpc get_children_status        (Request) returns (Response) {}
+  rpc get_status                 (Request) returns (Response) {}
 
+  rpc describe_fsm               (Request) returns (Response) {}
+  rpc execute_fsm_command        (Request) returns (Response) {}
+  rpc include                    (Request) returns (Response) {}
+  rpc exclude                    (Request) returns (Response) {}
+
+  rpc take_control               (Request) returns (Response) {}
+  rpc surrender_control          (Request) returns (Response) {}
+  rpc who_is_in_charge           (Request) returns (Response) {}
+}
+```
 ## Describing the controller's FSM
 The Controller's FSM is a bit of a weird one, you can ask the controller to `describe_fsm`. The controller will answer with data of the format [FSMCommandsDescription](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L74). This message will contain a list of [FSMCommandDescription](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L65). These commands can contain a list of [Arguments](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L46) that need to be specified for some transitions.
 
