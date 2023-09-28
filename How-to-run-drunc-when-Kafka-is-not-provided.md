@@ -27,7 +27,7 @@ For the process manager, it's very simple: in the file [drunc/data/process_manag
 
 If you are just running controllers off of `drunc/data` (for example, you have booted them with [`controller-boot-many.json`](https://github.com/DUNE-DAQ/drunc/blob/develop/data/controller-boot-many.json)), it's also quite simple: the files [topcontroller](https://github.com/DUNE-DAQ/drunc/blob/develop/data/topcontroller-conf.json), [controller0](https://github.com/DUNE-DAQ/drunc/blob/develop/data/controller0-conf.json) also contain a `kafka_address` entry, which you can modify.
 
-If you intend to start DAQ applications with `pm > boot daqconf`, you actually need to modify the code (I know... that's bad, but that may change soon): head to `drunc/src/drunc/process_manager/[process_manager_driver.py](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/process_manager/process_manager_driver.py)` and modify the line 69 to point towards the Kafka you need. You will then need to `pip install .` again.
+If you intend to start DAQ applications with `pm > boot daqconf`, you actually need to modify the code (I know... that's bad, but that may change soon): head to [`drunc/src/drunc/process_manager/process_manager_driver.py`](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/process_manager/process_manager_driver.py) and modify the line 69 to point towards the Kafka you need. You will then need to `pip install .` again.
 
 # Stopping kafka
 Go back to your pocket directory and do
