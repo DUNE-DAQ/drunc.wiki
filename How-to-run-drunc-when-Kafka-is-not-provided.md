@@ -21,7 +21,7 @@ kafka-0   1/1     Running   0          28d
 Make sure that the status is "Running" before starting `drunc`. You can `ctrl-c` this command when that is the case.
 
 # Modify drunc configuration to point to your Kafka
-You can now follow [these instructions](https://github.com/DUNE-DAQ/drunc/wiki/How-to-run-drunc-at-EHN1). You may need to change a bit the configuration (or even code!) after you have checked out `drunc`.
+You can now follow [these instructions](https://github.com/DUNE-DAQ/drunc/wiki/How-to-run-drunc-at-EHN1). You will need to change a bit the configuration (or even code!) after you have cloned `drunc` according to the instructions below.
 
 For the process manager, it's very simple: in the file [drunc/data/process_manager_pocket.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-pocket.json), make sure that the `kafka_address` is pointing to the correct place.
 
@@ -29,7 +29,7 @@ If you are just running controllers off of `drunc/data` (for example, you have b
 
 If you intend to start DAQ applications with `pm > boot daqconf`, you actually need to modify the code (I know... that's bad, but that may change soon): head to [`drunc/src/drunc/process_manager/process_manager_driver.py`](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/process_manager/process_manager_driver.py) and modify the line 69 to point towards the Kafka you need. You will then need to `pip install .` again.
 
-# Stopping kafka
+# Stopping Kafka
 Go back to your pocket directory and do
 ```bash
 make destroy.local
