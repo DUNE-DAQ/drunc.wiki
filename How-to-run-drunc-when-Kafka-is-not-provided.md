@@ -4,6 +4,7 @@ This is relatively easy with [pocket](https://github.com/DUNE-DAQ/pocket), but y
 
 # Setting up Kafka with pocket
 Here are the steps you need to follow:
+
  0. Make sure docker works: `docker run hello-world`. It should say "Hello from Docker!"
  1. Clone pocket: `git clone https://github.com/DUNE-DAQ/pocket`
  2. Start the monitoring facilities:
