@@ -1,4 +1,4 @@
-[This page](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-drunc-with-a-UI) provides an entry point to the way the drunc server should be interfaced.
+[This page](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc) provides an entry point to the way the drunc server should be interfaced.
 
 This document refers to the Process manager in particular. Its proto file can be found [here](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/process_manager.proto)
 
