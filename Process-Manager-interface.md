@@ -189,7 +189,7 @@ message ProcessInstanceList{
 Each RPC call is described here.
 
 ## describe
-... is already described in [here](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-drunc-with-a-UI).
+... is already described in [here](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc).
 
 ## boot
 Is used to boot processes. No resolution whatsoever is done for the executable arguments, they need to be formatted correctly by the client.
