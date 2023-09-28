@@ -50,7 +50,7 @@ message ExceptionNotification {
 ```
 
 ## LogRequest
-This message is used to request logs from processes. It uses a `query` ([ProcessQuery]()) to figure out which process to get the logs from. The `how_far` integer is the number of lines the user wants back. 
+This message is used to request logs from processes. It uses a `query` ([ProcessQuery](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processuuid)) to figure out which process to get the logs from. The `how_far` integer is the number of lines the user wants back. 
 
 ```
 message LogRequest {
@@ -60,7 +60,7 @@ message LogRequest {
 ```
 
 ## LogLine
-This is a line from the logs. `uuid` is the process unique identifier ([ProcessUUID]()), and `line` is the text of the log.
+This is a line from the logs. `uuid` is the process unique identifier ([ProcessUUID](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processuuid)), and `line` is the text of the log.
 
 ```
 message LogLine {
@@ -79,6 +79,11 @@ message ProcessUUID {
 ```
 
 ## ProcessMetadata
+This message encodes all the metadata used for a process. In theory, this is not strictly needed by the process to be executed, but I realise there is a `user` field here, which does not fall in that category... Oh well.
+ - `uuid` is the process unique identifier ([ProcessUUID](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processuuid))
+ - `user` is the user who started the process
+ - `session` is the DAQ session that is associated with this process. There may be some processes that are not associated with any session (or associated with all the sessions?) hence this is an optional field.
+ - `name` is a "friendly name" that can be used to query the process (for example in a [ProcessQuery]())
 
 ```
 message ProcessMetadata {
@@ -89,29 +94,63 @@ message ProcessMetadata {
 }
 ```
 
+## ProcessQuery
+This message can be used to query the processes run by the process manager. ProcessQuery can correspond to one or more processes (or even zero). Generally, an `OR` is formed between all the field by the process manager to get the corresponding processes.
+ - `uuids` is a vector of [ProcessUUID](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processuuid) to directly get process by UUIDs.
+ - `names` is a vector of processes friendly names.
+ - `user` is the user
+ - `session`: the session associated with the process.
+
+```
 message ProcessQuery {
   repeated ProcessUUID uuids = 1;
   repeated string names = 2;
   string user = 3;
   string session = 4;
 }
+```
 
+## ProcessDescription
+A ProcessDescription carries all the information necessary to start a process on any host. It uses two sub-message types, the StringList and ExecAndArgs. The fields mean:
+ - `metadata`: to carry the [ProcessMetadata]() of the process
+ - `env`: this is a key: value map (string to string) that stores the environment variables that need to be set for the process to run.
+ - `executable_and_arguments` is a vector of executable and argument in the [ExecAndArgs]() format. Multiple executables can be specified and executed sequentially.
+ - `process_execution_directory` (new after 27th Sept 2023) is the place where the process should be executed.
+ - `process_logs_path` (new after 27th Sept 2023) is the place where the log will be stored.
+
+```
 message ProcessDescription {
-  message StringList {
-    repeated string values = 1;
-  };
-  message ExecAndArgs{
-    string exec = 1;
-    repeated string args = 2;
-  };
+  // omitting subtypes
   ProcessMetadata metadata = 1;
   map<string,string> env = 2;
   repeated ExecAndArgs executable_and_arguments = 3;
   string process_execution_directory = 4;
   string process_logs_path = 5;
-  // map<string,string> runtime_environment = 4;
 }
+```
 
+### StringList
+... is an unused vector of string. This should be deleted/ignored.
+
+### ExecAndArgs
+This message represents an executable and its arguments.
+
+```
+message ExecAndArgs{
+  string exec = 1;
+  repeated string args = 2;
+};
+```
+
+## ProcessInstance
+This message carries the description of a running process, and, eventually, the exit code.
+ - `process_description` carries the [ProcessDescription]() of the process, hence information like which executable, arguments, environment, etc. 
+ - `process_restriction` carries information about the host on which the process is running (well, really just the name of the host for now).
+ - `status_code` is a very simple enum that show if a process is running or not (0: Running, 1: Dead).
+ - `return_code` is the return code of the process.
+ - `uuid` is the process unique identifier [ProcessUUID](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processuuid)
+
+```
 message ProcessInstance {
   ProcessDescription process_description = 1;
   ProcessRestriction process_restriction = 2;
@@ -123,15 +162,28 @@ message ProcessInstance {
   int32 return_code = 4;
   ProcessUUID uuid = 5;
 }
+```
 
-  message BootRequest {
-    ProcessDescription process_description = 1;
-    ProcessRestriction process_restriction = 2;
-  }
+## BootRequest
+Describes requests to start a process.
+ - `process_description` is used to start the process, it uses the [ProcessDescription](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processdescription) format.
+ - `process_restriction` is used to choose the host on which the process will run. This follows the [ProcessRestriction](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processrestriction).
 
-  message ProcessInstanceList{
-    repeated ProcessInstance values = 1;
-  }
+```
+message BootRequest {
+  ProcessDescription process_description = 1;
+  ProcessRestriction process_restriction = 2;
+}
+```
+
+## ProcessInstanceList
+A list of [ProcessInstance](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processinstance).
+
+```
+message ProcessInstanceList{
+  repeated ProcessInstance values = 1;
+}
+
 
 # Endpoints
 ## `describe`
