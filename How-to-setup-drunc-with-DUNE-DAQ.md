@@ -28,5 +28,7 @@ cd drunc
 pip install .
 ```
 
+If you are not running at CERN, you need to setup a Kafka instance and do a bit of modifications to the configurations, see how to do that [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-when-Kafka-is-not-provided)
+
 Now head to [the running instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc) to start `drunc`.
 
