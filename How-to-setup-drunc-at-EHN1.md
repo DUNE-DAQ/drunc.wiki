@@ -1,4 +1,4 @@
-You need to set up `dunedaq` with a relatively new nightly (post v4.1.0), you can follow the instructions [here](https://github.com/DUNE-DAQ/daqconf/wiki) or loosely follow the following:
+You need to set up `dunedaq` with a relatively new nightly (post v4.1.0), you can use the instructions [here](https://github.com/DUNE-DAQ/daqconf/wiki) or loosely follow these:
 ```bash
 
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
