@@ -1,7 +1,6 @@
 # Running drunc
 
-You will need at least  **3** terminal windows open, and source the `env.sh` in all three of them.
-
+You will need at least  **3** terminal windows open, and have `drunc` setup in all three of them (either by sourcing the same `env.sh` if you are using a DAQ dev area, or by sourcing the `venv/bin/activate` if you are not).
 
 ## Shell #1 Process Manager
 This shell will be used to run the process manager, which is simply:
@@ -13,7 +12,8 @@ ProcessManager was started on 0.0.0.0:10054
 This means that the process manager was started, and expects command on that host/port. If you want to change the port, you can go and edit `drunc/data/process-manager.json`, you can find it under "command_address". When you want to quit it, you can `ctrl-c` (not now though!)
 
 ## Shell #2 Process Manager CLI
-If you do not have access to a DUNE-DAQ environment, jump to [these alternative instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc#shell-2-process-manager-cli-only-controllers)
+If you do not have access to a DUNE-DAQ environment, jump to [these alternative instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc#shell-2-process-manager-cli-only-controllers).
+
 This shell will be the process manager CLI. For this example, let us start a simple DAQ setup. You will need to generate a configuration:
  - create a `conf.json` file with:
 ```json
@@ -128,7 +128,21 @@ pm > kill --name trigger
 There are many more functionalities to the shell, head over to the [process manager CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager-CLI) to see how to interact with it.
 
 ## Shell #2 Process Manager CLI (only controllers)
-placeholder
+This shell will be the process manager CLI. In this example, we will start 2 controllers, one will be controlling the other.
+```bash
+drunc-process-manager-shell np04-srv-019:10054 # make sure this is the correct address
+pm > boot drunc drunc/data/controller-boot-many.json plasorak
+<snip>
+pm > ps
+                                        Processes running
+┏━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┓
+┃ session  ┃ user     ┃ friendly name ┃ uuid                                 ┃ alive ┃ exit-code ┃
+┡━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━┩
+│ plasorak │ plasorak │ topcontroller │ fd74e6da-b449-486f-952f-72b77c4b91bf │ True  │ 0         │
+│ plasorak │ plasorak │ controller0   │ 91e4135c-0c3c-40ca-84aa-590cc3b21133 │ True  │ 0         │
+└──────────┴──────────┴───────────────┴──────────────────────────────────────┴───────┴───────────┘
+```
+That's it you have started 2 controllers. You can now follow the instructions below, but of course, you will not record any data.
 
 
 ## Shell #3 Controller CLI
