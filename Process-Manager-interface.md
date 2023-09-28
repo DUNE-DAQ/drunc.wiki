@@ -183,24 +183,56 @@ A list of [ProcessInstance](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manag
 message ProcessInstanceList{
   repeated ProcessInstance values = 1;
 }
-
+```
 
 # Endpoints
-## `describe`
+Each RPC call is described here.
+
+## describe
 ... is already described in [here](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-drunc-with-a-UI).
 
-## `boot`
+## boot
+Is used to boot processes. No resolution whatsoever is done for the executable arguments, they need to be formatted correctly by the client.
+ - input: [BootRequest](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#bootrequest)
+ - output: [ProcessInstanceList](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processinstancelist) of all the process started
+ - interrupts/exceptions:
+   - `allowed_hosts` is empty
 
+For the SSH process manager, the `allowed_host_types` are not allowed in the [ProcessRestriction](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processrestriction). The process manager will try each host listed in the `allowed_hosts` until it one leads to successful execution of the process (which can itself fail).
 
-```
-  rpc describe(Request) returns (Response) {}
-  rpc boot   (Request) returns (Response) {}
-  rpc restart(Request) returns (Response) {}
-  rpc kill   (Request) returns (Response) {}
-  rpc flush   (Request) returns (Response) {}
-  rpc ps     (Request) returns (Response) {}
-  rpc logs   (Request) returns (stream Response) {}
-```
+## restart
+Restart one (and only one) process. If the process is running, it will be killed and restarted. If the process is already dead, it simply boots it.
+ - input: [ProcessQuery](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processquery)
+ - output: [ProcessInstanceList](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processinstancelist) containing the one process that was started (should be `ProcessInstance` instead).
+ - interrupts/exceptions:
+   - The input process query leads to more than one processes, or zero process.
 
-Each RPC call is described here.
+## kill
+Kill one or more processes.
+ - input: [ProcessQuery](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processquery)
+ - output: [ProcessInstanceList](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processinstancelist) containing the processes that were killed.
+ - interrupts/exceptions:
+   - None known.
+
+## flush
+Remove the **dead** processes from the process manager. One cannot restart processes that have been flushed, and they will not appear in the [ps](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#ps).
+ - input: [ProcessQuery](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processquery)
+ - output: [ProcessInstanceList](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processinstancelist) containing the processes that were flushed.
+ - interrupts/exceptions:
+   - None known.
+
+## ps
+List the processes
+ - input: [ProcessQuery](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processquery)
+ - output: [ProcessInstanceList](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processinstancelist) containing the processes queried.
+ - interrupts/exceptions:
+   - None known.
+
+## logs
+Stream the logs from a specific process
+ - input: [LogRequest](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#logrequest)
+ - output (streamed): [LogLine](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#logline)
+ - interrupt/exceptions:
+   - The input process query leads to more than one processes, or zero process.
+
 
