@@ -1,6 +1,6 @@
 The idea here is that you will need to start Kafka yourself and modify the `drunc`'s configuration to point to your instance.
 
-This is relatively easy with [pocket](https://github.com/DUNE-DAQ/pocket), but you will need to have `docker` on your machine, and `CVMFS`. If you don't have `CVMFS` accessible, then you can try to follow [these instructions](https://github.com/DUNE-DAQ/drunc/wiki/How-to-run-drunc-without-CVMFS) first.
+This is relatively easy with [pocket](https://github.com/DUNE-DAQ/pocket), but you will need to have `docker` on your machine.
 
 # Setting up Kafka with pocket
 Here are the steps you need to follow:
