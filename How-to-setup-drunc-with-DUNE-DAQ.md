@@ -21,11 +21,12 @@ Next, you will need to `cd` the directory that I denoted `<some directory>` abov
 git clone git@github.com:DUNE-DAQ/druncschema
 cd druncschema
 pip install .
-
 cd ..
+
 git clone git@github.com:DUNE-DAQ/drunc
 cd drunc
 pip install .
+cd ..
 ```
 
 If you are not running at CERN, you need to set up a Kafka instance and do modifications to the configurations, see how to do that [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-when-Kafka-is-not-provided).
