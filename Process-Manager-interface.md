@@ -83,7 +83,7 @@ This message encodes all the metadata used for a process. In theory, this is not
  - `uuid` is the process unique identifier ([ProcessUUID](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processuuid))
  - `user` is the user who started the process
  - `session` is the DAQ session that is associated with this process. There may be some processes that are not associated with any session (or associated with all the sessions?) hence this is an optional field.
- - `name` is a "friendly name" that can be used to query the process (for example in a [ProcessQuery]())
+ - `name` is a "friendly name" that can be used to query the process (for example in a [ProcessQuery](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processquery))
 
 ```
 message ProcessMetadata {
@@ -112,9 +112,9 @@ message ProcessQuery {
 
 ## ProcessDescription
 A ProcessDescription carries all the information necessary to start a process on any host. It uses two sub-message types, the StringList and ExecAndArgs. The fields mean:
- - `metadata`: to carry the [ProcessMetadata]() of the process
+ - `metadata`: to carry the [ProcessMetadata](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processmetadata) of the process
  - `env`: this is a key: value map (string to string) that stores the environment variables that need to be set for the process to run.
- - `executable_and_arguments` is a vector of executable and argument in the [ExecAndArgs]() format. Multiple executables can be specified and executed sequentially.
+ - `executable_and_arguments` is a vector of executable and argument in the [ExecAndArgs](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#execandargs) format. Multiple executables can be specified and executed sequentially.
  - `process_execution_directory` (new after 27th Sept 2023) is the place where the process should be executed.
  - `process_logs_path` (new after 27th Sept 2023) is the place where the log will be stored.
 
@@ -144,7 +144,7 @@ message ExecAndArgs{
 
 ## ProcessInstance
 This message carries the description of a running process, and, eventually, the exit code.
- - `process_description` carries the [ProcessDescription]() of the process, hence information like which executable, arguments, environment, etc. 
+ - `process_description` carries the [ProcessDescription](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface#processdescription) of the process, hence information like which executable, arguments, environment, etc. 
  - `process_restriction` carries information about the host on which the process is running (well, really just the name of the host for now).
  - `status_code` is a very simple enum that show if a process is running or not (0: Running, 1: Dead).
  - `return_code` is the return code of the process.
