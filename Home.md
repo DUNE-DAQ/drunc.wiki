@@ -1,9 +1,8 @@
 Welcome to `drunc` wiki!
 
 If you are simply trying to run `drunc` you have several options for setting it up:
- - If you are at EHN1, see [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-at-EHN1).
- - You can use [these instructions](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-when-Kafka-is-not-provided) if you are on a site with only `CVMFS` (no central Kafka).
- - See [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-without-CVMFS) if you want to run `drunc` without `CVMFS`.
+ - If you are using a DUNE-DAQ environment, see [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-with-DUNE-DAQ).
+ - See [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-without-DUNE-DAQ) if you want to run `drunc` without and DUNE-DAQ.
  - If you want to run `drunc` in containers, [it's also possible](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-containers).
 
 Once the above is done, see [here](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
