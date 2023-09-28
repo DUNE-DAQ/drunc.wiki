@@ -28,3 +28,5 @@ cd drunc
 pip install .
 ```
 
+Now head to [the running instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc) to start `drunc`.
+
