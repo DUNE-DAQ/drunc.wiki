@@ -239,7 +239,7 @@ Several things to note:
  - The `describe` command describes the _endpoint_ **NOT** the shell. This means that there are some commands that are not directly available in the shell (for example `get_children_status`). However if you do `status` is the shell, you will get the children statuses because the shell call `get_children_status` under the hood.
  - The sequence commands (`start_run`, `shutdown` etc.) are not available (yet). This means if you `start` the run, you will need to manually `drain_dataflow`, `stop_trigger_sources` and `stop`.
 
-You can now head to the [controller cli documentation](https://github.com/DUNE-DAQ/drunc/wiki/Controller-CLI) for more information.
+You can now head to the [controller CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Controller-CLI) for more information.
 
 # Shutting down
 You can head to shell #1 and `ctrl-c`, it should kill every process it manages. If you want to be less brutal, head to shell #2 and `kill` your session first, you will be able to make sure that no process is running by doing `ps` after that.
