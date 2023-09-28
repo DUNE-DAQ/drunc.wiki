@@ -31,8 +31,10 @@ Similarly, the endpoint can answer (or not) with data, packaged inside an `Any` 
 
 ## Command execution
 
-Every time you send a command, `drunc` will check that you are allowed to execute the command, unpack the data to what the appropriate format and try to execute it. If all these steps are successful you should get a response with the format above, eventually data and the sender's token (PL: maybe we don't need the sender's token?). If any of the steps above fails, the RPC is interrupted, and no data is returned. Sometimes, you may be able to format the error into human-readable text or stack by carefully examining the exception that was thrown (on the client side). The logic in [here](https://github.com/DUNE-DAQ/drunc/blob/55f0498f7732265ee808799a405962155f8ca2bc/src/drunc/controller/utils.py#L48-L58) does this.
-Right now interruption can lead to a `Stacktrace` or `PlainText` messages.
+Every time you send a command, `drunc` will check that you are allowed to execute the command, unpack the data to what the appropriate format and try to execute it. If all these steps are successful you should get a response with the format above, data (optionally, if it makes sense) and the sender's token (PL: maybe we don't need the sender's token?).
+
+If any of the steps above fails, the RPC is interrupted, and no data is returned. Sometimes, you may be able to format the error into human-readable text or stack by carefully examining the exception that was thrown (on the client side). The logic in [here](https://github.com/DUNE-DAQ/drunc/blob/55f0498f7732265ee808799a405962155f8ca2bc/src/drunc/controller/utils.py#L23-L62) does this.
+Right now interruption can lead to a `Stacktrace` or `PlainText` message.
 
 The `Stacktrace` message has the format:
 ```
@@ -86,7 +88,7 @@ message CommandDescription {
  - `help` is a string providing help
  - `return_type` is the format of the data that should be expected inside the [`Response`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/request_response.proto#L13) if the command execution was successful.
 
-For broadcasting, there are right now only one that the `describe` command can answer, with a description of the Kafka service that is used to broadcast the log messages:
+For broadcasting, there are right now only one format that the `describe` command can fill, with a description of the Kafka service that is used to broadcast the log messages:
 ```
 message KafkaBroadcastHandlerConfiguration{
   string kafka_address = 1;
