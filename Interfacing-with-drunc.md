@@ -1,5 +1,9 @@
+# gRPC
+
+We use [Google's Remote Procedural Call](https://grpc.io/) to handle network calls between the client and server. 
+
 # Command structure
-Any command sent to `drunc` has the same basic structure:
+Any command sent to a `drunc` server has the same basic structure:
 ```
 message Request {
   Token token = 1;
@@ -29,12 +33,16 @@ The payload is a `google.protobuf.Any`, and it's not a required field. This does
 
 Similarly, the endpoint can answer (or not) with data, packaged inside an `Any` message.
 
-## Command execution
+# Command execution
 
-Every time you send a command, `drunc` will check that you are allowed to execute the command, unpack the data to what the appropriate format and try to execute it. If all these steps are successful you should get a response with the format above, data (optionally, if it makes sense) and the sender's token (PL: maybe we don't need the sender's token?).
+Every time you send a command, `drunc` will check that you are allowed to execute the command, unpack the data to the appropriate format and try to execute it. If all these steps are successful you should get a response with the format above, data (optionally, if it makes sense to return any) and the sender's token (PL: although maybe we don't need the sender's token?).
+
+You can send RPC from python, node, C++ [and many more](https://grpc.io/docs/).
+
+## Exception handling
 
 If any of the steps above fails, the RPC is interrupted, and no data is returned. Sometimes, you may be able to format the error into human-readable text or stack by carefully examining the exception that was thrown (on the client side). The logic in [here](https://github.com/DUNE-DAQ/drunc/blob/55f0498f7732265ee808799a405962155f8ca2bc/src/drunc/controller/utils.py#L23-L62) does this.
-Right now interruption can lead to a `Stacktrace` or `PlainText` message.
+Right now, RPC interruption can lead to a `Stacktrace` or `PlainText` message.
 
 The `Stacktrace` message has the format:
 ```
@@ -57,7 +65,7 @@ message PlainText {
 ```
 
 # Self-description
-Right now all the drunc servers implement a `describe` RPC. They return a `Description` object of the format:
+All the drunc servers implement a `describe` RPC. They return a `Description` object of the format:
 
 ```
 message Description {
@@ -88,7 +96,7 @@ message CommandDescription {
  - `help` is a string providing help
  - `return_type` is the format of the data that should be expected inside the [`Response`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/request_response.proto#L13) if the command execution was successful.
 
-For broadcasting, there are right now only one format that the `describe` command can fill, with a description of the Kafka service that is used to broadcast the log messages:
+For broadcasting, there is right now only one format that the `describe` command can fill, with a description of the Kafka service that is used to broadcast the log messages:
 ```
 message KafkaBroadcastHandlerConfiguration{
   string kafka_address = 1;
@@ -97,3 +105,5 @@ message KafkaBroadcastHandlerConfiguration{
 ```
  - `kafka_address` is a bootstrap server
  - `topic` is the Kafka topic on which this service is logging.
+
+More formats of broadcasting may be added in the future (potentially using [ERS's python binding](https://github.com/DUNE-DAQ/erskafka/tree/develop/python/erskafka)).
