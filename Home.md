@@ -1,9 +1,14 @@
 Welcome to `drunc` wiki!
 
-If you are simply trying to run `drunc` head [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-run-drunc-at-EHN1)
+If you are simply trying to run `drunc` you have several options:
+ - If you are at EHN1, see [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-run-drunc-at-EHN1).
+ - If you are on a site with only `CVMFS` (no Kafka), you can use these instructions.
+ - If you want to run `drunc` without `CVMFS`, see here.
 
-If are developing an interface to `drunc` head [here](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc) for some generic description then [here](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface) for a description of the Process Manager, and [here](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface) for the Controllers. Many more will come!
+If are developing a user interface to `drunc` head [here](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc) for some generic description of the drunc endpoints. Then, you can read [here](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface) for a description of the Process Manager, and [here](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface) for the Controllers. More will come!
 
-If you would like to dive deeper down, you're on your own for now, but fear not, it should come soon.
+If you would like to dive into the code structure, head here.
 
-If you would like to know what comes next, again, you will need to be a bit patient.
+If you would like to know what comes next, see the roadmap.
+
+For a list of strand of work that need to happen before `drunc` can use them, see this list.
