@@ -28,18 +28,15 @@ pip install .
 
 # Running drunc
 
-You will need at least  **three** terminal windows open.
+You will need at least  **three** terminal windows open, and source the `env.sh` in all three of them.
 
 
-
-You will then need to open another terminal and source `env.sh` in your working directory (this will setup `drunc` in that terminal too).
-
-Finally, in terminal 1:
+## Terminal 1
 ```bash
 drunc-process-manager drunc/data/process-manager.json
 ```
 
-And, in terminal 2:
+# Terminal 2
 ```bash
 drunc-process-manager-shell drunc/data/process-manager.json
 > boot --conf-type drunc drunc/data/controller-boot-one.json my-session
@@ -51,11 +48,4 @@ drunc-process-manager-shell drunc/data/process-manager.json
 > flush # to remove the dead processes from the ps list
 ```
 
-# Stopping Kafka
-
-Note that when you are done, you can stop Kafka from the shell where you ran pocket by doing:
-
-```bash
-make destroy.local
-```
-
+# Terminal 3
