@@ -22,7 +22,7 @@ kafka-0   1/1     Running   0          28d
 Make sure that the status is "Running" before starting `drunc`. You can `ctrl-c` this command when that is the case.
 
 # Modify drunc configuration to point to your Kafka
-You can now follow [these instructions](https://github.com/DUNE-DAQ/drunc/wiki/How-to-run-drunc-at-EHN1). You will need to change a bit the configuration (or even code!) after you have cloned `drunc` according to the instructions below.
+You can now follow [these instructions](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-at-EHN1). You will need to change a bit the configuration (or even code!) after you have cloned `drunc` according to the instructions below.
 
 For the process manager, it's very simple: in the file [drunc/data/process_manager_pocket.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-pocket.json), make sure that the `kafka_address` is pointing to the correct place.
 
