@@ -13,7 +13,7 @@ ProcessManager was started on 0.0.0.0:10054
 This means that the process manager was started, and expects command on that host/port. If you want to change the port, you can go and edit `drunc/data/process-manager.json`, you can find it under "command_address". When you want to quit it, you can `ctrl-c` (not now though!)
 
 ## Shell #2 Process Manager CLI
-If you do not have access to a DUNE-DAQ environment, head to [these alternative instructions]()
+If you do not have access to a DUNE-DAQ environment, jump to [these alternative instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc#shell-2-process-manager-cli-only-controllers)
 This shell will be the process manager CLI. For this example, let us start a simple DAQ setup. You will need to generate a configuration:
  - create a `conf.json` file with:
 ```json
