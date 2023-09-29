@@ -27,3 +27,6 @@ The controller should be able to exclude not only self but one or more of its ch
 # Process manager
 ## User management
 It's unclear whether this is possible with SSH, but it would be nice to be able to start processes as different users.
+
+## Services
+Again it is unclear what is the relation between drunc and generic DAQ services. I suspect we would need a _drunc_ way to start services and grab their logs, whether and how this needs to interact with `daq-kube/pocket` is still to be figured out.
