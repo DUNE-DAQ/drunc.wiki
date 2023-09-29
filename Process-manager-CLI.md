@@ -15,7 +15,8 @@ It takes the following arguments (in this order):
  - `conf_type`: this has to be either `daqconf`, `OKS` or `drunc`,
  - `boot_configuration`: the path where the configuration can be found,
  - `session_name`: the name of the session.
-options are:
+
+Options are:
  - `log_level`: controller log level (only works with `daqconf` configurations, where controller configurations are generated on the fly). Defaults to `INFO`.
  - `user`: the user that should start, defaults to the current username.
 
