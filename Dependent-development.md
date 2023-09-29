@@ -2,7 +2,7 @@ This page aims to list the areas outside drunc where code development is needed 
 
 ## Connectivity server
 
-Nobody likes to specify ports everywhere. We could make controller and DAQ applications advertise their ports to the connectivity server and remove all the shenanigans of port offsetting.
+Nobody likes to specify ports everywhere. We could make controllers and DAQ applications advertise their dynamically allocated control ports to the connectivity server and remove all the shenanigans of port offsetting.
 
 ## ERS Python binding
 
