@@ -1,6 +1,11 @@
 This page aims to list the areas outside drunc where code development is needed to make drunc better and simpler.
 
+## Connectivity server
+
+Nobody likes to specify ports everywhere. We could make controller and DAQ applications advertise their ports to the connectivity server and remove all the shenanigans of port offsetting.
+
 ## ERS Python binding
+
 drunc now uses its own broadcast messages and Kafka hook to broadcast what is happening to it. It would be better to use the ERS's Python binding to do that, although I am increasingly starting to think that the way it is now is an acceptable solution too.
 
 ## Appfwk development
