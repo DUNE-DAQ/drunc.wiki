@@ -1,16 +1,19 @@
 Welcome to `drunc` wiki!
 
+## Setting up
 If you are simply trying to run `drunc` you have several options for setting it up:
  - If you are using a DUNE-DAQ environment, see setup instructions [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-with-DUNE-DAQ).
  - If you are NOT using a DUNE-DAQ environment see setup instructions [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-without-DUNE-DAQ).
  - If you want to run `drunc` in containers, see setup instructions [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-containers).
 
+## Running drunc
 Once you have drunc, you can look at the [quick start instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
 
 If you need more details:
  - [Process manager CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager-CLI)
  - [Controller CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Controller-CLI)
 
+## Developping
 If are developing a user interface for `drunc`:
  - Generic description of the `drunc` endpoints: [here](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc)
  - [Process manager endpoint description](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface)
