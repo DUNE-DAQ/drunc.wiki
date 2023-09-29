@@ -1,4 +1,29 @@
-
+# Generic development
 
 ## Authorisation/Authentication
 drunc mocks the authorisation system by requiring a token for each command. The reason this is not more fletched out is because we have not yet figured out how to do this with CERN/FNAL SSO.
+
+## Kubernetes process manager
+This is a sufficiently large task to be here.
+
+## Session manager
+Needs to be designed and created.
+
+# Controller development
+
+## FSM sequence commands
+It is not possible to send sequence commands right now. I think the only way to do this is in the server-side controller because the parent controller should be able to send a command resulting in many smaller FSM commands being executed. Unfortunately, this is a relatively complicated thing to do.
+
+## FSM interfaces
+Needs to be extended to include:
+ - [ ] run number service from database
+ - [ ] run configuration saver to database
+ - [ ] ELisA logbook
+ - [ ] pin threading
+
+## Include/Exclude to take a child parameter
+The controller should be able to exclude not only self but one or more of its children.
+
+# Process manager
+## User management
+It's unclear whether this is possible with SSH, but it would be nice to be able to start processes as different users.
