@@ -22,6 +22,6 @@ If are developing a user interface for `drunc`:
 
 If you would like to dive into the code structure, head \<nowhere\>.
 
-If you would like to know what comes next, see the \<nowhere\>.
+If you would like to know what comes next, see the [roadmap](https://github.com/DUNE-DAQ/drunc/wiki/Roadmap)
 
-For a list of strand of work that need to happen before `drunc` can use them, see this \<nowhere\>.
+For a list of strand of work that need to happen before `drunc` can use them, see this [this list](https://github.com/DUNE-DAQ/drunc/wiki/Dependent-development).
