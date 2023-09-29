@@ -15,7 +15,7 @@ If you need more details:
 
 ## Developping
 If are developing a user interface for `drunc`:
- - Generic description of the `drunc` endpoints: [here](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc)
+ - [Generic description (valid for all the drunc endpoints)](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc)
  - [Process manager endpoint description](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface)
  - [Controller endpoint description](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface)
  - More to follow
