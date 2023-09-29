@@ -13,7 +13,7 @@ If you need more details:
  - [Process manager CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager-CLI)
  - [Controller CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Controller-CLI)
 
-## Developping
+## Developing
 If are developing a user interface for `drunc`:
  - [Generic description (valid for all the drunc endpoints)](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc)
  - [Process manager endpoint description](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface)
