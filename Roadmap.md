@@ -1,5 +1,8 @@
 # Generic development
 
+## Configuration
+The sharing of configuration data really needs to be figured out. Some very ugly hacks were made to include controllers into daqconf (drunc process manager generates the controller configuration on the fly). We need to further integrate controller configuration into OKS.
+
 ## Authorisation/Authentication
 drunc mocks the authorisation system by requiring a token for each command. The reason this is not more fletched out is because we have not yet figured out how to do this with CERN/FNAL SSO.
 
