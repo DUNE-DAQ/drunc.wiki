@@ -22,6 +22,7 @@ Needs to be extended to include (these are low-hanging fruits):
  - [ ] run number service from database
  - [ ] run configuration saver to database
  - [ ] ELisA logbook
+ - [ ] DocDB logbook
  - [ ] pin threading
 
 ## Include/Exclude to take a child parameter
