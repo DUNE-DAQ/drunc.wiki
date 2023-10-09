@@ -134,7 +134,7 @@ pm > ps
 │ session-name │ plasorak │ fakehsi         │ d9a471da-acde-47ae-abe3-98d7f5c1abaa │ True  │ 0         │
 │ session-name │ plasorak │ rulocalhosteth0 │ fc76d990-d32d-44ce-be98-f45c28e1c4cd │ True  │ 0         │
 │ session-name │ plasorak │ trigger         │ b3082787-3039-4df9-bcf9-3d137bea8faf │ True  │ 0         │
-│ session-name │ plasorak │ controller.     │ 81901dc8-3417-4870-8ea4-d222fd9a9e12 │ True  │ 0         │
+│ session-name │ plasorak │ controller      │ 81901dc8-3417-4870-8ea4-d222fd9a9e12 │ True  │ 0         │
 └──────────────┴──────────┴─────────────────┴──────────────────────────────────────┴───────┴───────────┘
 ```
 We have started 5 processes, the standard DAQ applications, and a `controller` that will control them. The logs and work directory is the `${PWD}` where you executed the `drunc-process-manager-shell`.
