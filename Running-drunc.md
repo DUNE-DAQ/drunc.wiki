@@ -9,7 +9,7 @@ drunc-process-manager drunc/data/process-manager.json
 <snip>
 ProcessManager was started on 0.0.0.0:10054
 ```
-This means that the process manager was started, and expects command on that host/port. If you want to change the port, you can go and edit `drunc/data/process-manager.json`, you can find it under "command_address". When you want to quit it, you can `ctrl-c` (not now though!)
+This means that the process manager was started, and expects command on that host/port. If you want to change the port, you can go and edit `drunc/data/process-manager.json`, you can find it under "command_address". When you want to quit it, you can `ctrl-c` (do not do that now, we want to run the process manager!).
 
 ## Shell #2 Process Manager CLI
 If you do not have access to a DUNE-DAQ environment, jump to [these alternative instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc#shell-2-process-manager-cli-only-controllers).
@@ -215,13 +215,24 @@ drunc-controller > fsm start run_number 55
 ```
 Etc.
 
-In here what we have done:
+What we have done:
  - `INFO "ControllerShell": You are in control.`: made sure we are able to control the controller (someone else could be in control, in which case the FSM commands will not work)
  - `describe`: asked the controller to describe itself (and rendered the information in a table)
  - `ls`: listed the children (in this case all DAQ applications)
  - `describe --command fsm`: asked the controller which FSM command it is expecting and what arguments
  - `fsm conf`: configured the DAQ application
  - `fsm start run_number 55`: started run 55.
+
+Let's take the DAQ for a spin:
+```bash
+drunc-controller > fsm enable_triggers
+[...we wait for a bit of time, to get a file...]
+drunc-controller > fsm disable_triggers
+drunc-controller > fsm drain_dataflow
+drunc-controller > fsm stop_trigger_sources
+drunc-controller > fsm stop
+drunc-controller > fsm scrap
+```
 
 Several things to note:
  - There is a profusion of logging that happens. This is coming from the asynchronous logging from the controller. If someone tries to connect at the same time or to execute a command you will see it appearing on your shell too (you can try it yourself in a different shell). Unfortunately CLIs do not lend itself very well with this, and one needs a better UI for the logs to be rendered better and to not distract.
