@@ -120,10 +120,10 @@ This shell will be the process manager CLI. For this example, we will use the co
 Let us start the process manager CLI, it will connect to the process manager in shell #1. Assuming the shell #1 was on `np04-srv-019`, this is how you would run it:
 ```bash
 drunc-process-manager-shell np04-srv-019:10054
-pm > boot daqconf test-config session-name
+pm > boot daqconf drunc_config session-name
 
 # OR if you have generated an OKS configuration:
-pm > boot oks test-config session-name 
+pm > boot oks drunc_config.xml oks-session-name # Note that oks-session-name has to be the SAME as the one provided to generate_oks_session
 pm > ps
                                             Processes running
 ┏━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┓
