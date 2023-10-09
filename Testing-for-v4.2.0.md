@@ -4,7 +4,7 @@ _At EHN1 preferably_, you need to set up a recent nightly and install `drunc`. S
 # Configuration generation
 
 There are then 2 options:
- - Either you want to run with a DAQConf configuration (see [here]())
+ - Either you want to run with a DAQConf configuration (see [here](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0#daqconf-configuration))
  - Either you want to run with an OKS configuration (see [here]())
 
 ## DAQConf configuration
