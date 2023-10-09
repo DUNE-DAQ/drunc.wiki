@@ -149,30 +149,10 @@ pm > kill --name trigger
 ```
 There are many more functionalities to the shell, head over to the [process manager CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager-CLI) to see how to interact with it.
 
-## Shell #2 Process Manager CLI (only controllers)
-This shell will be the process manager CLI. In this example, we will start 2 controllers, one will be controlling the other.
-```bash
-drunc-process-manager-shell np04-srv-019:10054 # make sure this is the correct address
-pm > boot drunc drunc/data/controller-boot-many.json plasorak
-<snip>
-pm > ps
-                                        Processes running
-┏━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┓
-┃ session  ┃ user     ┃ friendly name ┃ uuid                                 ┃ alive ┃ exit-code ┃
-┡━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━┩
-│ plasorak │ plasorak │ controller    │ fd74e6da-b449-486f-952f-72b77c4b91bf │ True  │ 0         │
-│ plasorak │ plasorak │ controller0   │ 91e4135c-0c3c-40ca-84aa-590cc3b21133 │ True  │ 0         │
-└──────────┴──────────┴───────────────┴──────────────────────────────────────┴───────┴───────────┘
-```
-That's it you have started 2 controllers. You can now follow the instructions below, but of course, you will not record any data.
-
-There are many more functionalities to the shell, head over to the [process manager CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager-CLI) to see how to interact with it.
-
-
 ## Shell #3 Controller CLI
 Assuming you are following these instructions, you now have a `controller` running. To connect to it, you can use the `drunc-controller-shell` as such:
 ```bash
-drunc-controller-shell np04-srv-019:3600
+drunc-controller-shell <TODO:hostname_to_specify>:<TODO:port_number_to_specify>
 <snip>
 INFO "ControllerShell": You are in control.
 drunc-controller >
