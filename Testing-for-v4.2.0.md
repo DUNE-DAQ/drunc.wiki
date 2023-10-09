@@ -20,7 +20,7 @@ Create a file called `daqconf.json` which contains the following:
         "start_connectivity_service": false,
         "connectivity_service_host": "np04-srv-023",
         "connectivity_service_port": 30005,
-        "run_control": "nanorc",
+        "run_control": "drunc",
         "ers_impl": "cern",
         "opmon_impl": "cern"
     },
