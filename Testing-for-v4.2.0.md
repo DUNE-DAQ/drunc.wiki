@@ -235,15 +235,28 @@ drunc-controller > describe --command fsm
 └───────┴───────────────────────────┴───────────────────────────────────┴──────┴────────────────────────────────────────────────────────────┘
 drunc-controller > fsm start run_number 55
 ```
-Etc.
 
-In here what we have done:
+We have done:
  - `INFO "ControllerShell": You are in control.`: made sure we are able to control the controller (someone else could be in control, in which case the FSM commands will not work)
  - `describe`: asked the controller to describe itself (and rendered the information in a table)
  - `ls`: listed the children (in this case all DAQ applications)
  - `describe --command fsm`: asked the controller which FSM command it is expecting and what arguments
  - `fsm conf`: configured the DAQ application
  - `fsm start run_number 55`: started run 55.
+
+Let's take the DAQ for a spin:
+```bash
+drunc-controller > fsm enable_triggers
+[...we wait for a bit of time, to get a file...]
+drunc-controller > fsm disable_triggers
+drunc-controller > fsm drain_dataflow
+drunc-controller > fsm stop_trigger_sources
+drunc-controller > fsm stop
+drunc-controller > fsm scrap
+```
+
+You should see a file appearing with events inside.
+
 
 Several things to note:
  - There is a profusion of logging that happens. This is coming from the asynchronous logging from the controller. If someone tries to connect at the same time or to execute a command you will see it appearing on your shell too (you can try it yourself in a different shell). Unfortunately CLIs do not lend itself very well with this, and one needs a better UI for the logs to be rendered better and to not distract.
