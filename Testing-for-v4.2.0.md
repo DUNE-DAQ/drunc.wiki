@@ -95,7 +95,7 @@ And a `dro.json` containing:
 
 You can now run:
 ```bash
-fddaqconf_gen -c ./daqconf.json -m ./map.json drunc_config
+fddaqconf_gen -c ./daqconf.json -m ./dro.json drunc_config
 ```
 
 ## OKS configuration
