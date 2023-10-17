@@ -21,6 +21,7 @@ Create a file called `daqconf.json` which contains the following:
         "connectivity_service_host": "np04-srv-023",
         "connectivity_service_port": 30005,
         "run_control": "drunc",
+        "controller_host": "localhost",
         "ers_impl": "cern",
         "opmon_impl": "cern"
     },
@@ -43,8 +44,11 @@ Create a file called `daqconf.json` which contains the following:
     }
 }
 ```
+Note the two important parameters:
+- `run_control`
+- `controller_host`.
 
-And a `dro.json` containing:
+Create a `dro.json` file containing:
 
 ```json
 [
@@ -106,7 +110,7 @@ fddaqconf_gen -c ./daqconf.json -m ./dro.json drunc_config
 You will need at least  **3** terminal windows open, and have `drunc` setup in all three of them (i.e. sourcing the same `env.sh`).
 
 ## Shell #1 Process Manager
-You will need to generate a configuration for the process manager. Most likely, you will only ever need to do that once. You can create it in your home directory. The next will assume the configuration was created at `~/drunc-process-manager-conf.json`.
+You will need to generate a configuration for the process manager. Most likely, you will only ever need to do that once. The configuration consists of a file, that you can create in your home directory. The next will assume the configuration was created at `~/drunc-process-manager-conf.json`.
 
 The content of this file should be:
 ```json
@@ -130,7 +134,7 @@ A couple of interesting things here:
  - `command_address` refers to the address the process manager expects commands from. It could be that someone is using that port already, you may want to change it.
  - `broadcaster.kafka_address` points to the `Kafka` instance. This should be changed if you are using `pocket`.
 
-This shell will be used to run the process manager, which is simply:
+Now you can run the process manager, by simply doing:
 ```bash
 drunc-process-manager ~/drunc-process-manager-conf.json
 <snip>
@@ -174,9 +178,16 @@ pm > kill --name trigger
 There are many more functionalities to the shell, head over to the [process manager CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager-CLI) to see how to interact with it.
 
 ## Shell #3 Controller CLI
-Assuming you are following these instructions, you now have a `controller` running. To connect to it, you can use the `drunc-controller-shell` as such:
+Assuming you are following these instructions, you now have a `controller` running. To connect to it, you will need to know the address of the controller. For that, you can either:
+ - look at the logs from the controller in the process manager by doing:
 ```bash
-drunc-controller-shell <TODO:hostname_to_specify>:<TODO:port_number_to_specify>
+pm > logs --name controller
+```
+ - read your `drunc_config/boot.json` and extract it from there.
+
+You can use the `drunc-controller-shell` as such:
+```bash
+drunc-controller-shell <controller_host>:<controller_port>
 <snip>
 INFO "ControllerShell": You are in control.
 drunc-controller >
