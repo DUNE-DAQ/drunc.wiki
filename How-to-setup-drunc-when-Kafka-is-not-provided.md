@@ -1,6 +1,6 @@
 The idea here is that you will need to start Kafka yourself and modify the `drunc`'s configuration to point to your instance.
 
-Why would you do this?
+In which situations would you do this?
  - You are not at EHN1.
 
 This is relatively easy with [pocket](https://github.com/DUNE-DAQ/pocket), but you will need to have `docker` on your machine.
