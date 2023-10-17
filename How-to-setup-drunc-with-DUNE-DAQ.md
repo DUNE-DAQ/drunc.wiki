@@ -16,7 +16,7 @@ dbt-workarea-env
 dbt-build
 ```
 
-# **Optionally** installing `drunc` from its sources
+# _Optionally_ installing `drunc` from its sources
 A couple of reasons for doing this:
 - You want the latest and greatest `drunc`,
 - Your nightly is older than `NAFD23-10-16`,
@@ -36,11 +36,11 @@ pip install .
 cd ..
 ```
 
-# **Optionally** starting a Kafka instance
+# _Optionally_ starting a Kafka instance
 Reasons for doing this:
 - You are not at EHN1.
 
 You need to set up a Kafka instance and do modifications to the configurations, see how to do that [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-when-Kafka-is-not-provided).
 
 # What next?
-Now head to [the running instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc) to start `drunc`.
+Head to [the running instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc) to start `drunc`.
