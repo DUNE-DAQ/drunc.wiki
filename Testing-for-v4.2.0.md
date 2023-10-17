@@ -106,13 +106,37 @@ fddaqconf_gen -c ./daqconf.json -m ./dro.json drunc_config
 You will need at least  **3** terminal windows open, and have `drunc` setup in all three of them (i.e. sourcing the same `env.sh`).
 
 ## Shell #1 Process Manager
+You will need to generate a configuration for the process manager. Most likely, you will only ever need to do that once. You can create it in your home directory. The next will assume the configuration was created at `~/drunc-process-manager-conf.json`.
+
+The content of this file should be:
+```json
+{
+    "type": "ssh",
+    "name": "SSHProcessManager",
+    "command_address": "0.0.0.0:10054",
+
+    "authoriser": {
+        "type": "dummy"
+    },
+
+    "broadcaster": {
+        "type": "kafka",
+        "kafka_address": "monkafka.cern.ch:30092",
+        "publish_timeout": 2
+    }
+}
+```
+A couple of interesting things here:
+ - `command_address` refers to the address the process manager expects commands from. It could be that someone is using that port already, you may want to change it.
+ - `broadcaster.kafka_address` points to the `Kafka` instance. This should be changed if you are using `pocket`.
+
 This shell will be used to run the process manager, which is simply:
 ```bash
-drunc-process-manager drunc/data/process-manager.json
+drunc-process-manager ~/drunc-process-manager-conf.json
 <snip>
 ProcessManager was started on 0.0.0.0:10054
 ```
-This means that the process manager was started, and expects command on that host/port. If you want to change the port, you can go and edit `drunc/data/process-manager.json`, you can find it under "command_address". When you want to quit it, you can `ctrl-c` (do not do that now, we want to run the process manager!)
+This means that the process manager was started, and expects command on that host/port. When you want to quit it, you can `ctrl-c` (do not do that now, we want to run the process manager!)
 
 ## Shell #2 Process Manager CLI
 This shell will be the process manager CLI. For this example, we will use the configuration generated in the previous step to start DAQ applications and a controller (DAQConf or OKS).
