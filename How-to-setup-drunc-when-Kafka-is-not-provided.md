@@ -9,7 +9,7 @@ This is relatively easy with [pocket](https://github.com/DUNE-DAQ/pocket), but y
 Here are the steps you need to follow:
 
  0. Make sure docker works: `docker run hello-world`. It should say "Hello from Docker!" somewhere in the couple of lines printed.
- 1. Clone pocket: `git clone https://github.com/DUNE-DAQ/pocket`
+ 1. Clone (an old version of) pocket: `git clone https://github.com/DUNE-DAQ/pocket -b 406b66a49b270a09305183e999418711ce1cf6cd`
  2. Start the monitoring facilities:
 ```bash
 cd pocket
