@@ -1,11 +1,14 @@
 The idea here is that you will need to start Kafka yourself and modify the `drunc`'s configuration to point to your instance.
 
+Why would you do this?
+ - You are not at EHN1.
+
 This is relatively easy with [pocket](https://github.com/DUNE-DAQ/pocket), but you will need to have `docker` on your machine.
 
 # Setting up Kafka with pocket
 Here are the steps you need to follow:
 
- 0. Make sure docker works: `docker run hello-world`. It should say "Hello from Docker!"
+ 0. Make sure docker works: `docker run hello-world`. It should say "Hello from Docker!" somewhere in the couple of lines printed.
  1. Clone pocket: `git clone https://github.com/DUNE-DAQ/pocket`
  2. Start the monitoring facilities:
 ```bash
@@ -19,7 +22,7 @@ kubectl get pods -n kafka-kraft -w
 NAME      READY   STATUS    RESTARTS   AGE
 kafka-0   1/1     Running   0          28d
 ```
-Make sure that the status is "Running" before starting `drunc`. You can `ctrl-c` this command when that is the case.
+Make sure that the status is "Running" before starting `drunc`. You can `ctrl-c` the `kubectl` command when that is the case.
 
 # Modify drunc configurations to point to your Kafka
 
