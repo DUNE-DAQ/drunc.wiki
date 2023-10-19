@@ -103,7 +103,11 @@ fddaqconf_gen -c ./daqconf.json -m ./dro.json drunc_config
 ```
 
 ## OKS configuration
-... still to come...
+First generate a `daqconf` configuration as described above, then convert the generated `boot.json` to an OKS Session with:
+```
+generate_oks_session drunc_config/boot.json
+```
+By default this will generate a Session called `generated-session` and save it to a file called `generatedSession.data.xml`. These defaults can be overridden with `-s session-name` and `-d data-file` respectively. By convention, OKS data files end in `.data.xml` while OKS schema files end in `.schema.xml`.
 
 # Running
 
@@ -151,7 +155,7 @@ drunc-process-manager-shell np04-srv-019:10054
 pm > boot daqconf drunc_config session-name
 
 # OR if you have generated an OKS configuration:
-pm > boot oks drunc_config.xml oks-session-name # Note that oks-session-name has to be the SAME as the one provided to generate_oks_session
+pm > boot oks generatedSession.data.xml generated-session # Note that oks-session-name has to be the SAME as the one provided to generate_oks_session
 pm > ps
                                             Processes running
 ┏━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┓
