@@ -12,9 +12,11 @@ Once you have drunc, you can look at the [quick start instructions](https://gith
 If you need more details:
  - [Process manager CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager-CLI)
  - [Controller CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Controller-CLI)
+ - [Unified CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Unified-CLI) (this CLI is a merging of the controller and process manager CLIs).
 
 ## Testing drunc
  - [Instructions for v4.2.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0)
+ - [Instructions testing the unified CLI](https://github.com/DUNE-DAQ/drunc/wiki/Testing-unified-CLI)
 
 ## Developing
 If are developing a user interface for `drunc`:
