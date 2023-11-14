@@ -19,7 +19,7 @@ cd drunc
 docker build . -t drunc-process-manager -f Dockerfile_standalone
 ```
 
-This image has the process manager in it.
+This image has the process manager in it, under the username `patreides`.
 
 Note that the default configuration of the process manager assumes that you are running Kafka on port 30092, you need to follow [these instructions](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-when-Kafka-is-not-provided) to have it with Pocket.
 
