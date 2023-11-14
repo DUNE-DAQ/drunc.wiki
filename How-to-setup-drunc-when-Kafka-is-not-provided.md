@@ -8,15 +8,21 @@ This is relatively easy with [pocket](https://github.com/DUNE-DAQ/pocket), but y
 # Setting up Kafka with pocket
 Here are the steps you need to follow:
 
- 0. Make sure docker works: `docker run hello-world`. It should say "Hello from Docker!" somewhere in the couple of lines printed.
- 1. Clone (an old version of) pocket: `git clone https://github.com/DUNE-DAQ/pocket -b 406b66a49b270a09305183e999418711ce1cf6cd`
- 2. Start the monitoring facilities:
+ 0. Make sure docker works: `docker run hello-world`. It should say "Hello from Docker!" somewhere the lines printed.
+ 1. Clone pocket: `git clone https://github.com/DUNE-DAQ/pocket`
+ 2. Grab this particular commit:
 ```bash
 cd pocket
-SERVICES=opmon make setup.local # actually, this will also setup Opmon/Grafana, which could be useful for different reasons.
+git checkout 406b66a49b270a09305183e999418711ce1cf6cd
 ```
- 3. Add the kubernetes facilities to your shell: `eval $(make env)`
- 4. Wait for `Kafka` to start
+and ignore the detached head state warning.
+ 3. Start the monitoring facilities:
+```bash
+cd pocket
+SERVICES=OPMON make setup.local # actually, this will also setup Opmon/Grafana, which could be useful for different reasons.
+```
+ 4. Add the kubernetes facilities to your shell: `eval $(make env)`
+ 5. Wait for `Kafka` to start
 ```bash
 kubectl get pods -n kafka-kraft -w
 NAME      READY   STATUS    RESTARTS   AGE
