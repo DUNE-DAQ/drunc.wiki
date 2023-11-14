@@ -74,6 +74,18 @@ Where:
  - `return_type` is what is returned by the command (it's always `FSMCommandResponse` - described later)
  - `arguments` is a list of the arguments in [`Argument` format](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface#argument) that are needed to execute the command.
 
+## FSMCommandsDescription
+Is a list of available FSM commands described above:
+```
+message FSMCommandsDescription {
+  string type = 1;
+  string name = 2;
+  optional string session = 3;
+  repeated FSMCommandDescription commands = 4;
+}
+```
+Everything can be ignored except `commands` which is a list of the command accessible now. TODO: Needs cleanup
+
 ## FSMCommand
 Have the [format](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/controller.proto#L24):
 ```
@@ -84,15 +96,16 @@ message FSMCommand{
   optional string data = 4; // unfortunately, this is just some plain old json data introduced by the fsm interfaces
 }
 ```
+
 where:
  - `command_name` is the name of the command one wants to execute (such as `conf`, `enable_triggers`, etc.)
- - `arguments` is a map of argument name to their values. Their value must be one of the 4:
+ - `arguments` is a map of argument names to their values. Their value must be one of the 4:
     - [`int_msg`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L22)
     - [`float_msg`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L25)
     - [`string_msg`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L28)
     - [`bool_msg`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L31)
- - `children_nodes` is used to address command, but is not in use at the moment, so can be ignored
- - `data` is an internal drunc part, which doesn't need to be specified for interfacing the controller.
+ - `children_nodes` is used to address the command to one or more children. If one wants to send a command to a specific list of children they can be specified as a list here. If no list is specified, the controller will send the FSM command to all the children.
+ - `data` is the internal drunc message that gets derived from the FSMInterfaces. The user should not fill this out manually.
 
 ## FSMCommandResponseCode
 Is a simple enum to understand if the command was successful or not:
@@ -117,7 +130,7 @@ message FSMCommandResponse{
 where:
  - `successful` is a simple enum describing the FSM command's successful execution or not
  - `command_name` is the command that was executed.
- - `data` is the returned data for the FSM transition (which can be safely ignored for now)
+ - `data` is the returned data for the FSM transition (which can be safely ignored for now, since it's not used)
  - `children_successful` is a map of children_name/FSMCommandResponseCode.
 
 
@@ -128,45 +141,68 @@ Each RPC call is described here.
 ... is already described in [here](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc).
 
 ## describe_fsm
-One can ask the controller to specifically describe its FSM. The controller will answer with data of the format [FSMCommandsDescription](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L74). This message will contain a list of [FSMCommandDescription](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L65). These commands can contain a list of [Arguments](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L46) that need to be specified for some transitions.
+One can ask the controller to specifically describe its FSM. The controller will answer with data of the format [FSMCommandsDescription](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface#fsmcommandsdescription). This message will contain a list of [FSMCommandDescription](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface#fsmcommanddescription). These commands can contain a list of [Arguments](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface#arguments) that need to be specified for some transitions.
 
-## FSM commands
-FSM commands can be sent to the controller by using the RPC endpoint `execute_fsm_command`, by setting the `data` in the request to be and [FSMCommand](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L24). The command specifies:
-```
-message FSMCommand{
-  string command_name = 1;
-  map<string, google.protobuf.Any> arguments = 2;
-  repeated string children_nodes = 3;
-  optional string data = 4;
-}
-```
- - `command_name` (1) is the usual `conf`, `start`, `drain_dataflow` etc.
- - `arguments` (2) are a map of argument names to values. These are defined by the FSM interfaces, and the list is accessible by doing `describe_fsm`.
- - `children_nodes` (3) is a list of children on which to execute the FSM command. If nothing is specified, the controller the command on all the children.
- - `data` (4) is a JSON string that is produced by the controller's FSM interfaces, and used to communicate between controllers. The user should not fill this out manually.
+## execute_fsm_command
+FSM commands can be sent to the controller by using the RPC endpoint `execute_fsm_command`:
+ - input: [FSMCommand](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface#fsmcommand)
+ - output: [FSMCommandResponse](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface#fsmcommandresponse)
+ - interruption/exceptions:
+    - The sender is not in control of the controller
+    - The arguments in the input data are not of correct type
+    - The mandatory arguments were not specified
 
-## Status call
+## get_status
+ - input: None
+ - output: [Status message](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface#status)
+ - interruption/exceptions:
+    - None hopefully
 
-The `get_status` or `get_children_status` call can be issued at any point, the controller will return a [Status](https://github.com/DUNE-DAQ/druncschema/blob/863b0bb3a3a80f89f2deedbb90d96436e7efa8bc/schema/druncschema/controller.proto#L83) message or a list of statuses for each of the children. There is no way to get status deeper than one of a direct child.
+## get_children_status
+ - input: None
+ - output: [ChildrenStatus message](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface#childrenstatus)
+ - interruption/exceptions:
+    - One child cannot be reached (I think)
 
-## Include/Exclude
+## ls
+ - input: None
+ - output: [PlainTextVector](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L11) containing all a list of the controller's children
+ - interruption/exceptions:
+    - None hopefully
 
-Excluded nodes won't be passed FSM commands. This command will apply to the controller and all its descendants.
+## exclude
+Excluded nodes won't be passed FSM commands. This command excludes the controller and all its descendants.
+ - input: None (TODO should be a list of children to exclude)
+ - output: [PlainText](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L7) of the form: "<controller_name> excluded"
+ - interruption/exceptions:
+    - The sender is not in control of the controller
+    - The controller is already excluded
 
-```
-service Controller {
-  rpc ls                         (Request) returns (Response) {}
-  rpc describe                   (Request) returns (Response) {}
-  rpc get_children_status        (Request) returns (Response) {}
-  rpc get_status                 (Request) returns (Response) {}
+## include
+Excluded nodes won't be passed FSM commands. This command includes the controller and all its descendants.
+ - input: None (TODO should be a list of children to include)
+ - output: [PlainText](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L7) of the form: "<controller_name> included"
+ - interruption/exceptions:
+    - The sender is not in control of the controller
+    - The controller is already included
 
-  rpc describe_fsm               (Request) returns (Response) {}
-  rpc execute_fsm_command        (Request) returns (Response) {}
-  rpc include                    (Request) returns (Response) {}
-  rpc exclude                    (Request) returns (Response) {}
+## take_control
+Takes control of a controller and it's children
+ - input: None (TODO should be a list of children to take control of)
+ - output: [PlainText](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L7) of the form: "<user_name> took control"
+ - interruption/exceptions:
+    - Someone is already in control of the controller (including the same user name)
 
-  rpc take_control               (Request) returns (Response) {}
-  rpc surrender_control          (Request) returns (Response) {}
-  rpc who_is_in_charge           (Request) returns (Response) {}
-}
-```
+## surrender_control
+Surrenders control of a controller and it's children
+ - input: None (TODO should be a list of children to surrender the control of)
+ - output: [PlainText](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L7) of the form: "<user_name> surrendered control"
+ - interruption/exceptions:
+    - The sender is not in control of the controller
+
+## who_is_in_charge
+Says who is controlling the controller
+ - input: None
+ - output: [PlainText](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto#L7) of the form: "<user_name>"
+ - interruption/exceptions:
+    - None hopefully.
