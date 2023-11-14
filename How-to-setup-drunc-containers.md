@@ -25,7 +25,7 @@ Note that the default configuration of the process manager assumes that you are 
 
 You can now execute:
 ```bash
-docker run --rm drunc-process-manager
+docker run --rm drunc-process-manager --name drunc-pm --hostname drunc-pm
 ```
 
 You now have the process manager running on port 10054.
