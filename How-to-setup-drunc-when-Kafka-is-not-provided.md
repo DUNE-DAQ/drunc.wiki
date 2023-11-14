@@ -16,6 +16,7 @@ cd pocket
 git checkout 406b66a49b270a09305183e999418711ce1cf6cd
 ```
 and ignore the detached head state warning.
+
  3. Start the monitoring facilities:
 ```bash
 cd pocket
