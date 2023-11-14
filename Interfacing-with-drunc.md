@@ -109,7 +109,7 @@ message KafkaBroadcastHandlerConfiguration{
 More formats of broadcasting may be added in the future (potentially using [ERS's python binding](https://github.com/DUNE-DAQ/erskafka/tree/develop/python/erskafka)).
 
 # Broadcasting
-As mentioned earlier, the only working solution for broadcasting is Kafka. All messages feed to Kafka by drunc have the form:
+As mentioned earlier, the only working solution for broadcasting is Kafka. All messages feed to Kafka by drunc have the [form](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/broadcast.proto#L51):
 ```
 message BroadcastMessage{
   Emitter emitter = 1;
