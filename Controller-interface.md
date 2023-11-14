@@ -72,7 +72,7 @@ Where:
  - `data_type` is what is needed to run the command (it's always `FSMCommand` - described later)
  - `help` some explanatory text of the command (never really filled but would be nice to have at some point)
  - `return_type` is what is returned by the command (it's always `FSMCommandResponse` - described later)
- - `arguments` is a list of the arguments in [`Argument`]() format that are needed to execute the command.
+ - `arguments` is a list of the arguments in [`Argument` format](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface#argument) that are needed to execute the command.
 
 ## FSMCommand
 Have the [format](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/controller.proto#L24):
