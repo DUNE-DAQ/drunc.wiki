@@ -19,6 +19,7 @@ This shell will be the process manager CLI. For this example, let us start a sim
 ```json
 {
     "boot": {
+        "run_control": "drunc",
         "use_connectivity_service": true,
         "start_connectivity_service": false,
         "connectivity_service_host": "np04-srv-014",
