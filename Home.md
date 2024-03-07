@@ -16,8 +16,8 @@ If you need more details:
 
 ## Testing drunc
  - [Instructions for v4.2.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0)
- - [Instructions testing the unified CLI](https://github.com/DUNE-DAQ/drunc/wiki/Testing-unified-CLI)
- - [Instructions testing OKS](https://github.com/DUNE-DAQ/drunc/wiki/Testing-the-OKS-configuration)
+ - [Instructions for testing the unified CLI](https://github.com/DUNE-DAQ/drunc/wiki/Testing-unified-CLI)
+ - [Instructions for testing OKS](https://github.com/DUNE-DAQ/drunc/wiki/Testing-the-OKS-configuration)
 
 ## Developing
 If are developing a user interface for `drunc`:
