@@ -91,3 +91,47 @@ flush
 <snip>
 ```
 
+# Running a working session
+On the example above, only few applications booted:
+```bash
+runc-unified-shell > ps
+[17:11:40] INFO     "Broadcast": 'COMMAND_EXECUTION_SUCCESS' User 'plasorak'      kafka_stdout_broadcast_handler.py:83
+                    successfully executed 'ps'
+                                            Processes running
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┓
+┃ session      ┃ user     ┃ friendly name    ┃ uuid                                 ┃ alive ┃ exit-code ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━┩
+│ test-session │ plasorak │ root-controller  │ 04726ca9-3fbc-473e-9f97-97767dee0453 │ False │ 0         │
+│ test-session │ plasorak │ ru-controller    │ 58c5a9f7-3d1f-4916-b4c9-a135f638d7cf │ True  │ 0         │
+│ test-session │ plasorak │ ru-01            │ c461b213-c25c-4675-a465-a5c671c0ee17 │ True  │ 0         │
+│ test-session │ plasorak │ df-controller    │ 1f2907b1-5be3-4d44-aea3-0e771ac12a98 │ False │ 0         │
+│ test-session │ plasorak │ df-01            │ 9416077c-7dc3-4062-ad09-37901864627c │ True  │ 0         │
+│ test-session │ plasorak │ dfo-01           │ b8e3f06f-e54b-41fe-8a53-3a09dad77b88 │ True  │ 0         │
+│ test-session │ plasorak │ tp-stream-writer │ 96c31f06-feea-4296-a5e3-5ab2eb75d21a │ False │ 0         │
+│ test-session │ plasorak │ trg-controller   │ a3a318e3-91a5-4865-935c-ce5ae6d86d59 │ False │ 0         │
+│ test-session │ plasorak │ mlt              │ 9d9b3316-490e-42cb-98f1-71eb0fc0cfb9 │ False │ 0         │
+└──────────────┴──────────┴──────────────────┴──────────────────────────────────────┴───────┴───────────┘
+drunc-unified-shell >
+```
+
+Let's remove the troublemakers. In `appdal/test/config/trigger-segment.xml` line 185 lets comment out the MLT:
+```xml
+<obj class="Segment" id="trg-segment">
+ <rel name="applications">
+  <!-- <ref class="MLTApplication" id="mlt"/> -->
+ </rel>
+ <rel name="controller" class="RCApplication" id="trg-controller"/>
+</obj>
+```
+Ditto for the `tp-stream-writer` in `appdal/test/config/df-segment.xml` (line 266):
+```xml
+<obj class="Segment" id="df-segment">
+ <rel name="applications">
+  <ref class="DFApplication" id="df-01"/>
+  <ref class="DFOApplication" id="dfo-01"/>
+  <!-- <ref class="TPStreamWriterApplication" id="tp-stream-writer"/> -->
+ </rel>
+ <rel name="controller" class="RCApplication" id="df-controller"/>
+</obj>
+```
+
