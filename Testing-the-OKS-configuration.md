@@ -32,7 +32,7 @@ Once there, you can boot:
 drunc-unified-shell > boot oksconfig test/config/test-session.data.xml test-session
 ```
 
-This `test/config/test-session.data.xml` is either a file that exists in `$PWD` or a file in `$DUNEDAQ_SHARED_PATH` (with a priority on the former).
+This `test/config/test-session.data.xml` is either a file that exists in `$PWD` or a file in `$DUNEDAQ_SHARE_PATH` (with a priority on the former).
 
 This will result in many controllers (including the main, `root-segment` controller) not working, because some of the applications don't work.
 
