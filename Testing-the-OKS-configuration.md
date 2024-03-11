@@ -11,6 +11,9 @@ cd drunc
 pip install -e .
 ```
 
+# Changing the RTE script in the configuration
+In the file [test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/drunc-integ/test/config/test-session.data.xml), which is used for these test, modify the `RTE_script` path, which needs to be changed, see [line 123](https://github.com/DUNE-DAQ/appdal/blob/plasorak/drunc-integ/test/config/test-session.data.xml#L123).
+
 # Running
 Next, you will need 2 terminal windows, one which runs the process manager, the other one a command line interface to it and to the controllers.
 
