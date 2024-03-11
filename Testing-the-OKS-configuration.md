@@ -12,7 +12,10 @@ pip install -e .
 # Modifiying the configuration
 Next, you need to add information in the OKS database. This is a relatively complicated process, I'm not sure I have captured everything here.
 
-## 
+What I did is to copy some 
+
+## Session dal
+
 
 ## Adding command line parameter for all the apps:
 You
