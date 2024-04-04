@@ -1,18 +1,18 @@
 # Setup
 
-You need to first set up an OKS nightly. Instructions for that are given [here](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area), you can follow the instructions until step 3.
-
-You will need the branch `plasorak/drunc-integ` of `appdal` and `coredal`.
+You need to first set up an OKS nightly. Instructions for that are given [here](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area).
 
 Next clone and install `drunc` (better to do that in the `<work_dir>` described in the step above):
 ```bash
-git@github.com:DUNE-DAQ/drunc.git -b feature/OKS
+git@github.com:DUNE-DAQ/drunc.git
 cd drunc
 pip install -e .
 ```
 
 # Changing the RTE script in the configuration
-In the file [test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/drunc-integ/test/config/test-session.data.xml), which is used for these test, you need to modify the `RTE_script` path [line 123](https://github.com/DUNE-DAQ/appdal/blob/plasorak/drunc-integ/test/config/test-session.data.xml#L123), and `dbt-build` again.
+In the file [test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml), which is used for these tests, you need to modify the `RTE_script` path (around line 125). You can either:
+ - modify this line and point it to your RTE script (which should be in your `<work_dir>/install` directory)
+ - copy the `appdal/test/config/test-session.data.xml` to your current working directory, and modify that line
 
 # Running
 Next, you will need 2 terminal windows, one which runs the process manager, the other one a command line interface to it and to the controllers.
@@ -33,9 +33,11 @@ Where `host` is the host on which Shell #1 is running.
 Once there, you can boot:
 ```
 drunc-unified-shell > boot oksconfig test/config/test-session.data.xml test-session
+# OR, if you decided to copy and past test-session.data.xml to PWD:
+drunc-unified-shell > boot oksconfig test-session.data.xml test-session
+
 ```
 
-This `test/config/test-session.data.xml` is either a file that exists in `$PWD` or a file in `$DUNEDAQ_SHARE_PATH` (with a priority on the former).
 
 ### Listing apps
 You can list all the apps with `ps`:
@@ -130,3 +132,7 @@ drunc-unified-shell > fsm start
 drunc-unified-shell > status
 ```
 
+### Getting help
+```bash
+drunc-unified-shell > help --command fsm
+```
