@@ -35,7 +35,6 @@ Once there, you can boot:
 drunc-unified-shell > boot oksconfig test/config/test-session.data.xml test-session
 # OR, if you decided to copy and past test-session.data.xml to PWD:
 drunc-unified-shell > boot oksconfig test-session.data.xml test-session
-
 ```
 
 
