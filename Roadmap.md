@@ -1,13 +1,18 @@
-# Generic development
+# (ever increasing) list of todos
 
-## Configuration
-The sharing of configuration data really needs to be figured out. Some very ugly hacks were made to include controllers into daqconf (drunc process manager generates the controller configuration on the fly). We need to further integrate controller configuration into OKS.
+## Further simplify user experience
+... by starting the process manager inside the `drunc-unified-shell`.
+
+## Broadcaster/logging
+ - [ ] Make use of the ERS Python bindings and ditch RCBroadcaster. One needs to implement a LogHandler for that so that all the `logging.info` are transformed into ERS calls
+ - [ ] Make the ERS py binding not mandatory.
+ - [ ] Develop the concept of `promise`, where the client (parent object) expects a certain type of message sent via ERS by the children. 
 
 ## Authorisation/Authentication
-drunc mocks the authorisation system by requiring a token for each command. The reason this is not more fletched out is because we have not yet figured out how to do this with CERN/FNAL SSO.
+`drunc` mocks the authorisation system by requiring a token for each command. The reason this is not more fletched out is because we have not yet figured out how to do this with CERN/FNAL SSO.
 
 ## Kubernetes process manager
-This is a sufficiently large task to be here. Once this is done drunc can finally become drunk (DUNE RUN Kontrol).
+This is a sufficiently large task to be here. Once this is done `drunc` can finally become `drunk` (DUNE RUN K8s-based control).
 
 ## Session manager
 Needs to be designed and created.
@@ -27,6 +32,9 @@ Needs to be extended to include (these are low-hanging fruits):
  - [ ] ELisA logbook
  - [ ] DocDB logbook
  - [ ] pin threading
+These are not low-hanging fruits:
+ - [ ] Transition sequences (`run_start` `run_stop`, `shutdown`)
+ - [ ] Related to the above custom FSM. I plan to do that with transition sequences (so for example, `start`
 
 ## Include/Exclude to take a child parameter
 The controller should be able to exclude not only self but one or more of its children.
