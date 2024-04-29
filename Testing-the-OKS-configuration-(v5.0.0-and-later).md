@@ -142,7 +142,16 @@ drunc-unified-shell > flush
 ```bash
 drunc-unified-shell > fsm conf
 drunc-unified-shell > fsm start
+drunc-unified-shell > fsm enable_trigger
 drunc-unified-shell > status
+```
+
+### Stopping the run
+```bash
+drunc-unified-shell > fsm disable_trigger
+drunc-unified-shell > fsm stop_trigger_sources
+drunc-unified-shell > fsm stop
+drunc-unified-shell > fsm scrap
 ```
 
 ### Getting help
