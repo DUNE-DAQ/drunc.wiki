@@ -1,6 +1,6 @@
 # Setup
 
-You first need to set up an OKS nightly/release. Instructions for that are given [here](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area). These instructions work from the RC2 of v5.0.0 (or from the `NFD_DEV_240427_A9` nightly).
+You first need to set up an OKS nightly/release. Instructions for that are given [here](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area) (you can stop when you reach the "_Running the test-session example configuration from appdal_" section). These instructions work from the RC2 of v5.0.0 (or from the `NFD_DEV_240427_A9` nightly).
 
 ## Optional step, if you want to work on `drunc`
 Clone and install `drunc` (better to do that in the `<work_dir>` described in the step above):
