@@ -1,18 +1,27 @@
 # Setup
 
-You need to first set up an OKS nightly. Instructions for that are given [here](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area).
+You first need to set up an OKS nightly/release. Instructions for that are given [here](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area). These instructions work from the RC2 of v5.0.0 (or from the `NFD_DEV_240427_A9` nightly).
 
-Next clone and install `drunc` (better to do that in the `<work_dir>` described in the step above):
+## Optional step, if you want to work on `drunc`
+Clone and install `drunc` (better to do that in the `<work_dir>` described in the step above):
 ```bash
 git@github.com:DUNE-DAQ/drunc.git
 cd drunc
 pip install -e .
 ```
 
-# Changing the RTE script in the configuration
-In the file [test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml), which is used for these tests, you need to modify the `RTE_script` path (around line 125). You can either:
- - modify this line and point it to your RTE script (which should be in your `<work_dir>/install` directory)
- - copy the `appdal/test/config/test-session.data.xml` to your current working directory, and modify that line
+# DAQ Configuration setup
+Depending on the configuration you want to use, you will likely need to change the RTE script location.
+
+Let's say you are using [appdal/test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml), you need to modify the `RTE_script` path (around line 186). There are 2 ways of doing this:
+ - Either you have checked out `appdal`, and you can modify this line and point it to your RTE script (which should be in your `<work_dir>/install` directory) and compile again ;
+ - Or you need to copy the `appdal/test/config/test-session.data.xml` to your current working directory, and modify the line, which you can do with `wget`:
+```bash
+wget https://raw.githubusercontent.com/DUNE-DAQ/appdal/develop/test/config/test-session.data.xml
+```
+
+# DruncPM Configuration setup
+You will need this file: [drunc/data/process-manager.json](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml),
 
 # Running
 Next, you will need 2 terminal windows, one which runs the process manager, the other one a command line interface to it and to the controllers.
