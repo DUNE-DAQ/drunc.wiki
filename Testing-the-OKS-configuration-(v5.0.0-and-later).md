@@ -10,7 +10,7 @@ cd drunc
 pip install -e .
 ```
 
-# DAQ Configuration setup
+# Configuration setup
 Depending on the configuration you want to use, you will likely need to change the RTE script location.
 
 Let's say you are using [appdal/test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml), you need to modify the `RTE_script` path (around line 186). There are 2 ways of doing this:
@@ -21,7 +21,12 @@ wget https://raw.githubusercontent.com/DUNE-DAQ/appdal/develop/test/config/test-
 ```
 
 # DruncPM Configuration setup
-You will need this file: [drunc/data/process-manager.json](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml),
+You will need this file: [drunc/data/process-manager.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager.json). Again 2 choices:
+ - Either you have `git clone`'d `drunc` and it's there in the repository
+ - Or you need to download it:
+```bash
+wget https://raw.githubusercontent.com/DUNE-DAQ/drunc/develop/data/process-manager.json
+```
 
 # Running
 Next, you will need 2 terminal windows, one which runs the process manager, the other one a command line interface to it and to the controllers.
