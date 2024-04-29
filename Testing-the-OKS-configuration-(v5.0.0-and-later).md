@@ -47,7 +47,7 @@ Where `host` is the host on which Shell #1 is running.
 Once there, you can boot:
 ```
 drunc-unified-shell > boot oksconfig test/config/test-session.data.xml test-session
-# OR, if you decided to copy and past test-session.data.xml to PWD:
+# OR, if you decided to wget test-session.data.xml to PWD:
 drunc-unified-shell > boot oksconfig test-session.data.xml test-session
 ```
 
