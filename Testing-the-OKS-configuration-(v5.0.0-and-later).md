@@ -10,7 +10,7 @@ cd drunc
 pip install -e .
 ```
 
-# Configuration setup
+# Getting the DAQ Configuration
 Depending on the configuration you want to use, you will likely need to change the RTE script location.
 
 Let's say you are using [appdal/test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml), you need to modify the `RTE_script` path (around line 186). There are 2 ways of doing this:
@@ -20,7 +20,7 @@ Let's say you are using [appdal/test/config/test-session.data.xml](https://githu
 wget https://raw.githubusercontent.com/DUNE-DAQ/appdal/develop/test/config/test-session.data.xml
 ```
 
-# DruncPM Configuration setup
+# Getting the DruncPM Configuration
 You will need this file: [drunc/data/process-manager.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager.json). Again 2 choices:
  - Either you have `git clone`'d `drunc` and it's there in the repository
  - Or you need to download it:
@@ -35,7 +35,7 @@ Next, you will need 2 terminal windows, one which runs the process manager, the 
 ```bash
 drunc-process-manager file:///path/to/drunc/data/process-manager.json
 ```
-Where `/path/to/drunc/data/process-manager.json` points to [this file](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager.json) that you have just checked out.
+Where `/path/to/drunc/data/process-manager.json` points to the file from the instructions above.
 
 
 ## Shell #2 UI
@@ -147,5 +147,5 @@ drunc-unified-shell > status
 
 ### Getting help
 ```bash
-drunc-unified-shell > help --command fsm
+drunc-unified-shell > describe --command fsm
 ```
