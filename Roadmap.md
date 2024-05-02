@@ -32,6 +32,7 @@ Needs to be extended to include (these are low-hanging fruits):
  - [ ] ELisA logbook
  - [ ] DocDB logbook
  - [ ] pin threading
+
 These are not low-hanging fruits:
  - [ ] Transition sequences (`run_start` `run_stop`, `shutdown`)
  - [ ] Related to the above custom FSM. I plan to do that with transition sequences (so for example, `start`
