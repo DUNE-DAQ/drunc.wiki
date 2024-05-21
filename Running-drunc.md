@@ -1,109 +1,19 @@
 # Running drunc
 
-You will need at least  **3** terminal windows open, and have `drunc` setup in all three of them (either by sourcing the same `env.sh` if you are using a DAQ dev area, or by sourcing the `venv/bin/activate` if you are not).
+You will need **1** terminal windows open, and have `drunc` setup (by sourcing the same `env.sh` from the DAQ dev area explained [here](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area)).
 
-## Shell #1 Process Manager
-This shell will be used to run the process manager, which is simply:
+This shell will be used to run the process manager, the process manager CLI and root controller CLI:
 ```bash
-drunc-process-manager drunc/data/process-manager.json
+drunc-unified-shell file://<where_drunc_is>/data/process-manager.json
 <snip>
 ProcessManager was started on 0.0.0.0:10054
-```
-This means that the process manager was started, and expects command on that host/port. If you want to change the port, you can go and edit `drunc/data/process-manager.json`, you can find it under "command_address". When you want to quit it, you can `ctrl-c` (do not do that now, we want to run the process manager!).
-
-## Shell #2 Process Manager CLI
-If you do not have access to a DUNE-DAQ environment, jump to [these alternative instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc#shell-2-process-manager-cli-only-controllers).
-
-This shell will be the process manager CLI. For this example, let us start a simple DAQ setup. You will need to generate a configuration:
- - create a `conf.json` file with:
-```json
-{
-    "boot": {
-        "run_control": "drunc",
-        "use_connectivity_service": true,
-        "start_connectivity_service": false,
-        "connectivity_service_host": "np04-srv-014",
-        "connectivity_service_port": 30005,
-        "opmon_impl": "cern",
-        "ers_impl": "cern"
-    },
-    "daq_common": {
-        "data_rate_slowdown_factor": 1
-    },
-    "detector": {
-        "clock_speed_hz": 62500000
-    },
-    "readout": {
-        "use_fake_cards": true,
-        "default_data_file": "asset://?label=WIBEth&subsystem=readout"
-    },
-    "trigger": {
-        "trigger_window_before_ticks": 1000,
-        "trigger_window_after_ticks": 1000
-    },
-    "hsi": {
-        "random_trigger_rate_hz": 1.0
-    }
-
-```
-Note that this configuration is using the CERN's Opmon, ERS and connectivity server.
- - Next, create a `dro.json` with:
-```json
-[
-    {
-        "src_id": 100,
-        "geo_id": {
-            "det_id": 3,
-            "crate_id": 1,
-            "slot_id": 0,
-            "stream_id": 0
-        },
-        "kind": "eth",
-        "parameters": {
-            "protocol": "udp",
-            "mode": "fix_rate",
-            "rx_iface": 0,
-            "rx_host": "localhost",
-            "rx_mac": "00:00:00:00:00:00",
-            "rx_ip": "0.0.0.0",
-            "tx_host": "localhost",
-            "tx_mac": "00:00:00:00:00:00",
-            "tx_ip": "0.0.0.0"
-        }
-    },
-    {
-        "src_id": 101,
-        "geo_id": {
-            "det_id": 3,
-            "crate_id": 1,
-            "slot_id": 0,
-            "stream_id": 1
-        },
-        "kind": "eth",
-        "parameters": {
-            "protocol": "udp",
-            "mode": "fix_rate",
-            "rx_iface": 0,
-            "rx_host": "localhost",
-            "rx_mac": "00:00:00:00:00:00",
-            "rx_ip": "0.0.0.0",
-            "tx_host": "localhost",
-            "tx_mac": "00:00:00:00:00:00",
-            "tx_ip": "0.0.0.0"
-        }
-    }
-]
-```
- - Finally, you can run:
-```bash 
-fddaqconf_gen --force -c conf.json --detector-readout-map-file ./dro.json test-config
+drunc-unified-shell >
 ```
 
-Now let us start the process manager CLI, it will to the process manager in shell #1. Assuming the shell #1 was on `np04-srv-019`, this is how you would run it:
+Now let us start the DAQ processes, it will send a message to the process manager:
 ```bash
-drunc-process-manager-shell np04-srv-019:10054
-pm > boot daqconf test-config session-name
-pm > ps
+drunc-unified-shell > boot test/config/test-sesssion.data.xml test-session # to run the appdal configuration in [here](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml)
+drunc-unified-shell > ps
                                             Processes running
 ┏━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┓
 ┃ session      ┃ user     ┃ friendly name   ┃ uuid                                 ┃ alive ┃ exit-code ┃
@@ -113,54 +23,31 @@ pm > ps
 │ session-name │ plasorak │ fakehsi         │ d9a471da-acde-47ae-abe3-98d7f5c1abaa │ True  │ 0         │
 │ session-name │ plasorak │ rulocalhosteth0 │ fc76d990-d32d-44ce-be98-f45c28e1c4cd │ True  │ 0         │
 │ session-name │ plasorak │ trigger         │ b3082787-3039-4df9-bcf9-3d137bea8faf │ True  │ 0         │
-│ session-name │ plasorak │ topcontroller   │ 81901dc8-3417-4870-8ea4-d222fd9a9e12 │ True  │ 0         │
+│ session-name │ plasorak │ root-controller │ 81901dc8-3417-4870-8ea4-d222fd9a9e12 │ True  │ 0         │
+│ ...          │ ...      | ...             | ...                                  | ...   | ...       |
 └──────────────┴──────────┴─────────────────┴──────────────────────────────────────┴───────┴───────────┘
 ```
-We have started 5 processes, the standard DAQ applications, and a `topcontroller` that will control them. The logs and work directory is the `${PWD}` where you executed the `drunc-process-manager-shell`.
+We have started a couple of processes, the standard DAQ applications, and a `root-controller` that will control them. The logs and work directory is the `${PWD}` where you executed the `drunc-unified-shell`.
 
 To kill the processes, you can do
 ```bash
-pm > kill --user plasorak
+drunc-unified-shell > kill --user plasorak
 # or
-pm > kill --session session-name
+drunc-unified-shell > kill --session test-session
 # or
-pm > kill --name trigger
+drunc-unified-shell > kill --name dfo
 ```
 There are many more functionalities to the shell, head over to the [process manager CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager-CLI) to see how to interact with it.
 
-## Shell #2 Process Manager CLI (only controllers)
-This shell will be the process manager CLI. In this example, we will start 2 controllers, one will be controlling the other.
+Next, let's send commands to the `root-controller`. These commands will be propagated by it to other applications, to see which application a controller controls, you can use `ls`:
 ```bash
-drunc-process-manager-shell np04-srv-019:10054 # make sure this is the correct address
-pm > boot drunc drunc/data/controller-boot-many.json plasorak
-<snip>
-pm > ps
-                                        Processes running
-┏━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┓
-┃ session  ┃ user     ┃ friendly name ┃ uuid                                 ┃ alive ┃ exit-code ┃
-┡━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━┩
-│ plasorak │ plasorak │ topcontroller │ fd74e6da-b449-486f-952f-72b77c4b91bf │ True  │ 0         │
-│ plasorak │ plasorak │ controller0   │ 91e4135c-0c3c-40ca-84aa-590cc3b21133 │ True  │ 0         │
-└──────────┴──────────┴───────────────┴──────────────────────────────────────┴───────┴───────────┘
-```
-That's it you have started 2 controllers. You can now follow the instructions below, but of course, you will not record any data.
-
-There are many more functionalities to the shell, head over to the [process manager CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager-CLI) to see how to interact with it.
-
-
-## Shell #3 Controller CLI
-Assuming you are following these instructions, you now have a `topcontroller` running. To connect to it, you can use the `drunc-controller-shell` as such:
-```bash
-drunc-controller-shell np04-srv-019:3600
-<snip>
-INFO "ControllerShell": You are in control.
-drunc-controller >
+drunc-unified-shell > ls
+['ru-controller', 'df-controller', 'trg-controller', 'hsi-controller']
 ```
 
-Let us send some commands to the controller then!
 ```bash
-drunc-controller > describe
-                                                        topcontroller.session-name (controller) commands
+drunc-unified-shell > describe
+                                                        root-controller.test-session (controller) commands
 ┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃ name                ┃ input type                 ┃ return type                       ┃ help                                                                ┃
 ┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
@@ -180,29 +67,36 @@ drunc-controller > describe
 │ surrender_control   │ None                       │ generic_pb2.PlainText             │ Surrender control of self and children                              │
 │ who_is_in_charge    │ None                       │ generic_pb2.PlainText             │ Get who is in control of self                                       │
 └─────────────────────┴────────────────────────────┴───────────────────────────────────┴─────────────────────────────────────────────────────────────────────┘
-drunc-controller > ls
-['dataflow0', 'dfo', 'fakehsi', 'rulocalhosteth0', 'trigger']
-drunc-controller > describe --command fsm
-                           topcontroller.session-name (controller) commands
+
+drunc-unified-shell > describe --command fsm
+                           root-controller.test-session (controller) commands
 ┏━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
 ┃ name ┃ input type                ┃ return type                       ┃ help ┃ Command arguments ┃
 ┡━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
 │ conf │ controller_pb2.FSMCommand │ controller_pb2.FSMCommandResponse │      │                   │
 └──────┴───────────────────────────┴───────────────────────────────────┴──────┴───────────────────┘
-drunc-controller > fsm conf
+drunc-unified-shell > fsm conf
 <snip>
-          conf execution report
-┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
-┃ Name                ┃ Command success ┃
-┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
-│ <root>              │ Yes             │
-│ ├── dataflow0       │ Yes             │
-│ ├── fakehsi         │ Yes             │
-│ ├── trigger         │ Yes             │
-│ ├── rulocalhosteth0 │ Yes             │
-│ └── dfo             │ Yes             │
-└─────────────────────┴─────────────────┘
-drunc-controller > describe --command fsm
+                   conf execution report
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃ Name                 ┃ Command execution ┃ FSM transition ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ root-controller      │ success           │ success        │
+│   hsi-controller     │ success           │ success        │
+│     hsi-01           │ success           │ success        │
+│   ru-controller      │ success           │ success        │
+│     ru-01            │ success           │ success        │
+│   trg-controller     │ success           │ success        │
+│     tc-maker-1       │ success           │ success        │
+│     mlt              │ success           │ success        │
+│     hsi-to-tc-app    │ success           │ success        │
+│   df-controller      │ success           │ failed         │
+│     tp-stream-writer │ success           │ success        │
+│     df-01            │ success           │ success        │
+│     df-02            │ success           │ success        │
+│     dfo-01           │ failed            │ failed         │
+└──────────────────────┴───────────────────┴────────────────┘
+drunc-unified-shell > describe --command fsm
                                                 topcontroller.session-name (controller) commands
 ┏━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 ┃ name  ┃ input type                ┃ return type                       ┃ help ┃ Command arguments                                          ┃
@@ -212,27 +106,19 @@ drunc-controller > describe --command fsm
 │       │                           │                                   │      │ trigger_rate (FLOAT OPTIONAL) default: 1.0 help:           │
 │ scrap │ controller_pb2.FSMCommand │ controller_pb2.FSMCommandResponse │      │                                                            │
 └───────┴───────────────────────────┴───────────────────────────────────┴──────┴────────────────────────────────────────────────────────────┘
-drunc-controller > fsm start run_number 55
+drunc-unified-shell > fsm start
 ```
 Etc.
 
-What we have done:
- - `INFO "ControllerShell": You are in control.`: made sure we are able to control the controller (someone else could be in control, in which case the FSM commands will not work)
- - `describe`: asked the controller to describe itself (and rendered the information in a table)
- - `ls`: listed the children (in this case all DAQ applications)
- - `describe --command fsm`: asked the controller which FSM command it is expecting and what arguments
- - `fsm conf`: configured the DAQ application
- - `fsm start run_number 55`: started run 55.
-
 Let's take the DAQ for a spin:
 ```bash
-drunc-controller > fsm enable_triggers
+drunc-unified-shell > fsm enable_triggers
 [...we wait for a bit of time, to get a file...]
-drunc-controller > fsm disable_triggers
-drunc-controller > fsm drain_dataflow
-drunc-controller > fsm stop_trigger_sources
-drunc-controller > fsm stop
-drunc-controller > fsm scrap
+drunc-unified-shell > fsm disable_triggers
+drunc-unified-shell > fsm drain_dataflow
+drunc-unified-shell > fsm stop_trigger_sources
+drunc-unified-shell > fsm stop
+drunc-unified-shell > fsm scrap
 ```
 
 Several things to note:
@@ -243,4 +129,7 @@ Several things to note:
 You can now head to the [controller CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Controller-CLI) for more information.
 
 # Shutting down
-You can head to shell #1 and `ctrl-c`, it should kill every process it manages. If you want to be less brutal, head to shell #2 and `kill` your session first, you will be able to make sure that no process is running by doing `ps` after that.
+```bash
+drunc-unified-shell > kill --session test-session
+drunc-unified-shell > quit
+```
