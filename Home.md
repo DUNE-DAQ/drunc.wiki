@@ -1,7 +1,7 @@
 Welcome to `drunc` wiki!
 
 # Release notes
-... are (here)[https://github.com/DUNE-DAQ/drunc/wiki/Release-notes]
+... are [here](https://github.com/DUNE-DAQ/drunc/wiki/Release-notes)
 
 ## Setting up
 If you are simply trying to run `drunc` you have several options for setting it up:
