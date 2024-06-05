@@ -5,6 +5,8 @@ This document refers to the Process manager in particular. Its proto file can be
 # Messages
 Remember that all the messages sent to and received from the process manager follow the `drunc` schema described [here](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc#command-structure). All the messages described here will end up in some form or another in the `data` fields of the `Request` and `Response` after being `Any`fied.
 
+Note that the `ProcessManager` does not have children, so the `children` field will always be an empty array in the `Response`.
+
 ## ProcessRestriction
 This message represents a set of hosts one which a process is allowed to run. This has not been particularly well thought off, but the assumption here is that there will either be a list of acceptable hosts or a list of groups of hosts on which the process can be run.
 
@@ -12,40 +14,6 @@ This message represents a set of hosts one which a process is allowed to run. Th
 message ProcessRestriction {
   repeated string allowed_hosts = 1;
   repeated string allowed_host_types = 2;
-}
-```
-
-## CommandNotificationMessage
-This is not used and should be deleted.
-
-```
-message CommandNotificationMessage {
-  string user = 1;
-  string command = 2;
-}
-```
-
-## GenericNotificationMessage
-This is not used and should be deleted.
-
-```
-message GenericNotificationMessage {
-  string message = 1;
-}
-```
-
-## ExceptionNotification
-This is not used. The idea was to detect process exceptions, serialise them and pass them back to the client. I am not even sure this is possible so this can ignored for now.
-
-```
-message ExceptionNotification {
-  message StackLine{
-    string line_text = 1;
-    string line_number = 2;
-    string file = 3;
-  };
-  string error_text = 1;
-  repeated StackLine stack_trace = 2;
 }
 ```
 
@@ -182,6 +150,40 @@ A list of [ProcessInstance](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manag
 ```
 message ProcessInstanceList{
   repeated ProcessInstance values = 1;
+}
+```
+
+## CommandNotificationMessage
+This is not used and should be deleted.
+
+```
+message CommandNotificationMessage {
+  string user = 1;
+  string command = 2;
+}
+```
+
+## GenericNotificationMessage
+This is not used and should be deleted.
+
+```
+message GenericNotificationMessage {
+  string message = 1;
+}
+```
+
+## ExceptionNotification
+This is not used. The idea was to detect process exceptions, serialise them and pass them back to the client. I am not even sure this is possible so this can ignored for now.
+
+```
+message ExceptionNotification {
+  message StackLine{
+    string line_text = 1;
+    string line_number = 2;
+    string file = 3;
+  };
+  string error_text = 1;
+  repeated StackLine stack_trace = 2;
 }
 ```
 
