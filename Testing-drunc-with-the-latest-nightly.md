@@ -60,7 +60,7 @@ wget https://raw.githubusercontent.com/DUNE-DAQ/drunc/develop/data/process-manag
 ```bash
 drunc-unified-shell file://</path/to/drunc>/data/process-manager.json
 ```
-Where `/path/to/drunc/data/process-manager.json` points to the file from the instructions above.
+Where `</path/to/drunc>/data/process-manager.json` points to the file from the instructions above.
 
 Once there, you can boot:
 ```
