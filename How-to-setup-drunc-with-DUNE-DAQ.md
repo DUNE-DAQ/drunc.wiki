@@ -26,12 +26,12 @@ You will need to `cd` the directory that is denoted `<some directory>` above and
 ```bash
 git clone git@github.com:DUNE-DAQ/druncschema
 cd druncschema
-pip install .
+pip install -e .
 cd ..
 
 git clone git@github.com:DUNE-DAQ/drunc
 cd drunc
-pip install .
+pip install -e .
 cd ..
 ```
 
