@@ -20,7 +20,6 @@ cd ..
 source env.sh
 
 dbt-build
-
 dbt-workarea-env
 ```
 
