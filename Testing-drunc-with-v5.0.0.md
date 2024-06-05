@@ -1,20 +1,48 @@
 # Setup
 
-You first need to set up an OKS nightly/release. Instructions for that are given [here](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area) (you can stop when you reach the "_Running the test-session example configuration from appdal_" section). These instructions work from the RC2 of v5.0.0 (or from the `NFD_DEV_240427_A9` nightly).
+You first need to set up an OKS nightly/release.
 
-## Optional step, if you want to work on `drunc`
+```bash
+cd <directory_above_where_you_want_the_new_software_area>
+
+source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
+
+setup_dbt latest_v5
+
+dbt-create -n NFD_DEV_240605_A9 <work_dir>
+
+cd <work_dir>/sourcecode
+
+git clone https://github.com/DUNE-DAQ/appdal.git -b develop
+git clone https://github.com/DUNE-DAQ/coredal.git -b develop
+
+source env.sh
+
+dbt-build
+
+dbt-workarea-env
+```
+
+## Optional step, if you want to develop `drunc`, or use the latest and greatest version of drunc
+
 Clone and install `drunc` (better to do that in the `<work_dir>` described in the step above):
 ```bash
+cd <work_dir>
+
 git@github.com:DUNE-DAQ/drunc.git
 cd drunc
+pip install -e .
+
+cd <work_dir>
+
+git@github.com:DUNE-DAQ/druncschema.git
+cd druncschema
 pip install -e .
 ```
 
 # Getting the DAQ Configuration
-Depending on the configuration you want to use, you will likely need to change the RTE script location.
-
-Let's say you are using [appdal/test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml), you need to modify the `RTE_script` path (around line 186). There are 2 ways of doing this:
- - Either you have checked out `appdal`, and you can modify this line and point it to your RTE script (which should be in your `<work_dir>/install` directory) and compile again ;
+Let's say you are using the default: [appdal/test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml).
+ - Either you have cloned `appdal`, and you can modify this line and point it to your RTE script (which should be in your `<work_dir>/install` directory) and compile (`dbt-build`)again ;
  - Or you need to copy the `appdal/test/config/test-session.data.xml` to your current working directory, and modify the line, which you can do with `wget`:
 ```bash
 wget https://raw.githubusercontent.com/DUNE-DAQ/appdal/develop/test/config/test-session.data.xml
@@ -29,26 +57,16 @@ wget https://raw.githubusercontent.com/DUNE-DAQ/drunc/develop/data/process-manag
 ```
 
 # Running
-Next, you will need 2 terminal windows, one which runs the process manager, the other one a command line interface to it and to the controllers.
-
-## Shell #1 Process manager
 ```bash
-drunc-process-manager file:///path/to/drunc/data/process-manager.json
+drunc-unified-shell file:///path/to/drunc/data/process-manager.json
 ```
 Where `/path/to/drunc/data/process-manager.json` points to the file from the instructions above.
 
-
-## Shell #2 UI
-```bash
-drunc-unified-shell grpc://host:10054
-```
-Where `host` is the host on which Shell #1 is running.
-
 Once there, you can boot:
 ```
-drunc-unified-shell > boot oksconfig test/config/test-session.data.xml test-session
+drunc-unified-shell > boot test/config/test-session.data.xml test-session
 # OR, if you decided to wget test-session.data.xml to PWD:
-drunc-unified-shell > boot oksconfig test-session.data.xml test-session
+drunc-unified-shell > boot test-session.data.xml test-session
 ```
 
 
@@ -141,7 +159,7 @@ drunc-unified-shell > flush
 ### Starting the run
 ```bash
 drunc-unified-shell > fsm conf
-drunc-unified-shell > fsm start
+drunc-unified-shell > fsm start run_number 123
 drunc-unified-shell > fsm enable_trigger
 drunc-unified-shell > status
 ```
