@@ -3,7 +3,7 @@
 We use [Google's Remote Procedural Call](https://grpc.io/) to handle network calls between the client and server. 
 
 # Command structure
-Any command sent to a `drunc` server has the same basic structure:
+Any command sent to a `drunc` server has the same basic structure, defined [here](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/request_response.proto):
 ```
 message Request {
   Token token = 1;
@@ -11,13 +11,28 @@ message Request {
 }
 
 message Response {
-  Token token = 1;
-  optional google.protobuf.Any data = 2;
+  string name = 1; // Name of the entity responding
+  Token token = 2; // The token of the sender
+  optional google.protobuf.Any data = 3; // Any arbitrary data returned by the command
+  ResponseFlag flag = 4; // Whether the command was successfull ON SELF ONLY!
+  repeated Response children = 5; // an array of the responses of the children, if there are children
 }
+
+enum ResponseFlag {
+  EXECUTED_SUCCESSFULLY = 0;
+  FAILED = 1;
+  NOT_EXECUTED_NOT_IMPLEMENTED = 2;
+  NOT_EXECUTED_NOT_IN_CONTROL = 3;
+  NOT_EXECUTED_NOT_AUTHORISED = 4;
+  DRUNC_EXCEPTION_THROWN = 5;
+  UNHANDLED_EXCEPTION_THROWN = 6;
+  NOT_EXECUTED_BAD_REQUEST_FORMAT = 7;
+}
+
 ```
 
 ## `Token`s
-Have the following form:
+Have the following form, defined [here](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/token.proto):
 ```
 message Token {
   string token = 1;
@@ -29,31 +44,22 @@ Right now, this token can be anything, simply because the authorisation/authenti
 
 ## Command data
 
-The payload is a `google.protobuf.Any`, and it's not a required field. This does not mean that there is no structure for the payload, in fact, the payload is dictated by schemas, but it should be packaged inside the data field of the `Request` to this format.
+The payload is a `google.protobuf.Any`, and it's not a required field. This does not mean that there is no structure for the payload, in fact, the payload is dictated by protobuf schemas too, but it should be packaged inside the data field of the `Request` to this format.
 
 Similarly, the endpoint can answer (or not) with data, packaged inside an `Any` message.
 
 # Command execution
 
-Every time you send a command, `drunc` will check that you are allowed to execute the command, unpack the data to the appropriate format and try to execute it. If all these steps are successful you should get a response with the format above, data (optionally, if it makes sense to return any) and the sender's token (PL: although maybe we don't need the sender's token?).
+Every time you send a command, `drunc` will check that you are allowed to execute the command, unpack the data to the appropriate format and try to execute it. If all these steps are successful you should get a response with the format above, data (optionally, if it makes sense to return any), the sender's token, the name of the process that executed it, a response flag and a vector of the response from the children.
 
 You can send RPC from python, node, C++ [and many more](https://grpc.io/docs/).
 
 ## Exception handling
 
-If any of the steps above fails, the RPC is interrupted, and no data is returned. Sometimes, you may be able to format the error into human-readable text or stack by carefully examining the exception that was thrown (on the client side). The logic in [here](https://github.com/DUNE-DAQ/drunc/blob/55f0498f7732265ee808799a405962155f8ca2bc/src/drunc/controller/utils.py#L23-L62) does this.
-Right now, RPC interruption can lead to a `Stacktrace` or `PlainText` message.
-
-The `Stacktrace` message has the format:
+If any of the steps above fails, the RPC is interrupted, and a `Stacktrace` object is returned data is returned, you may otherwise get a `PlainText` message. The `Stacktrace` message has the [format](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/generic.proto):
 ```
-message ExceptionNotification {
-  message StackLine{
-    string line_text = 1;
-    string line_number = 2;
-    string file = 3;
-  };
-  string error_text = 1;
-  repeated StackLine stack_trace = 2;
+message Stacktrace{
+  repeated string text = 1;
 }
 ```
 
@@ -92,9 +98,9 @@ message CommandDescription {
 }
 ```
  - `name` is the name of the RPC
- - `data_type` is the format of the data that is expected inside the [`Request`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/request_response.proto#L8)'s data. This data is encoded in an `Any` format and decoded prior to command execution
+ - `data_type` is the format of the `data` field that is expected inside the `Request`. This data is encoded in an `Any` format and decoded prior to command execution
  - `help` is a string providing help
- - `return_type` is the format of the data that should be expected inside the [`Response`](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/request_response.proto#L13) if the command execution was successful.
+ - `return_type` is the format of the `data` field that should be expected inside the `Response` if the command execution was successful.
 
 For broadcasting, there is right now only one format that the `describe` command can fill, with a description of the Kafka service that is used to broadcast the log messages:
 ```
