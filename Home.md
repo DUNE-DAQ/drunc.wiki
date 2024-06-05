@@ -15,7 +15,7 @@ If you need more details:
  - [Unified CLI documentation](https://github.com/DUNE-DAQ/drunc/wiki/Unified-CLI) (this CLI is a merging of the controller and process manager CLIs).
 
 # Testing drunc
- - [Instructions for develop](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-develop)
+ - [Instructions for the latest nightly on the v5 variant](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-the-latest-nightly)
  - [Instructions for v5.0.0 (OKS)](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-v5.0.0)
  - [Instructions for v4.2.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0)
 
