@@ -12,8 +12,8 @@ git clone # any DUNE-DAQ package needed
 
 cd ..
 
-dbt-workarea-env
 dbt-build
+dbt-workarea-env
 ```
 
 # _Optionally_ installing `drunc` from its sources
