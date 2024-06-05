@@ -3,22 +3,20 @@
 ## Starting
 ... can be done directly with the address of the process manager
 ```bash
-drunc-process-manager-shell localhost:10054
+drunc-process-manager-shell grpc://localhost:10054
 ```
-
-One can also supply the `--log-level` and whether CLI traceback should be rendered (`--traceback`).
 
 ## Booting processes
 This is done with the `boot` command.
 
 It takes the following arguments (in this order):
- - `conf_type`: this has to be either `daqconf`, `OKS` or `drunc`,
  - `boot_configuration`: the path where the configuration can be found,
  - `session_name`: the name of the session.
 
 Options are:
- - `--log_level/-l`: controller log level (only works with `daqconf` configurations, where controller configurations are generated on the fly). Defaults to `INFO`.
- - `--user/-u`: the user that should start, defaults to the current username.
+ - `--no-override-logs/--override-logs`: Decides whether to override the logs, if the `--override-logs` file is set the logs will not be timestamped, otherwise if `--no-overrride-logs` is set the logs will be timestamped. The timestamp will appear in the filename.
+ - `-l/--log-level`: Sets the log level
+ - `-u/--user`: Selects the process of the defined user, default is `$USER`.
 
 ### Caveats
 Note that in case you are running without a DUNE-DAQ environment, the OKS configuration type will not work. You will not be able to generate `daqconf` configuration, however, you may be able to boot processes with it, if the configuration points to a valid DUNE-DAQ environment in the target host.
