@@ -3,7 +3,7 @@
 ## Starting
 ... can be done directly with the address of the process manager
 ```bash
-drunc-process-manager-shell np04-srv-019:10054
+drunc-process-manager-shell localhost:10054
 ```
 
 One can also supply the `--log-level` and whether CLI traceback should be rendered (`--traceback`).
