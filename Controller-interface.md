@@ -107,31 +107,30 @@ where:
  - `children_nodes` is used to address the command to one or more children. If one wants to send a command to a specific list of children they can be specified as a list here. If no list is specified, the controller will send the FSM command to all the children.
  - `data` is the internal drunc message that gets derived from the FSMInterfaces. The user should not fill this out manually.
 
-## FSMCommandResponseCode
+## FSMResponseFlag
 Is a simple enum to understand if the command was successful or not:
 ```
-enum FSMCommandResponseCode {
-  SUCCESSFUL = 0;
-  UNSUCCESSFUL = 1;
-  INVALID_TRANSITION = 2;
+enum FSMResponseFlag {
+  FSM_EXECUTED_SUCCESSFULLY = 0;
+  FSM_FAILED = 1;
+  FSM_INVALID_TRANSITION = 2;
+  FSM_NOT_EXECUTED_EXCLUDED = 3;
 }
 ```
 
 ## FSMCommandResponse
-The format is described in [here](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/controller.proto#L37C1-L42C2):
+The format is described in [here](https://github.com/DUNE-DAQ/druncschema/blob/develop/schema/druncschema/controller.proto):
 ```
 message FSMCommandResponse{
-  FSMCommandResponseCode successful = 1;
+  FSMResponseFlag flag = 1;
   string command_name = 2;
   google.protobuf.Any data = 3;
-  map<string,FSMCommandResponseCode> children_successful = 4;
 }
 ```
 where:
- - `successful` is a simple enum describing the FSM command's successful execution or not
+ - `flag` is a simple enum describing the FSM command's successful execution or not
  - `command_name` is the command that was executed.
  - `data` is the returned data for the FSM transition (which can be safely ignored for now, since it's not used)
- - `children_successful` is a map of children_name/FSMCommandResponseCode.
 
 
 # Endpoints
