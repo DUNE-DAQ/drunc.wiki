@@ -16,6 +16,7 @@ cd <work_dir>/sourcecode
 git clone https://github.com/DUNE-DAQ/appdal.git -b develop
 git clone https://github.com/DUNE-DAQ/coredal.git -b develop
 
+cd ..
 source env.sh
 
 dbt-build
