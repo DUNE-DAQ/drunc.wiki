@@ -9,7 +9,7 @@ source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 
 setup_dbt latest_v5
 
-dbt-create -n NFD_DEV_YYMMDD_A9 <work_dir> # At or later NFD_DEV_240605_A9
+dbt-create -n NFD_DEV_YYMMDD_A9 <work_dir> # NFD_DEV_240605_A9 or newer
 
 cd <work_dir>/sourcecode
 
