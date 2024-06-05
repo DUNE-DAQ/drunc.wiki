@@ -19,7 +19,6 @@ dbt-build
 # _Optionally_ installing `drunc` from its sources
 A couple of reasons for doing this:
 - You want the latest and greatest `drunc`,
-- Your nightly is older than `NAFD23-10-16`,
 - You want to modify `drunc`.
 
 You will need to `cd` the directory that is denoted `<some directory>` above and install `drunc` and `druncschema`:
