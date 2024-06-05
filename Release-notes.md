@@ -56,6 +56,7 @@ If you are using `fsm.data.xml` from `appdal`, [here](https://github.com/DUNE-DA
  - just before `conf`
  - just after `conf`
  - just after `start`
+
 Right now the file is the same for all the three transition, but hopefully it's not too complicated for you to understand what you'd need to modify to get different ones.
 
 ## File run registry
