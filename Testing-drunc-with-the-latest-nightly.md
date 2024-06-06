@@ -13,8 +13,9 @@ dbt-create -n NFD_DEV_YYMMDD_A9 <work_dir> # NFD_DEV_240605_A9 or newer
 
 cd <work_dir>/sourcecode
 
+# List below is indicative
 git clone https://github.com/DUNE-DAQ/appdal.git -b develop
-git clone https://github.com/DUNE-DAQ/coredal.git -b develop
+git clone https://github.com/DUNE-DAQ/coredal.git -b develop # maybe don't clone this one, it takes ages to compile it.
 
 cd ..
 source env.sh
@@ -159,7 +160,7 @@ drunc-unified-shell > flush
 ### Starting the run
 ```bash
 drunc-unified-shell > fsm conf
-drunc-unified-shell > fsm start run_number 123
+drunc-unified-shell > fsm start run_number 123 # Note the run number here!
 drunc-unified-shell > fsm enable_trigger
 drunc-unified-shell > status
 ```
@@ -172,7 +173,12 @@ drunc-unified-shell > fsm stop
 drunc-unified-shell > fsm scrap
 ```
 
-### Getting help
+### Getting help on FSM commands
 ```bash
 drunc-unified-shell > describe --command fsm
 ```
+
+### Caveats
+ - The FSM sequences have been implemented. This is the occasion for you to revise the DAQ FSM! So you will actually need to send `enable_trigger`, `drain_dataflow`, `disable_trigger`, `stop_trigger_sources`...
+ - The thread pinning file that is used is specified in `appdal/config/appdal/fsm.data.xml`, it's `readoutlibs/share/config/cpupins/cpupin-example.json` before and after `conf`, and after `start`. In this example, it's the same for all the pre and post transitions, but that can modified (do check out `fsm.data.xml`, you should be able to figure out how).
+
