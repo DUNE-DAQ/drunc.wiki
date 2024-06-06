@@ -179,6 +179,6 @@ drunc-unified-shell > describe --command fsm
 ```
 
 ### Caveats
- - The FSM sequences have been implemented. This is the occasion for you to revise the DAQ FSM! So you will actually need to send `enable_trigger`, `drain_dataflow`, `disable_trigger`, `stop_trigger_sources`...
+ - The FSM sequences have *not* been implemented. This is the occasion for you to revise the DAQ FSM! So you will actually need to send `enable_trigger`, `drain_dataflow`, `disable_trigger`, `stop_trigger_sources`...
  - The thread pinning file that is used is specified in `appdal/config/appdal/fsm.data.xml`, it's `readoutlibs/share/config/cpupins/cpupin-example.json` before and after `conf`, and after `start`. In this example, it's the same for all the pre and post transitions, but that can modified (do check out `fsm.data.xml`, you should be able to figure out how).
 
