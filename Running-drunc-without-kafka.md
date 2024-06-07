@@ -17,7 +17,7 @@ In the above, `file://data/process-manager-pocket.json` contains the configurati
 * `-n/-n_processes` - boots the defined number of processes, defaults to `1`
 * `-s/--sleep` - sets the duration for sleeping, defaults to `10`
 * `--n_sleeps` - sets the multiple of `-s/--sleep` the process will sleep for before exiting, defaults to `6`
-
+Note - once these commands have finished executing and you run `ps` they will still there, you can clean these from memory using `flush`.
 
 # To achieve the following with a containerized `kafka`
 Note - you will need an instance of `docker` installed on your local host.
