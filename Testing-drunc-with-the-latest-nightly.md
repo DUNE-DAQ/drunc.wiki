@@ -50,18 +50,23 @@ wget https://raw.githubusercontent.com/DUNE-DAQ/appdal/develop/test/config/test-
 ```
 
 # Getting the DruncPM Configuration
-You will need this file: [drunc/data/process-manager.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager.json). Again 2 choices:
+You will need on of the following file:
+ - [drunc/data/process-manager-no-kafka.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-no-kafka.json).
+ - [drunc/data/process-manager-CERN-kafka.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-CERN-kafka.json).
+ - [drunc/data/process-manager-pocket-kafka.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-pocket-kafka.json).
+
+Again 2 choices:
  - Either you have `git clone`'d `drunc` and it's there in the repository
  - Or you need to download it:
 ```bash
-wget https://raw.githubusercontent.com/DUNE-DAQ/drunc/develop/data/process-manager.json
+wget https://raw.githubusercontent.com/DUNE-DAQ/drunc/develop/data/process-manager-CERN-kafka.json
 ```
 
 # Running
 ```bash
-drunc-unified-shell file://</path/to/drunc>/data/process-manager.json
+drunc-unified-shell file://</path/to/drunc>/data/process-manager-CERN-kafka.json
 ```
-Where `</path/to/drunc>/data/process-manager.json` points to the file from the instructions above.
+Where `</path/to/drunc>/data/process-manager-CERN-kafka.json` points to the file from the instructions above.
 
 Once there, you can boot:
 ```
