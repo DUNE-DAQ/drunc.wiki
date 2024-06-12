@@ -4,7 +4,7 @@ You will need **1** terminal windows open, and have `drunc` setup (by sourcing t
 
 This shell will be used to run the process manager, the process manager CLI and root controller CLI:
 ```bash
-drunc-unified-shell file://<where_drunc_is>/data/process-manager.json
+drunc-unified-shell file://<where_drunc_is>/data/process-manager-CERN-kafka.json ## or data/process-manager-no-kafka.json or data/process-manager-pocket-kafka.json
 <snip>
 ProcessManager was started on 0.0.0.0:10054
 drunc-unified-shell >
