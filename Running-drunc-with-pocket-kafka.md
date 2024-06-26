@@ -1,6 +1,4 @@
-# To setup `drunc` without `DUNE`-specific dependencies and `kafka`
-
-## Setup
+# Setup
 ```
 git clone git@github.com:DUNE-DAQ/drunc.git # This will clone the drunc repo into your working directory
 cd drunc
