@@ -19,6 +19,6 @@ pip install .
 cd ..
 ```
 
-You can now follow the instructions about setting up your own Kafka instance [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-when-Kafka-is-not-provided).
+You can now follow the instructions about setting up your own Kafka instance [here](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-with-pocket-kafka).
 
 After that head to the [running instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
