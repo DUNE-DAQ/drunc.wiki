@@ -1,0 +1,1 @@
+![FSM](https://github.com/DUNE-DAQ/drunc/blob/develop/docs/FSM.png)
