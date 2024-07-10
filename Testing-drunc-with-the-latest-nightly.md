@@ -43,14 +43,6 @@ cd druncschema
 pip install -e .
 ```
 
-# Getting the DAQ Configuration
-Let's say you are using the default: [appmodel/test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml).
- - Either you have cloned `appmodel`, and you can modify this line and point it to your RTE script (which should be in your `<work_dir>/install` directory) and compile (`dbt-build`)again ;
- - Or you need to copy the `appmodel/test/config/test-session.data.xml` to your current working directory, and modify the line, which you can do with `wget`:
-```bash
-wget https://raw.githubusercontent.com/DUNE-DAQ/appmodel/develop/test/config/test-session.data.xml
-```
-
 # Getting the DruncPM Configuration
 You will need on of the following file:
  - [drunc/data/process-manager-no-kafka.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-no-kafka.json).
@@ -62,6 +54,14 @@ Again 2 choices:
  - Or you need to download it:
 ```bash
 wget https://raw.githubusercontent.com/DUNE-DAQ/drunc/develop/data/process-manager-CERN-kafka.json
+```
+
+# Getting the DAQ Configuration
+Let's say you are using the default: [appmodel/test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml).
+ - Either you have cloned `appmodel`, and you can modify this line and point it to your RTE script (which should be in your `<work_dir>/install` directory) and compile (`dbt-build`)again ;
+ - Or you need to copy the `appmodel/test/config/test-session.data.xml` to your current working directory, and modify the line, which you can do with `wget`:
+```bash
+wget https://raw.githubusercontent.com/DUNE-DAQ/appmodel/develop/test/config/test-session.data.xml
 ```
 
 # Running
