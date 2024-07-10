@@ -44,7 +44,7 @@ pip install -e .
 ```
 
 # Getting the DruncPM Configuration
-You will need on of the following file:
+You will need one of the following file:
  - [drunc/data/process-manager-no-kafka.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-no-kafka.json).
  - [drunc/data/process-manager-CERN-kafka.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-CERN-kafka.json).
  - [drunc/data/process-manager-pocket-kafka.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-pocket-kafka.json).
@@ -66,9 +66,14 @@ wget https://raw.githubusercontent.com/DUNE-DAQ/appmodel/develop/test/config/tes
 
 # Running
 ```bash
-drunc-unified-shell file://</path/to/drunc>/data/process-manager-CERN-kafka.json
+drunc-unified-shell <configuration>
 ```
-Where `</path/to/drunc>/data/process-manager-CERN-kafka.json` points to the file from the instructions above.
+Where `<configuration>` points to the file from the instructions above, which can either be one of the defined types:
+ - `k8s`
+ - `ssh-CERN-kafka`
+ - `ssh-kafka`
+ - `ssh-standalone`
+These are the packaged configurations found in `drunc/src/drunc/data/process-manager`. The configuration can also be defined relative to the current working directory (defined with a `file://` prefix) as e.g. `file://data/process-manager-no-kafka.json` if working from the `drunc` root.
 
 Once there, you can boot:
 ```
