@@ -9,13 +9,13 @@ source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 
 setup_dbt latest_v5
 
-dbt-create -n NFD_DEV_YYMMDD_A9 <work_dir> # NFD_DEV_240605_A9 or newer
+dbt-create -n NFD_DEV_YYMMDD_A9 <work_dir> # NFD_DEV_240705_A9 or newer
 
 cd <work_dir>/sourcecode
 
 # List below is indicative
-git clone https://github.com/DUNE-DAQ/appdal.git -b develop
-git clone https://github.com/DUNE-DAQ/coredal.git -b develop # maybe don't clone this one, it takes ages to compile it.
+git clone https://github.com/DUNE-DAQ/appmodel.git -b develop
+git clone https://github.com/DUNE-DAQ/confmodel.git -b develop # maybe don't clone this one, it takes ages to compile it.
 
 cd ..
 source env.sh
