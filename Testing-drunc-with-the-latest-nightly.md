@@ -10,6 +10,8 @@ source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt latest_v5
 
 dbt-create -n NFD_DEV_YYMMDD_A9 <work_dir> # NFD_DEV_240705_A9 or newer
+# Or, to use the v5.1.0 rc1 candidate release
+# dbt-create -b candidate fddaq-v5.1.0-rc1-a9 <work_dir>
 
 cd <work_dir>/sourcecode
 
