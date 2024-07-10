@@ -42,11 +42,11 @@ pip install -e .
 ```
 
 # Getting the DAQ Configuration
-Let's say you are using the default: [appdal/test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml).
- - Either you have cloned `appdal`, and you can modify this line and point it to your RTE script (which should be in your `<work_dir>/install` directory) and compile (`dbt-build`)again ;
- - Or you need to copy the `appdal/test/config/test-session.data.xml` to your current working directory, and modify the line, which you can do with `wget`:
+Let's say you are using the default: [appmodel/test/config/test-session.data.xml](https://github.com/DUNE-DAQ/appdal/blob/develop/test/config/test-session.data.xml).
+ - Either you have cloned `appmodel`, and you can modify this line and point it to your RTE script (which should be in your `<work_dir>/install` directory) and compile (`dbt-build`)again ;
+ - Or you need to copy the `appmodel/test/config/test-session.data.xml` to your current working directory, and modify the line, which you can do with `wget`:
 ```bash
-wget https://raw.githubusercontent.com/DUNE-DAQ/appdal/develop/test/config/test-session.data.xml
+wget https://raw.githubusercontent.com/DUNE-DAQ/appmodel/develop/test/config/test-session.data.xml
 ```
 
 # Getting the DruncPM Configuration
