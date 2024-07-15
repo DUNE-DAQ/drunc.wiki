@@ -1,3 +1,29 @@
+# v0.10.0
+Combining all of v0.8.0, v0.9.0, and v0.10.0
+## Removing zombie processes
+Gunicorn interprets `SIGTERM` as restart, an `EXIT` trap to kill all the processes actually introduced restarts to connectivity applications and the controllers were not being killed. The trap is now removed and `SIGTERM` is not sent on kill.
+
+## Packaging `drunc-unified-shell` configurations with the code
+You can now spawn the unified shell with 
+```bash
+drunc-unfified-shell <conf>
+```
+for which `<conf>` is one of the configuration files found in `drunc/src/drunc/data/process_manager`, or the usual file directories. The files no longer need a `file://` schema declaration if the file is found in `$PWD`or `data/process_manager`.
+
+## Usability fixes
+Operational fixed were defined, mainly
+### Client side FSM sequences
+A sequence of fsm transitions are grouped into sequences, as defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM). 
+Once a transition is completed, `drunc-unified-shell` will contain output that defines what state the system is in and what transitions can be done.
+### Disabled segments 
+The disabled segments are no longer attempted to be booted.
+### ELisA microservice
+When transitions are executed, log messages can be sent to ELisA directly from the CLI. More details are defined [here](https://github.com/DUNE-DAQ/drunc/pull/113)
+
+## Cosmetic fixes
+### `ps` now contains the process host
+Useful for devleoping NP02 configuration files.
+
 # v0.7.0
 
 ## The Big JSON Drop
