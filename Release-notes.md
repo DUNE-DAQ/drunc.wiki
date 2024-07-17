@@ -1,3 +1,6 @@
+# v0.10.1
+Adds a hierarchy to the processes when they're spawned, so the trees with `ps` get correctly constructed
+
 # v0.10.0
 Combining all of v0.8.0, v0.9.0, and v0.10.0
 ## Removing zombie processes
