@@ -1,3 +1,4 @@
+Before you get too far into this, this is an old verison that I plan to update on 09.08.2024
 # Running drunc
 
 You will need **1** terminal windows open, and have `drunc` setup (by sourcing the same `env.sh` from the DAQ dev area explained [here](https://github.com/DUNE-DAQ/oksconfgen/wiki/Setting-up-a-dunedaq-v5.0.0-Development-Area)).
