@@ -1,12 +1,12 @@
 * [Home](https://github.com/DUNE-DAQ/drunc/wiki)
 * [Release notes](https://github.com/DUNE-DAQ/drunc/wiki/Release-notes)
 * [Roadmap](https://github.com/DUNE-DAQ/drunc/wiki/Roadmap)
-* [Setup](https://github.com/DUNE-DAQ/drunc/wiki/Setup)
+* Setup
     * [Setup: Setup drunc with DUNE DAQ](https://github.com/DUNE-DAQ/drunc/wiki/Setup:-Setup-drunc-with-DUNE-DAQ)
     * [Setup: Setup drunc without DUNE DAQ](https://github.com/DUNE-DAQ/drunc/wiki/Setup:-Setup-drunc-without-DUNE-DAQ)
     * [Setup: Setup drunc without kafka](https://github.com/DUNE-DAQ/drunc/wiki/Setup:-Setup-drunc-without-Kafka)
     * [Setup: Running drunc](https://github.com/DUNE-DAQ/drunc/wiki/Setup:-Running-drunc)
-* [Operation](https://github.com/DUNE-DAQ/drunc/wiki/Operation)
+* Operation
     * [Operation: Process manager](https://github.com/DUNE-DAQ/drunc/wiki/Operation:-Process-manager)
     * [Operation: Controller](https://github.com/DUNE-DAQ/drunc/wiki/Operation:-Controller)
     * [Operation: Controller interface](https://github.com/DUNE-DAQ/drunc/wiki/Operation:-Controller-interface)
@@ -14,7 +14,7 @@
     * [Operation: FSM](https://github.com/DUNE-DAQ/drunc/wiki/Operation:-FSM)
     * [Operation: Why kafka](https://github.com/DUNE-DAQ/drunc/wiki/Operation:-Why-kafka)
     * [Operation: Running drunc with pocket kafka](https://github.com/DUNE-DAQ/drunc/wiki/Operation:-Running-drunc-with-pocket-kafka)
-* [Developers](https://github.com/DUNE-DAQ/drunc/wiki/Developers)
+* Developers
     * [Developers: Process Manager gRPC messages and function messaging standards](https://github.com/DUNE-DAQ/drunc/wiki/Developers:-Process-Manager-gRPC-messages-and-function-messaging-standards)
     * [Developers: Dependent development](https://github.com/DUNE-DAQ/drunc/wiki/Developers:-Dependent-development)
     * [Developers: Interfacing with drunc](https://github.com/DUNE-DAQ/drunc/wiki/Developers:-Interfacing-with-drunc)
