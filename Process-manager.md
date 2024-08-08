@@ -1,5 +1,5 @@
 # `process_manager`
-This app is responsible for the `drunc` processes, with the available process commands defined in [available commands](#Available-commands). For a standalone `process_manager`, one shell will [run the `process_manager`](##Spawning-a-standalone-`process_manager`), and another will [interact with the `process_manager`](##Connecting-to-a-standalone-`process_manager`) through a `process-manager-shell`
+This app is responsible for the `drunc` processes, with the available process commands defined in [available commands](#Available-commands). For a standalone `process_manager` you will need two shells - one shell to [run the `process_manager`](##Spawning-a-standalone-process_manager), and the other will [interact with the `process_manager`](##Connecting-to-a-standalone-process_manager) through a `process-manager-shell`
 
 ## Configurations
 To boot a `process_manager`, you will need to choose the most appropriate configuration that applies to the use case. The configurations that are packaged with `drunc` are defined in `drunc/src/data/process_manager/`, which are
