@@ -1,5 +1,5 @@
 # `process_manager`
-This app is responsible for the `drunc` processes, with the available process commands defined in [available commands](#Available-commands). For a standalone `process_manager` you will need two shells - one shell to [run the `process_manager`](##Spawning-a-standalone-process_manager), and the other will [interact with the `process_manager`](##Connecting-to-a-standalone-process_manager) through a `process-manager-shell`
+This app is responsible for the `drunc` processes, with the available process commands defined in [available commands](#Available-commands). For a standalone `process_manager` you will need two shells - one shell to run the `process_manager`, and the other will interact with the `process_manager` through a `process-manager-shell`
 
 ## Configurations
 To boot a `process_manager`, you will need to choose the most appropriate configuration that applies to the use case. The configurations that are packaged with `drunc` are defined in `drunc/src/data/process_manager/`, which are
@@ -10,8 +10,8 @@ To boot a `process_manager`, you will need to choose the most appropriate config
 
 This is also the appropriate place to define new `process_manager` configurations should they be necessary.
 
-## Spawning a standalone `process_manager`
-... goes as
+## Run a standalone `process_manager`
+This goes as
 ```
 drunc-process-manager file://<configuration_file_dir>
 ```
@@ -27,8 +27,8 @@ ProcessManager was started on np04-srv-019:10054
 ```
 Once this is done, you will not be able to send commands to the process from the current shell with the `process_manager` acting in the foreground. To interact with a standalone instance of `process_manager` you will need to [connect to it](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager/_edit#connecting-to-a-standalone-process_manager).
 
-## Connecting to a standalone `process_manager`
-... is done directly with the address of the process manager in a separate shell. When spawning a standalone instance, the port to connect through is printed in the last line. Communication is done using `gRPC`. The connection command is
+## Connect to a standalone `process_manager`
+This is done directly with the address of the process manager in a separate shell. When spawning a standalone instance, the port to connect through is printed in the last line. Communication is done using `gRPC`. The connection command is
 ```bash
 drunc-process-manager-shell grpc://<hostname>:<port>
 ```
