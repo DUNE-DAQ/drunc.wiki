@@ -14,10 +14,10 @@
     * [Connectivity service](https://github.com/DUNE-DAQ/drunc/wiki/Connectivity-service)
 * Developers
     * gRPC message format
+        * [Messaging format](https://github.com/DUNE-DAQ/drunc/wiki/Messaging-format)
         * [Process manager](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface)
         * [Controller](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface)
     * [Dependent development](https://github.com/DUNE-DAQ/drunc/wiki/Dependent-development)
-    * [Interfacing with drunc](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc)
     * [Testing for v4.2.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0)
     * [Testing drunc with v5.0.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-v5.0.0)
     * [Testing drunc with the latest nightly](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-the-latest-nightly)
