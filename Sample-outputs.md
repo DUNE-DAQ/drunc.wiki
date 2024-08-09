@@ -250,3 +250,161 @@ Updated /nfs/home/pplesnia/nightlyDev/240808/sourcecode/druncschema -> DUNEDAQ_D
 
 This script has been sourced successfully
 ```
+# For starting a process manager (before progress bars)
+```bash
+(dbt) [pplesnia@np04-srv-019 drunc]$ drunc-unified-shell ssh-standalone
+Starting process manager with configuration file:///nfs/home/pplesnia/nightlyDev/240805/sourcecode/drunc/src/drunc/data/process_manager/ssh-standalone.json
+Using 'file:///nfs/home/pplesnia/nightlyDev/240805/sourcecode/drunc/src/drunc/data/process_manager/ssh-standalone.json' as the ProcessManager configuration
+Starting 'SSHProcessManager'
+[11:52:36] INFO     "BroadcastSenderConfHandler": None                                                                                                                              configuration.py:25
+           INFO     "Controller": DummyAuthoriser ready                                                                                                                          dummy_authoriser.py:13
+ProcessManager was started on np04-srv-019:10054
+[11:52:36] INFO     "unified": localhost:10054 is 'process_manager.pplesnia' (name.session), starting listening...                                                                   shell_utils.py:284
+drunc-unified-shell > boot test/config/test-session.data.xml test-session
+test/config/test-session.data.xml
+[11:54:22] INFO     "_convert_oks_to_boot_request":                                                                                                                        process_manager_driver.py:35
+                    /cvmfs/dunedaq-development.opensciencegrid.org/nightly/NB_DEV_240805_A9/spack-0.22.0/opt/spack/linux-almalinux9-x86_64/gcc-12.1.0/appmodel-NB_DEV_2408                             
+                    05_A9-ogm7fojt4qcerq2dcitwso2o3mmpld2y/share/test/config/test-session.data.xml                                                                                                     
+           INFO     "collect_apps": Ignoring disabled app ru-02                                                                                                                        oks_parser.py:95
+           INFO     "collect_apps": Ignoring disabled app ru-03                                                                                                                        oks_parser.py:95
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+[11:54:22] INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "root-controller"                                                                                                                                                            
+                    tree_id: "1.0.0"                                                                                                                                                                   
+                                                                                                                                                                                                       
+[11:54:25] INFO     "ssh-process-manager": Booted root-controller uid: cb986b26-221c-4819-bc9b-20825b11bee9                                                                  ssh_process_manager.py:299
+'root-controller' (cb986b26-221c-4819-bc9b-20825b11bee9) process started
+[11:54:25] INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "ru-controller"                                                                                                                                                              
+                    tree_id: "1.1.0"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted ru-controller uid: 2715c09e-d568-4e86-80a2-bb7827fd46fc                                                                    ssh_process_manager.py:299
+'ru-controller' (2715c09e-d568-4e86-80a2-bb7827fd46fc) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "ru-01"                                                                                                                                                                      
+                    tree_id: "1.1.1"                                                                                                                                                                   
+                                                                                                                                                                                                       
+[11:54:26] INFO     "ssh-process-manager": Booted ru-01 uid: d93f7922-377e-463f-8b26-523b73fb7d6b                                                                            ssh_process_manager.py:299
+'ru-01' (d93f7922-377e-463f-8b26-523b73fb7d6b) process started
+[11:54:26] INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "df-controller"                                                                                                                                                              
+                    tree_id: "1.2.0"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted df-controller uid: d91c71f7-3c41-4a7e-aab0-7fb98d99c071                                                                    ssh_process_manager.py:299
+'df-controller' (d91c71f7-3c41-4a7e-aab0-7fb98d99c071) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "tp-stream-writer"                                                                                                                                                           
+                    tree_id: "1.2.1"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted tp-stream-writer uid: 225c8e51-b63e-43e6-9eb7-19e68dff48fc                                                                 ssh_process_manager.py:299
+'tp-stream-writer' (225c8e51-b63e-43e6-9eb7-19e68dff48fc) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "dfo-01"                                                                                                                                                                     
+                    tree_id: "1.2.2"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted dfo-01 uid: 4e96ed38-3815-44d1-9281-2fe9378cdd12                                                                           ssh_process_manager.py:299
+'dfo-01' (4e96ed38-3815-44d1-9281-2fe9378cdd12) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "df-01"                                                                                                                                                                      
+                    tree_id: "1.2.3"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted df-01 uid: eb66ba51-7eb6-4456-b8e3-bd79bda7eed0                                                                            ssh_process_manager.py:299
+'df-01' (eb66ba51-7eb6-4456-b8e3-bd79bda7eed0) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "df-02"                                                                                                                                                                      
+                    tree_id: "1.2.4"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted df-02 uid: a5aea894-5ecd-4edb-90e5-26b7dc3e2c65                                                                            ssh_process_manager.py:299
+'df-02' (a5aea894-5ecd-4edb-90e5-26b7dc3e2c65) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "trg-controller"                                                                                                                                                             
+                    tree_id: "1.3.0"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted trg-controller uid: 380ba19f-0fbd-4729-88a6-c09f746f3e48                                                                   ssh_process_manager.py:299
+'trg-controller' (380ba19f-0fbd-4729-88a6-c09f746f3e48) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "tc-maker-1"                                                                                                                                                                 
+                    tree_id: "1.3.1"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted tc-maker-1 uid: 26338541-5d58-4d05-858d-9dc0fc64bc95                                                                       ssh_process_manager.py:299
+'tc-maker-1' (26338541-5d58-4d05-858d-9dc0fc64bc95) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "mlt"                                                                                                                                                                        
+                    tree_id: "1.3.2"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted mlt uid: ff2e8437-7f31-4655-b370-8b65bbfbf9c0                                                                              ssh_process_manager.py:299
+'mlt' (ff2e8437-7f31-4655-b370-8b65bbfbf9c0) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "hsi-to-tc-app"                                                                                                                                                              
+                    tree_id: "1.3.3"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted hsi-to-tc-app uid: 1009204e-8664-47c0-9c07-98b82c40d8c6                                                                    ssh_process_manager.py:299
+'hsi-to-tc-app' (1009204e-8664-47c0-9c07-98b82c40d8c6) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "hsi-controller"                                                                                                                                                             
+                    tree_id: "1.4.0"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted hsi-controller uid: b3156947-1f0a-441e-9546-1c62ac678e48                                                                   ssh_process_manager.py:299
+'hsi-controller' (b3156947-1f0a-441e-9546-1c62ac678e48) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "hsi-01"                                                                                                                                                                     
+                    tree_id: "1.4.1"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted hsi-01 uid: 27d7b583-3dcc-43ac-8a03-0931fdc4a2a2                                                                           ssh_process_manager.py:299
+'hsi-01' (27d7b583-3dcc-43ac-8a03-0931fdc4a2a2) process started
+           INFO     "process_manager_driver": RTE script was not supplied in the OKS configuration, using the one from local enviroment instead                            process_manager_driver.py:82
+           INFO     "ssh-process-manager": Booting user: "pplesnia"                                                                                                          ssh_process_manager.py:220
+                    session: "test-session"                                                                                                                                                            
+                    name: "local-connection-server"                                                                                                                                                    
+                    tree_id: "1.0.1"                                                                                                                                                                   
+                                                                                                                                                                                                       
+           INFO     "ssh-process-manager": Booted local-connection-server uid: 0994f364-8d1f-4ccc-98f1-1872f8722b0f                                                          ssh_process_manager.py:299
+'local-connection-server' (0994f364-8d1f-4ccc-98f1-1872f8722b0f) process started
+Controller endpoint is 'localhost:3333'
+Connecting this shell to it...
+⠴ timeout ━━━━━━╸━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:50 0:00:10
+[11:54:36] INFO     "unified": localhost:3333 is 'root-controller.test-session' (name.session), starting listening...                                                                shell_utils.py:284
+Connected to the controller
+root-controller.test-session's children 👪: ['ru-controller', 'df-controller', 'trg-controller', 'hsi-controller']
+           INFO     "unified": Taking control of the controller as token: "pplesnia-token"                                                                                           shell_utils.py:284
+                    user_name: "pplesnia"                                                                                                                                                              
+                                                                                                                                                                                                       
+           INFO     "controller_driver": Command 'take_control' not executed on 'ru-01' (response flag 'NOT_EXECUTED_NOT_IMPLEMENTED')                                               shell_utils.py:132
+           INFO     "controller_driver": Command 'take_control' not executed on 'hsi-01' (response flag 'NOT_EXECUTED_NOT_IMPLEMENTED')                                              shell_utils.py:132
+           INFO     "controller_driver": Command 'take_control' not executed on 'tc-maker-1' (response flag 'NOT_EXECUTED_NOT_IMPLEMENTED')                                          shell_utils.py:132
+           INFO     "controller_driver": Command 'take_control' not executed on 'mlt' (response flag 'NOT_EXECUTED_NOT_IMPLEMENTED')                                                 shell_utils.py:132
+           INFO     "controller_driver": Command 'take_control' not executed on 'hsi-to-tc-app' (response flag 'NOT_EXECUTED_NOT_IMPLEMENTED')                                       shell_utils.py:132
+           INFO     "controller_driver": Command 'take_control' not executed on 'tp-stream-writer' (response flag 'NOT_EXECUTED_NOT_IMPLEMENTED')                                    shell_utils.py:132
+           INFO     "controller_driver": Command 'take_control' not executed on 'dfo-01' (response flag 'NOT_EXECUTED_NOT_IMPLEMENTED')                                              shell_utils.py:132
+           INFO     "controller_driver": Command 'take_control' not executed on 'df-01' (response flag 'NOT_EXECUTED_NOT_IMPLEMENTED')                                               shell_utils.py:132
+           INFO     "controller_driver": Command 'take_control' not executed on 'df-02' (response flag 'NOT_EXECUTED_NOT_IMPLEMENTED')                                               shell_utils.py:132
+           INFO     "unified": You are in control.                                                                                                                                   shell_utils.py:284
+Current FSM status is initial. Available transitions are conf 
+```
