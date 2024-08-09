@@ -20,9 +20,6 @@ The output of this looks approximately like [this](https://github.com/DUNE-DAQ/d
 
 _Note_ - Installing the nightly will install the latest version (develop) of `drunc` as of midnight of the day previous to the specified version. Installing with a `fddaq` release will include a packaged version.
 
-## As standalone
-TODO - ask Gordon
-
 ## _Optional_ - installing `drunc` from its sources
 A couple of reasons for doing this:
 - You want the latest and greatest `drunc`,
