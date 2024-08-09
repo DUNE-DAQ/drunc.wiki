@@ -250,7 +250,8 @@ Updated /nfs/home/pplesnia/nightlyDev/240808/sourcecode/druncschema -> DUNEDAQ_D
 
 This script has been sourced successfully
 ```
-# For starting a process manager (before progress bars)
+# For running `process_manager` `boot`
+## Before progress bars
 ```bash
 (dbt) [pplesnia@np04-srv-019 drunc]$ drunc-unified-shell ssh-standalone
 Starting process manager with configuration file:///nfs/home/pplesnia/nightlyDev/240805/sourcecode/drunc/src/drunc/data/process_manager/ssh-standalone.json
