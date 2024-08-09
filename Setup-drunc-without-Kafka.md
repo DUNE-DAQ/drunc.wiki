@@ -31,9 +31,8 @@ kafka-0   1/1     Running   0          28d
 ```
 Make sure that the status is "Running" before starting `drunc`. You can `ctrl-c` the `kubectl` command when that is the case.
 
-# Modify drunc configurations to point to your Kafka
-
-For the process manager, it's very simple: in the file [drunc/data/process_manager_pocket.json](https://github.com/DUNE-DAQ/drunc/blob/develop/data/process-manager-pocket.json), make sure that the `kafka_address` is pointing to the correct place.
+# Modify drunc configurations to point to your Kafka - Pierre to review
+For the process manager, it's very simple: in the file [drunc/src/drunc/data/process_manager/ssh-kafka.json](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/data/process_manager/ssh-kafka.json), make sure that the `kafka_address` is pointing to the correct place.
 
 If you are just running controllers off of `drunc/data` (for example, you have booted them with [`controller-boot-many.json`](https://github.com/DUNE-DAQ/drunc/blob/develop/data/controller-boot-many.json)), it's also quite simple: the files [topcontroller](https://github.com/DUNE-DAQ/drunc/blob/develop/data/topcontroller-conf.json), [controller0](https://github.com/DUNE-DAQ/drunc/blob/develop/data/controller0-conf.json) also contain a `kafka_address` entry, which you can modify.
 
