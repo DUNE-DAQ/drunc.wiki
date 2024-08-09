@@ -409,3 +409,27 @@ root-controller.test-session's children 👪: ['ru-controller', 'df-controller',
            INFO     "unified": You are in control.                                                                                                                                   shell_utils.py:284
 Current FSM status is initial. Available transitions are conf 
 ```
+## Checking the processes with `ps`
+```bash
+drunc-unified-shell > ps
+                                                      Processes running                                                       
+┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━┓
+┃ session      ┃ friendly name             ┃ user     ┃ host      ┃ uuid                                 ┃ alive ┃ exit-code ┃
+┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━┩
+│ test-session │ root-controller           │ pplesnia │ localhost │ cb986b26-221c-4819-bc9b-20825b11bee9 │ True  │ 0         │
+│ test-session │   local-connection-server │ pplesnia │ localhost │ 0994f364-8d1f-4ccc-98f1-1872f8722b0f │ True  │ 0         │
+│ test-session │   ru-controller           │ pplesnia │ localhost │ 2715c09e-d568-4e86-80a2-bb7827fd46fc │ True  │ 0         │
+│ test-session │     ru-01                 │ pplesnia │ localhost │ d93f7922-377e-463f-8b26-523b73fb7d6b │ True  │ 0         │
+│ test-session │   df-controller           │ pplesnia │ localhost │ d91c71f7-3c41-4a7e-aab0-7fb98d99c071 │ True  │ 0         │
+│ test-session │     tp-stream-writer      │ pplesnia │ localhost │ 225c8e51-b63e-43e6-9eb7-19e68dff48fc │ True  │ 0         │
+│ test-session │     dfo-01                │ pplesnia │ localhost │ 4e96ed38-3815-44d1-9281-2fe9378cdd12 │ True  │ 0         │
+│ test-session │     df-01                 │ pplesnia │ localhost │ eb66ba51-7eb6-4456-b8e3-bd79bda7eed0 │ True  │ 0         │
+│ test-session │     df-02                 │ pplesnia │ localhost │ a5aea894-5ecd-4edb-90e5-26b7dc3e2c65 │ True  │ 0         │
+│ test-session │   trg-controller          │ pplesnia │ localhost │ 380ba19f-0fbd-4729-88a6-c09f746f3e48 │ True  │ 0         │
+│ test-session │     tc-maker-1            │ pplesnia │ localhost │ 26338541-5d58-4d05-858d-9dc0fc64bc95 │ True  │ 0         │
+│ test-session │     mlt                   │ pplesnia │ localhost │ ff2e8437-7f31-4655-b370-8b65bbfbf9c0 │ True  │ 0         │
+│ test-session │     hsi-to-tc-app         │ pplesnia │ localhost │ 1009204e-8664-47c0-9c07-98b82c40d8c6 │ True  │ 0         │
+│ test-session │   hsi-controller          │ pplesnia │ localhost │ b3156947-1f0a-441e-9546-1c62ac678e48 │ True  │ 0         │
+│ test-session │     hsi-01                │ pplesnia │ localhost │ 27d7b583-3dcc-43ac-8a03-0931fdc4a2a2 │ True  │ 0         │
+└──────────────┴───────────────────────────┴──────────┴───────────┴──────────────────────────────────────┴───────┴───────────┘
+```
