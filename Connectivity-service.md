@@ -1,1 +1,2 @@
-TODO
+# Communication
+Connects to a web server that contains all the (currently hard coded) port numbers that the spawned applications use to connect to each other. This service is also used by `dfo` applications to determine the places to which the TC data is stored that is required to complete a TA. It is implemented in `gunicorn`.
