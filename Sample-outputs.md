@@ -433,3 +433,26 @@ drunc-unified-shell > ps
 │ test-session │     hsi-01                │ pplesnia │ localhost │ 27d7b583-3dcc-43ac-8a03-0931fdc4a2a2 │ True  │ 0         │
 └──────────────┴───────────────────────────┴──────────┴───────────┴──────────────────────────────────────┴───────┴───────────┘
 ```
+
+# Controller commands
+# `describe`
+```bash
+                                                                      root-controller.test-session (controller) commands                                                                       
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ name                ┃ input type                 ┃ return type                       ┃ help                                                                                                 ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ describe            │ None                       │ request_response_pb2.Description  │ Describe self (return a list of commands, the type of endpoint, the name and session).               │
+│ get_children_status │ generic_pb2.PlainText,None │ controller_pb2.ChildrenStatus     │ Get the status of all the children. Only get the status from the child if provided in the request.   │
+│ get_status          │ None                       │ controller_pb2.Status             │ Get the status of self                                                                               │
+│ ls                  │ None                       │ generic_pb2.PlainTextVector       │ List the children                                                                                    │
+│ describe_fsm        │ None                       │ request_response_pb2.Description  │ List available FSM commands for the current state.                                                   │
+│ execute_fsm_command │ controller_pb2.FSMCommand  │ controller_pb2.FSMCommandResponse │ Execute an FSM command                                                                               │
+│ include             │ None                       │ controller_pb2.FSMCommandResponse │ Include self in the current session, if a children is provided, include it and its eventual children │
+│ exclude             │ None                       │ controller_pb2.FSMCommandResponse │ Exclude self in the current session, if a children is provided, exclude it and its eventual children │
+│ take_control        │ None                       │ generic_pb2.PlainText             │ Take control of self and children                                                                    │
+│ surrender_control   │ None                       │ generic_pb2.PlainText             │ Surrender control of self and children                                                               │
+│ who_is_in_charge    │ None                       │ generic_pb2.PlainText             │ Get who is in control of self                                                                        │
+└─────────────────────┴────────────────────────────┴───────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+## 
