@@ -4,7 +4,7 @@ The FSM operates the DAQ infrastructure. The FSM commands are executed as
 ```bash
 fsm <command> <options>
 ```
-for which <command> is one of the FSMCommands defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmconfiguration-states) and each state (green box) is an FSMconfiguration defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmconfiguration-states).
+for which <command> is one of the FSMCommands defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmconfiguration-states) and each state (green box) is an FSMconfiguration defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmconfiguration-states). FSM commands can be run as FSMsequences (yellow lines) which execute a series of FSM commands, as described [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmsequence).
 
 Three configurations currently available
  - `fsmConf-test`
