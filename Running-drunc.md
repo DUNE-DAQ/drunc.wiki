@@ -79,7 +79,7 @@ drunc-unified-shell > ls
 ['ru-controller', 'df-controller', 'trg-controller', 'hsi-controller']
 ```
 The set of commands that you can send to the `root-controller` are 
- - `describe` - shows available commands 
+ - `describe` - shows available _endpoint_ commands (not this currently describes what the controller endpoint can do internally not through the shell)
  - `ls` - lists all running segments
  - `status` - lists the FSM state, substate, error status, and included parameters of the segments
  - `connect` - remaps the root controller
