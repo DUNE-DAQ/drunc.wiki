@@ -27,6 +27,6 @@ If are developing a user interface for `drunc`:
  - [Controller endpoint description](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface)
  - More to follow
 
-If you would like to know what comes next, see the [roadmap](https://github.com/DUNE-DAQ/drunc/wiki/Roadmap) and [issue list](https://github.com/DUNE-DAQ/drunc/issues). If you encounter any bugs/missing features with `drunc`, please raise them as [issues](https://github.com/DUNE-DAQ/drunc/issues) but do check existing issues before posting.
+If you would like to know what comes next, see the [roadmap](https://github.com/DUNE-DAQ/drunc/wiki/Roadmap) and [issues](https://github.com/DUNE-DAQ/drunc/issues). If you encounter any bugs/missing features with `drunc`, please raise them as [issues](https://github.com/DUNE-DAQ/drunc/issues) but do check existing issues before posting.
 
 For a list of strand of work that need to happen before `drunc` can use them, see this [this list](https://github.com/DUNE-DAQ/drunc/wiki/Dependent-development).
