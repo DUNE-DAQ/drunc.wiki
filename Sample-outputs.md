@@ -1,3 +1,4 @@
+The command outputs here are separated for the application shells and the `drunc-unified-shell` unless the output in both shells is the same.
 # For setting up `dunedaq` work environment
 
 ```bash
@@ -250,8 +251,8 @@ Updated /nfs/home/pplesnia/nightlyDev/240808/sourcecode/druncschema -> DUNEDAQ_D
 
 This script has been sourced successfully
 ```
-# For running `process_manager` `boot`
-## Before progress bars
+# `process_manager` commands
+## `boot` - before progress bars
 ```bash
 (dbt) [pplesnia@np04-srv-019 drunc]$ drunc-unified-shell ssh-standalone
 Starting process manager with configuration file:///nfs/home/pplesnia/nightlyDev/240805/sourcecode/drunc/src/drunc/data/process_manager/ssh-standalone.json
@@ -409,7 +410,10 @@ root-controller.test-session's children 👪: ['ru-controller', 'df-controller',
            INFO     "unified": You are in control.                                                                                                                                   shell_utils.py:284
 Current FSM status is initial. Available transitions are conf 
 ```
-## Checking the processes with `ps`
+## `boot` - after progress bars
+TODO
+
+## `ps`
 ```bash
 drunc-unified-shell > ps
                                                       Processes running                                                       
@@ -435,7 +439,7 @@ drunc-unified-shell > ps
 ```
 
 # `controller` shell commands
-# `describe`
+## `describe`
 ```bash
                                                                       root-controller.test-session (controller) commands                                                                       
 ┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -455,7 +459,7 @@ drunc-unified-shell > ps
 └─────────────────────┴────────────────────────────┴───────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## `help`
+## `help` - from `drunc-unified-shell`
 ```bash
 drunc-unified-shell > help
 
@@ -481,4 +485,17 @@ Options:
                                   Set the log level
   --override-logs / --no-override-logs
   --help                          Show this message and exit.
+```
+## `help` - from `drunc-controller-shell`
+```bash
+drunc-controller > help
+
+Documented commands (type help <topic>):
+========================================
+connect   exclude  include  status             take-control      whoami
+describe  fsm      ls       surrender-control  who-is-in-charge
+
+Undocumented commands:
+======================
+exit  help  quit
 ```
