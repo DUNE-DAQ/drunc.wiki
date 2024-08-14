@@ -18,8 +18,9 @@
         * [Process manager interface](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface)
         * [Controller interface](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface)
     * [Dependent development](https://github.com/DUNE-DAQ/drunc/wiki/Dependent-development)
+    * [How Kafka is used](https://github.com/DUNE-DAQ/drunc/wiki/Why-kafka)
+    * [Running drunc with pocket kafka](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-with-pocket-kafka)
+* Testing
     * [Testing for v4.2.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0)
     * [Testing drunc with v5.0.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-v5.0.0)
     * [Testing drunc with the latest nightly](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-the-latest-nightly)
-    * [Why kafka](https://github.com/DUNE-DAQ/drunc/wiki/Why-kafka)
-    * [Running drunc with pocket kafka](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-with-pocket-kafka)
