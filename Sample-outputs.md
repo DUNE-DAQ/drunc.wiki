@@ -1,4 +1,5 @@
 The command outputs here are separated for the application shells and the `drunc-unified-shell` unless the output in both shells is the same.
+Also note that the output from `drunc-unified-shell` is likely to be the same as the output from `drunc-controller-shell` if it is connected to `root-controller`.
 # For setting up `dunedaq` work environment
 
 ```bash
@@ -498,4 +499,43 @@ describe  fsm      ls       surrender-control  who-is-in-charge
 Undocumented commands:
 ======================
 exit  help  quit
+```
+## `ls` - from `drunc-unified-shell` 
+```bash
+drunc-unified-shell > ls
+['ru-controller', 'df-controller', 'trg-controller', 'hsi-controller']
+```
+## `ls` - from `drunc-controller-shell` connected to `df-controller`
+```bash
+drunc-controller > ls
+['tp-stream-writer', 'dfo-01', 'df-01', 'df-02']
+```
+
+## `status` - from `drunc-unified-shell`
+```bash
+drunc-unified-shell > status
+                     root-controller status                      
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
+┃ Name               ┃ State   ┃ Substate ┃ In error ┃ Included ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
+│ root-controller    │ initial │ initial  │    No    │   Yes    │
+│ ├── ru-controller  │ initial │ initial  │    No    │   Yes    │
+│ ├── df-controller  │ initial │ initial  │    No    │   Yes    │
+│ ├── trg-controller │ initial │ initial  │    No    │   Yes    │
+│ └── hsi-controller │ initial │ initial  │    No    │   Yes    │
+└────────────────────┴─────────┴──────────┴──────────┴──────────┘
+```
+## `status` - from `drunc-controller-shell` connected to `df-controller`
+```bash
+drunc-controller > status
+                       df-controller status                        
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┓
+┃ Name                 ┃ State   ┃ Substate ┃ In error ┃ Included ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━┩
+│ df-controller        │ initial │ initial  │    No    │   Yes    │
+│ ├── tp-stream-writer │ initial │ idle     │    No    │   Yes    │
+│ ├── dfo-01           │ initial │ idle     │    No    │   Yes    │
+│ ├── df-01            │ initial │ idle     │    No    │   Yes    │
+│ └── df-02            │ initial │ idle     │    No    │   Yes    │
+└──────────────────────┴─────────┴──────────┴──────────┴──────────┘
 ```
