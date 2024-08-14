@@ -434,7 +434,7 @@ drunc-unified-shell > ps
 └──────────────┴───────────────────────────┴──────────┴───────────┴──────────────────────────────────────┴───────┴───────────┘
 ```
 
-# Controller commands
+# `controller` shell commands
 # `describe`
 ```bash
                                                                       root-controller.test-session (controller) commands                                                                       
