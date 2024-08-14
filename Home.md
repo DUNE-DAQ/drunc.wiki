@@ -4,7 +4,7 @@ Welcome to `drunc` wiki!
 ... are [here](https://github.com/DUNE-DAQ/drunc/wiki/Release-notes)
 
 # Setting up
-If you are trying to run `drunc` you now need to have a DUNE-DAQ environment, with `cvmfs` available, see setup instructions [here](https://github.com/DUNE-DAQ/drunc/wiki/How-to-setup-drunc-with-DUNE-DAQ).
+If you are trying to run `drunc` you now need to have a DUNE-DAQ environment, with `cvmfs` available, see setup instructions [here](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ).
 
 # Running drunc
 Once you have drunc, you can look at the [quick start instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
@@ -12,7 +12,8 @@ Once you have drunc, you can look at the [quick start instructions](https://gith
 If you need more details:
  - [Process manager](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager)
  - [Controller](https://github.com/DUNE-DAQ/drunc/wiki/Controller)
- - [Unified shell](https://github.com/DUNE-DAQ/drunc/wiki/Unified-shell) (merges the controller and process manager shells).
+ - [Unified shell](https://github.com/DUNE-DAQ/drunc/wiki/Unified-shell) (merges the controller and process manager shells)
+ - [FSM](https://github.com/DUNE-DAQ/drunc/wiki/FSM)
 
 # Testing `drunc`
  - [Instructions for the latest nightly on the v5 variant](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-the-latest-nightly)
@@ -21,7 +22,7 @@ If you need more details:
 
 # Developing
 If are developing a user interface for `drunc`:
- - [Generic description (valid for all the drunc endpoints)](https://github.com/DUNE-DAQ/drunc/wiki/Interfacing-with-drunc)
+ - [Messaging cormat](https://github.com/DUNE-DAQ/drunc/wiki/Messaging-format) (valid for all the drunc endpoints)
  - [Process manager endpoint description](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface)
  - [Controller endpoint description](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface)
  - More to follow
