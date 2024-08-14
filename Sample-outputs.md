@@ -455,4 +455,30 @@ drunc-unified-shell > ps
 └─────────────────────┴────────────────────────────┴───────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 
+## `help`
+```bash
+drunc-unified-shell > help
+
+Documented commands (type help <topic>):
+========================================
+boot        exclude  kill  restart            terminate       
+connect     flush    logs  status             who-is-in-charge
+describe    fsm      ls    surrender-control  whoami          
+dummy_boot  include  ps    take-control     
+
+Undocumented commands:
+======================
+exit  help  quit
+
+drunc-unified-shell > help boot
+Usage: PROCESS_MANAGER_CONFIGURATION boot [OPTIONS] BOOT_CONFIGURATION
+                                          SESSION_NAME
+
+Options:
+  -u, --user TEXT                 Select the process of a particular user
+                                  (default $USER)
+  -l, --log-level [CRITICAL|ERROR|WARNING|INFO|DEBUG|NOTSET]
+                                  Set the log level
+  --override-logs / --no-override-logs
+  --help                          Show this message and exit.
+```
