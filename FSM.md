@@ -26,23 +26,17 @@ Three configurations are currently available:
 
 These are the black arrows defined in the diagram. They are:
 
-| First Header  | Second Header | Second Header |
-| ------------- | ------------- | ------------- |
-| Content Cell  | Content Cell  | Content Cell  |
-| Content Cell  | CContent Cell  | Content Cell  |
-
-
-| command name | corresponding drunc command | note |
+| Transition name | Corresponding `drunc` command | Note |
 | --- | --- | --- |
 | |(same with `.replace("_","-").lower()` | |
 | `conf`                 | `conf`                 | configure the apps by ingesting the parameters from the configuration file |
-| `start`                | `start`                | start a run, allocating a run number. Initializes queues and connections       |
-| `enable_triggers`      | `enable-triggers`      | start generating TPs, TDs are not propagated to the DFO                        |
-| `disable_triggers`     | `disable-triggers`     | stop collecting generated TPs to file                                          |
-| `drain_dataflow`       | `drain-dataflow`       | stop propagating TDs to the TRBs                                               |
-| `stop_trigger_sources` | `stop-trigger-sources` | stop generating TPs                                                            |
-| `stop`                 | `stop`                 | stop the rest of the apps                                                      |
-| `scrap`                | `scrap`                | basically no op, remove all the configuration parameters from the applications |
+| `start`                | `start`                | start a run, allocating a run number. Initializes queues and connections |
+| `enable_triggers`      | `enable-triggers`      | start generating TPs, TDs are not propagated to the DFO |
+| `disable_triggers`     | `disable-triggers`     | stop collecting generated TPs to file |
+| `drain_dataflow`       | `drain-dataflow`       | stop propagating TDs to the TRBs |
+| `stop_trigger_sources` | `stop-trigger-sources` | stop generating TPs |
+| `stop`                 | `stop`                 | stop the rest of the apps |
+| `scrap`                | `scrap`                | basically no op (PL thinks?), intended to remove all the configuration parameters from the applications |
 
 # actions
  - usvc-provided-run-number - microservice (usvc) generates the run number. Will be used in production, not so much at the moment.
