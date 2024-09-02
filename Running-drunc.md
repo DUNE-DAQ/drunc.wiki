@@ -14,11 +14,13 @@ All of the `drunc` shells support tab completion.
 ### Spawning the shell and `process_manager`
 In your terminal window run `drunc-unified-shell` as
 ```bash
-drunc-unified-shell <process_manager_configuration>
+drunc-unified-shell <process_manager_configuration> <DAQ_configuration_file> <session_name>
 ```
 For which `<process_manager_configuration>` can be
- - The name of a configuration file defined in `drunc/src/druc/data/process_manager/`
+ - The name of a configuration file defined in `drunc/src/drunc/data/process_manager/`
  - The path to name of a custom configuration file, relative or absolute
+ - `<DAQ_configuration_file>` - the name of the DAQ system configuration file, typically defined in [`appmodel`](https://github.com/DUNE-DAQ/appmodel)
+ - `<session_name>` - the name of the session defined in `<DAQ_configuration_file>`
 
 For first time/casual users, it is recommended that the `process_manager_configuration` used is `ssh-standalone`. Running this command will show
 ```bash
@@ -37,13 +39,10 @@ At this point the `process_manager` has been spawned, and you can interface it d
 ```bash
 drunc-unified-shell > boot <DAQ_configuration_file> <session_name>
 ```
-For which the arguments are
- - `<DAQ_configuration_file>` - the name of the DAQ system configuration file, typically defined in [`appmodel`](https://github.com/DUNE-DAQ/appmodel)
- - `<session_name>` - the name of the session defined in `<DAQ_configuration_file>`
 
 For the first time/casual users, it is recommended to use
 ```bash
-drunc-unified-shell > boot test/config/test-session.data.xml test-session
+drunc-unified-shell > boot
 ```
 An example of the expected output is provided [here](https://github.com/DUNE-DAQ/drunc/wiki/Sample-outputs#for-running-process_manager-boot). You can then check the running processes with `ps` as
 ```bash
@@ -87,11 +86,10 @@ The set of commands that you can send to the `root-controller` are
  - `surrender_control` - releases the current actor 
  - `who_am_i` - prints your username
  - `who_is_in_charge` - prints who is in charge of the root controller
- - `fsm` - the precursor to running `fsm` commands
  - `include` - includes self in the current session
  - `exclude` - excludes self from the current session
 
-The primary scope of operating the DAQ infrastructure uses `fsm <command>`, which are fully defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM). The available `<command>`s are
+[FSM](https://github.com/DUNE-DAQ/drunc/wiki/FSM) transitions can be executed directly from the shell with the commands:
  - `conf` - configure the applications by ingesting the parameters from the configuration file to the applications
  - `start` - start a run, allocating a run number. Initializes queues and connections
  - `enable_triggers` - start generating TPs, TDs are not propagated to the DFO
@@ -104,13 +102,15 @@ The primary scope of operating the DAQ infrastructure uses `fsm <command>`, whic
 ## Operating a DAQ with `drunc`
 Let's take the DAQ for a spin:
 ```bash
-drunc-unified-shell > fsm enable_triggers
+drunc-unified-shell > conf
+drunc-unified-shell > start 12345 # start the run 12345
+drunc-unified-shell > enable_triggers
 [...we wait for a bit of time, to get a file...]
-drunc-unified-shell > fsm disable_triggers
-drunc-unified-shell > fsm drain_dataflow
-drunc-unified-shell > fsm stop_trigger_sources
-drunc-unified-shell > fsm stop
-drunc-unified-shell > fsm scrap
+drunc-unified-shell > disable_triggers
+drunc-unified-shell > drain_dataflow
+drunc-unified-shell > stop_trigger_sources
+drunc-unified-shell > stop
+drunc-unified-shell > scrap
 ```
 
 Several things to note:
