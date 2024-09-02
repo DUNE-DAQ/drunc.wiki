@@ -31,12 +31,18 @@ kafka-0   1/1     Running   0          28d
 ```
 Make sure that the status is "Running" before starting `drunc`. You can `ctrl-c` the `kubectl` command when that is the case.
 
-# Modify drunc configurations to point to your Kafka - Pierre to review
-For the process manager, it's very simple: in the file [drunc/src/drunc/data/process_manager/ssh-kafka.json](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/data/process_manager/ssh-kafka.json), make sure that the `kafka_address` is pointing to the correct place.
+# Modify configurations to point to your Kafka
+For the process manager, start it with
+```bash
+drunc-process-manager ssh-pocket-kafka
+```
 
-If you are just running controllers off of `drunc/data` (for example, you have booted them with [`controller-boot-many.json`](https://github.com/DUNE-DAQ/drunc/blob/develop/data/controller-boot-many.json)), it's also quite simple: the files [topcontroller](https://github.com/DUNE-DAQ/drunc/blob/develop/data/topcontroller-conf.json), [controller0](https://github.com/DUNE-DAQ/drunc/blob/develop/data/controller0-conf.json) also contain a `kafka_address` entry, which you can modify.
+For the unified shell:
+```bash
+drunc-unified-shell ssh-pocket-kafka oks-conf.data.xml session-name
+```
 
-If you intend to start DAQ applications with `pm > boot daqconf`, you actually need to modify the code (I know... that's bad, but that may change soon): head to [`drunc/src/drunc/process_manager/process_manager_driver.py`](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/process_manager/process_manager_driver.py) and modify the line 69 to point towards the Kafka you need. You will then need to `pip install .` again.
+For the DAQ session, it's a bit more involved, you need to go inside oks configuration XML and all the included XML, and modify the broadcaster services to point to `localhost:31014`. Then recompile and run drunc.
 
 # Stopping Kafka
 Go back to your pocket directory and do
