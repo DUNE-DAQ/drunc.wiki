@@ -10,10 +10,24 @@ Currently broken, return to me.
 ## `exclude` (`include`)
 `exclude`s (`include`s) the current `controller` and all of its children from executing `fsm` commands.
 
-## `fsm`
-Denotion for executing FSM commands. The structure is
+## `conf`, `start`, `enable-triggers`, etc
+These commands are generated automatically from the controller, which in turns comes from its configuration. If a transition has an argument or an option needed, you can access it via the command help:
 ```bash
-fsm <command> <arguments>
+conf
+start --help
+Usage: drunc-unified-shell PROCESS_MANAGER_CONFIGURATION BOOT_CONFIGURATION SESSION_NAME start
+           [OPTIONS] RUN_NUMBER
+
+  Execute the transition start on the controller root-controller
+
+Options:
+  --file-logbook-post TEXT
+  --trigger-rate FLOAT
+  --disable-data-storage BOOLEAN
+  --help                          Show this message and exit.
+start 123456
+enable-triggers
+[etc...]
 ```
 More details on the available FSM commands is provided [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM).
 
@@ -24,10 +38,10 @@ In `drunc-unified-shell`, this closes the managed applications and the `unified-
 Surrenders (takes) control of the applications and controllers managed by the current controller. If these are executed from the `root-controller` (default controller from which commands are sent with `drunc-unified-shell`), this applies to all applications. If these are executed from one of the subcontrollers, it will apply to that segment only.
 
 ## `take-control`
-Takes control of the applications and controllers managed by the current controller. Analogous to `surrender-control`. 
+Takes control of the applications and controllers managed by the current controller. See `surrender-control`. 
 
 ## `who-is-in-charge`
-Prints the person who is in charge of the current run. This is known as the actor.
+Prints the person who is in charge of the current run. Only the person in charge can issue write operations (for example issue a transition) to the controller.
 
 ## `describe`
 Describes the controller endpoint commands, which define all the `gRPC` calls. The printed command descriptions are not designed to be available to the user through the shell, they are for internal use. [Sample output](https://github.com/DUNE-DAQ/drunc/wiki/Sample-outputs#describe).
@@ -45,4 +59,4 @@ List all the processes under the control of the current controller. For `drunc-u
 Defines the status of the directly controlled applications. [Sample output](https://github.com/DUNE-DAQ/drunc/wiki/Sample-outputs#status---from-drunc-unified-shell).
 
 ## `whoami`
-Prints who the current actor is.
+Prints `${USERNAME}` (i.e. the person logged in).
