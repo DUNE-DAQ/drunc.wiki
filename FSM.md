@@ -2,13 +2,13 @@
 ![FSM](https://github.com/DUNE-DAQ/drunc/blob/develop/docs/FSM.png)
 The FSM operates the DAQ infrastructure. The FSM commands are executed as
 ```bash
-fsm <command> <options>
+<command> <options>
 ```
 for which <command> is one of the FSMCommands (black arrow) defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmconfiguration-states) and each state (green box) is an FSMConfiguration defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmconfiguration-states). FSMCommands can be run as FSMSequences (yellow lines) which execute a series of FSMCommands, as described [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmsequence). These are ran analogously to FSMCommands.
 
-Before and after certain transitions, there are FSMactions that are associated with certain FSMCommands, as defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#actions)
+Before and after certain transitions, there are FSMactions that are associated with certain FSMCommands, as defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#actions).
 
-Three configurations currently available
+Three configurations are currently available:
  - `fsmConf-test`
  - `fsmConf-prod`
  - `FSMConfiguration_noAction`
@@ -23,16 +23,26 @@ Three configurations currently available
  - `trigger_sources_stopped` - TPs are no longer being generated. HSI, sources, and readout fully stopped.
 
 # FSMCommands
-These are the black arrows defined in the diagram. These are
- - `conf` - configure the applications by ingesting the parameters from the configuration file to the applications
- - `start` - start a run, allocating a run number. Initializes queues and connections
- - `enable_triggers` - start generating TPs, TDs are not propagated to the DFO
- - `disable_triggers` - stop collecting generated TPs to file
- - `drain_dataflow` - stop propagating TDs to the TRBs.
- - `stop_trigger_sources` - stop generating TPs
- - `stop` - stop app communication
- - `scrap` - remove all the configuration parameters from the applications
-FSMtransitions are FSMcommands with a defined source state and destination state
+
+These are the black arrows defined in the diagram. They are:
+
+| First Header  | Second Header | Second Header |
+| ------------- | ------------- | ------------- |
+| Content Cell  | Content Cell  | Content Cell  |
+| Content Cell  | CContent Cell  | Content Cell  |
+
+
+| command name | corresponding drunc command | note |
+| --- | --- | --- |
+| |(same with `.replace("_","-").lower()` | |
+| `conf`                 | `conf`                 | configure the apps by ingesting the parameters from the configuration file |
+| `start`                | `start`                | start a run, allocating a run number. Initializes queues and connections       |
+| `enable_triggers`      | `enable-triggers`      | start generating TPs, TDs are not propagated to the DFO                        |
+| `disable_triggers`     | `disable-triggers`     | stop collecting generated TPs to file                                          |
+| `drain_dataflow`       | `drain-dataflow`       | stop propagating TDs to the TRBs                                               |
+| `stop_trigger_sources` | `stop-trigger-sources` | stop generating TPs                                                            |
+| `stop`                 | `stop`                 | stop the rest of the apps                                                      |
+| `scrap`                | `scrap`                | basically no op, remove all the configuration parameters from the applications |
 
 # actions
  - usvc-provided-run-number - microservice (usvc) generates the run number. Will be used in production, not so much at the moment.
