@@ -1,5 +1,5 @@
 # Communication
-Spawns a WSGI with gunicorn that connects to a web server which contains all the (currently hard coded) port numbers that the spawned applications use to connect to each other. This service is also used by `dfo` applications to determine the places to which the TC data is stored that is required to complete a TA. It is implemented in `gunicorn`. It is defined in e.g. `test=session.data.xml` as an infrastructure application with the following configuration
+Spawns a WSGI with gunicorn that connects to a web server which contains all the (currently hard coded) port numbers that the spawned applications use to connect to each other. This service is also used by `dfo` applications to determine the places to which the TC data is stored that is required to complete a TA. It is implemented in `gunicorn`. It is defined in e.g. `test-session.data.xml` as an infrastructure application with the following configuration
 ```bash
 <obj class="ConnectionService" id="local-connection-server">
  <attr name="application_name" type="string" val="echo"/>
