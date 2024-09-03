@@ -4,7 +4,7 @@
 * Setup
     * [Setup drunc with DUNE DAQ](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ)
     * [Setup drunc without DUNE DAQ](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-without-DUNE-DAQ)
-    * [Setup drunc without kafka](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-without-Kafka)
+    * [Setup drunc without kafka][(https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-without-Kafka](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-with-pocket-kafka))
     * [Running drunc](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc)
 * Operation
     * [Process manager](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager)
