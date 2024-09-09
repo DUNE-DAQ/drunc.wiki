@@ -88,11 +88,11 @@ Let's take the DAQ for a spin:
 ```bash
 drunc-unified-shell > conf
 drunc-unified-shell > start 12345 # start the run 12345
-drunc-unified-shell > enable_triggers
+drunc-unified-shell > enable-triggers
 [...we wait for a bit of time, to get a file...]
-drunc-unified-shell > disable_triggers
-drunc-unified-shell > drain_dataflow
-drunc-unified-shell > stop_trigger_sources
+drunc-unified-shell > disable-triggers
+drunc-unified-shell > drain-dataflow
+drunc-unified-shell > stop-trigger-sources
 drunc-unified-shell > stop
 drunc-unified-shell > scrap
 ```
