@@ -1,8 +1,5 @@
 Welcome to `drunc` wiki!
 
-# Release notes
-... are [here](https://github.com/DUNE-DAQ/drunc/wiki/Release-notes)
-
 # Setting up
 If you are trying to run `drunc` you now need to have a DUNE-DAQ environment, with `cvmfs` available, see setup instructions [here](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ).
 
@@ -37,3 +34,7 @@ If are developing a user interface for `drunc`:
 If you would like to know what comes next, see the [roadmap](https://github.com/DUNE-DAQ/drunc/wiki/Roadmap) and [issues](https://github.com/DUNE-DAQ/drunc/issues). If you encounter any bugs/missing features with `drunc`, please raise them as [issues](https://github.com/DUNE-DAQ/drunc/issues) but do check existing issues before posting.
 
 For a list of strand of work that need to happen before `drunc` can use them, see this [this list](https://github.com/DUNE-DAQ/drunc/wiki/Dependent-development).
+
+# Release notes
+... are [here](https://github.com/DUNE-DAQ/drunc/wiki/Release-notes)
+
