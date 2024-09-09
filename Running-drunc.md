@@ -22,25 +22,9 @@ For which `<process_manager_configuration>` can be
  - `<DAQ_configuration_file>` - the name of the DAQ system configuration file, typically defined in [`appmodel`](https://github.com/DUNE-DAQ/appmodel)
  - `<session_name>` - the name of the session defined in `<DAQ_configuration_file>`
 
-For first time/casual users, it is recommended that the `process_manager_configuration` used is `ssh-standalone`. Running this command will show
-```bash
-(dbt) [pplesnia@np04-srv-019 drunc]$ drunc-unified-shell ssh-standalone
-Starting process manager with configuration file:///nfs/home/pplesnia/nightlyDev/240805/sourcecode/drunc/src/drunc/data/process_manager/ssh-standalone.json
-Using 'file:///nfs/home/pplesnia/nightlyDev/240805/sourcecode/drunc/src/drunc/data/process_manager/ssh-standalone.json' as the ProcessManager configuration
-Starting 'SSHProcessManager'
-[11:52:36] INFO     "BroadcastSenderConfHandler": None                                                                                                                              configuration.py:25
-           INFO     "Controller": DummyAuthoriser ready                                                                                                                          dummy_authoriser.py:13
-ProcessManager was started on np04-srv-019:10054
-[11:52:36] INFO     "unified": localhost:10054 is 'process_manager.pplesnia' (name.session), starting listening...                                                                   shell_utils.py:284
-drunc-unified-shell > 
-```
+
 ### Interacting with `process_manager`
 At this point the `process_manager` has been spawned, and you can interface it directly through the current shell. You can now spawn the DAQ processes as 
-```bash
-drunc-unified-shell > boot <DAQ_configuration_file> <session_name>
-```
-
-For the first time/casual users, it is recommended to use
 ```bash
 drunc-unified-shell > boot
 ```
