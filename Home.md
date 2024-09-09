@@ -9,6 +9,13 @@ If you are trying to run `drunc` you now need to have a DUNE-DAQ environment, wi
 # [Running drunc](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc)
 Once you have drunc, you can look at the [quick start instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
 
+The connectivity service currently has statically defined ports, hence you need to check if there are any other `drunc` users on the physical host you are running on. If there are, when you `boot` you will likely get an error of 
+```
+drunc.utils.grpc_utils.ServerUnreachable: ('failed to connect to all addresses; last error: UNKNOWN: ipv4:127.0.0.1:3333: connection attempt timed out before receiving SETTINGS frame', 14)
+```
+To resolve this issue, the current recommendation is to use a different physical host on which there are no other `drunc` users.
+
+
 If you need more details:
  - [Process manager](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager)
  - [Controller](https://github.com/DUNE-DAQ/drunc/wiki/Controller)
