@@ -111,4 +111,5 @@ drunc-unified-shell > quit
 or 
 ```bash
 drunc-unified-shell > terminate
+drunc-unified-shell > quit
 ```
