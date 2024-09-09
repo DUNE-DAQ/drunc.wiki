@@ -6,7 +6,7 @@ Welcome to `drunc` wiki!
 # Setting up
 If you are trying to run `drunc` you now need to have a DUNE-DAQ environment, with `cvmfs` available, see setup instructions [here](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ).
 
-# Running drunc
+# [Running drunc](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc)
 Once you have drunc, you can look at the [quick start instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
 
 If you need more details:
