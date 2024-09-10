@@ -41,7 +41,7 @@ These are the black arrows defined in the diagram. They are:
 # actions
  - usvc-provided-run-number - microservice (usvc) generates the run number. Will be used in production, not so much at the moment.
  - file-logbook - generates a logbook as a file in the directory from which `drunc` was spawned. Takes the file name as an argument.
- - elisa-logbook - pushes an entry to the ELisA logbook ((instructions)[https://github.com/DUNE-DAQ/drunc/wiki/Elisa-microservice])
+ - elisa-logbook - pushes an entry to the ELisA logbook ([instructions](https://github.com/DUNE-DAQ/drunc/wiki/Elisa-microservice))
  - db-run-registry - 
  - thread-pinning - has a `pre-conf`, `post-conf`, and `post-start` variable. Contains the file with the thread pinning configuration to attach specific processes to specific threads. 
 
