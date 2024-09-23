@@ -25,7 +25,10 @@ If you need more details:
  - [Instructions for v4.2.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0)
 
 # Developing
-If are developing a user interface for `drunc`:
+If you are a drunc developer, read this [before merging](https://github.com/DUNE-DAQ/drunc/wiki/Before-merging).
+
+If are developing a user interface for `drunc`.
+
  - [Messaging cormat](https://github.com/DUNE-DAQ/drunc/wiki/Messaging-format) (valid for all the drunc endpoints)
  - [Process manager endpoint description](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface)
  - [Controller endpoint description](https://github.com/DUNE-DAQ/drunc/wiki/Controller-interface)
