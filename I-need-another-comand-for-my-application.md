@@ -3,9 +3,9 @@
 This is going to require changes in the FSM configuration that you are using, and potentially in drunc's FSMaction.
 
 There are several things to consider:
-1. When the command required to be run a specific time in the FSM?
-2. Do you need to pass some parameter(s) to the application at run time?
-
+1. Are you absolutely sure you can't fit the behaviour you need into [the existing DAQ FSM](https://github.com/DUNE-DAQ/drunc/blob/develop/docs/FSM.png)?
+2. When should user be allowed to run the command?
+3. Do you need to pass parameter(s) to the application at run time?
 
 ## Adding a command without run time parameter
 What is the goal? I want `drunc` to execute the following code in my module:
@@ -258,7 +258,7 @@ We can then add our `pre_reconfigure` in our `FSMConfiguration`:
 
 And that's it.
 
-An important point: You generally only want to execute `FSMAction` once, this means that the `root-controller` is likely to have all the `pre_transitions`/`post_transitions`/`actions` and none of the other controllers' FSM configuration. Remember though, you still need to add the `reconfigure` transition in all the `FSMConfiguration` of all the controllers.
-
-
+Couple of points:
+- You generally only want to execute `FSMAction` once, this means that the `root-controller` is likely to have all the `pre_transitions`/`post_transitions`/`actions` and none of the other controllers' FSM configuration. Remember though, you still need to add the `reconfigure` transition in all the `FSMConfiguration` of all the controllers.
+- `pre_transition`s run before the transition `post_transition`s run after the transition. You cannot inject data in post_transition to get to the application, because the transition has already happen, however it is practical to use post transitions for other things (such as thread pinning).
 
