@@ -8,13 +8,35 @@ There are several things to consider:
 
 
 ## Adding a command without run time parameter
-For this one, you just need to change the FSM configuration. An example of `FSMconfiguration` can be found around [here](https://github.com/DUNE-DAQ/daqsystemtest/blob/develop/config/daqsystemtest/fsm.data.xml#L228-L270). To create a new command, you need to first decide _when_ the user should be able to use it. We are going to create a command that takes us from one state and lands us _in the same state_ (loopback transition).
+What is the goal? I want `drunc` to execute the following code in my module:
+```cpp
+void MyFancyModule::do_reconfigure(const data_t& /*payload*/) // Note that we do not use payload here
+{
+   TLOG() << "Reconfiguring";
+   reconfigure(); // whatever that may do
+   TLOG() << "DONE Reconfiguring";
+}
+```
+
+The first thing to do is to register this command in the constructor of the module:
+```cpp
+MyFancyModule::MyFancyModule(const std::string& name):
+ dunedaq::appfwk::DAQModule(name)
+{
+  register_command("reconfigure", &MyFancyModule::do_reconfigure);
+  // ...
+}
+```
+
+If you are not interested in the payload from the run control, you just need to change the FSM configuration. An example of `FSMconfiguration` can be found around [here](https://github.com/DUNE-DAQ/daqsystemtest/blob/develop/config/daqsystemtest/fsm.data.xml#L228-L270).
+
+To create a new command, you need to first decide _when_ the user should be able to use it. We are going to create a command that takes us from one state and lands us _in the same state_ (loopback transition).
  
 You can see all the transitions listed in the `FSMconfiguration` object, for example:
 
 ```xml
 <obj class="FSMconfiguration" id="fsmConf-test">
- ...
+ <!-- ... -->
  <rel name="transitions">
   <ref class="FSMtransition" id="conf"/>
   <ref class="FSMtransition" id="start"/>
@@ -38,7 +60,7 @@ A bit further, you can see the definition of the transitions themselves, for exa
 
 This tells the run control what happens when you issue `scrap`. It moves you from source: `configured` to destination (dest): `initial` state.
 
-Let's assume that we want a command that runs from the `configured` state and has the name `reconfigure`:
+Let's assume that we want our `reconfigure` command to runs from the `configured` state:
 
 ```xml
 <obj class="FSMtransition" id="reconfigure">
@@ -55,16 +77,16 @@ Of course, you will need to add it in the `FSMconfiguration` transitions relatio
  <rel name="transitions">
   <ref class="FSMtransition" id="conf"/>
   <ref class="FSMtransition" id="reconfigure"/> <!-- New -->
-  ...
+  <!-- ... -->
  </rel>
 </obj>
 ```
 
 If you attach that `FSMconfiguration` to your controllers (and note that each controller could have a different FSM, so you will need to change it for **each** `FSMconfiguration` used), when you start `drunc`, you should have access to `reconfigure` after `conf`.
 
-### But my command needs to run in >1 states!
+### But my command needs to run from >1 states!
 
-Well, `source` supports regexes, so you can always define your transition as:
+Well, `source` supports regex, so you can always define your transition as:
 ```xml
 <obj class="FSMtransition" id="reconfigure">
  <attr name="source" type="string" val="configured|ready|running|dataflow_drained"/>
@@ -75,25 +97,37 @@ Well, `source` supports regexes, so you can always define your transition as:
 
 Note that if you do that, you **must** add an empty value in `dest`.
 
-## Adding a command with run time parameter
+## Adding a command with run time parameters
+What is the goal? I want `drunc` to execute the following code in my module:
+```cpp
+void MyFancyModule::do_reconfigure(const data_t& payload) // Note that the payload is important
+{
+   TLOG() << "Reconfiguring";
+   reconfigure(payload["new_oks_file"]); // whatever that may do
+   TLOG() << "DONE Reconfiguring";
+}
+```
+
 First, follow all the instructions above.
 
-Then, you need to define an `FSMaction` that defines the parameters you want from the user _in the run control shell_ to the parameter _in the application_. This `FSMaction` should define pre_transition methods than do the conversion between userland to applicationland.
+Then, you need to define an `FSMaction` that defines the parameters you want from the user _in the run control shell_ to the parameter _in the application_. This `FSMaction` should define `pre_transition` methods than do the conversion from userland to applicationland.
 
-### Creating an FSMaction
-Right now, all the `FSMaction` are in `drunc` (that may change in the future). They are defined [here](https://github.com/DUNE-DAQ/drunc/tree/develop/src/drunc/fsm/actions). Let's continue with our `reconfigure` example. Suppose one of the parameter I want to pass down to the user is the name file that is used to configure the daq_application (I know, we'd never do that, but whatever). Suppose that these files are somehow "keyed" such that the user doesn't need to actually type the full path, but rather an identifier:
+### Creating an `FSMaction`
+Right now, all the `FSMaction` are in `drunc` (that may change in the future). They are defined [here](https://github.com/DUNE-DAQ/drunc/tree/develop/src/drunc/fsm/actions).
+
+Let's continue with our `reconfigure` example. Suppose one of the parameter I want to pass down to the user is a choice of the filename that is used to configure the daq_application (I know, we'd never do that, but whatever). Suppose that these files are somehow "keyed" such that the user doesn't need to actually type the full path, but rather an identifier:
 - `config1` maps to `/some/oks/file/somewhere.data.xml`
 - `config2` maps to `/another/oks/file/somewhere.data.xml`
 
-So now, what I want the shifter to type is 
+So now, I want the shifter to be able to type:
 ```bash
-[...]
+# ...
 drunc-unified-shell > reconfigure --configuration-identifier config1
-[...]
+# ...
 drunc-unified-shell > reconfigure --configuration-identifier config2
 ```
 
-To do that, I create a file called `reconfigurer.py` in `drunc/src/fsm/actions` with the following:
+To do that, you can create a file called `reconfigurer.py` in `drunc/src/fsm/actions` with the following code:
 
 ```python
 from drunc.fsm.core import FSMAction
@@ -102,11 +136,10 @@ from drunc.exceptions import DruncException
 def UnknownReconfigurationKey(DruncException):
     pass
 
-
 class Reconfigurer(FSMAction):
     def __init__(self, configuration):
         super().__init__(
-            name = reconfigurer"
+            name = "reconfigurer"
         )
         self.configuration_map = self.parse(configuration)
 
@@ -124,34 +157,27 @@ class Reconfigurer(FSMAction):
 ```
 
 What's happening here?
-- We create an `UnknownReconfigurationKey` exception from `DruncException`
+- We create an `UnknownReconfigurationKey` exception from `DruncException` (when you are throwing exception that you know about, please always inherit them from `DruncException` or its derivative).
 - We create an `FSMaction` called `Reconfigurer`:
-   - The `__init__` method names the `FSMaction`, and uses the `FSMaction` OKS configuration to configure itself. The `parse` method is left to the imagination of the reader. 
+   - The `__init__` method names the `FSMaction`, and uses the `FSMaction` OKS configuration to configure itself. The `parse` method is left to the imagination of the reader. The configuration will be discussed a bit more later on.
    - The `pre_reconfigure` method gets executed right before we send `reconfigure` to the children (application or controller). Some important points:
-     1. The name of the function must be `pre_{command_name}`.
+     1. The name of the function must be f`pre_{command_name}`.
      2. The parameters of this function are very very (very) important:
-        - `_input_data` is a dictionary that get shipped to the DAQ module _as is_, so this "new_oks_file" entry is what the C++ will need to key to access this parameter.
+        - `_input_data` is a dictionary that get shipped to the DAQ module _as is_, so this "new_oks_file" entry is what the C++ will need to use to access this parameter (see the C++ example a bit higher).
         - `_context` is the controller object (it's sometimes useful to know who sent the command etc. as seen in [this example](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/fsm/actions/file_logbook.py))
-        - There should _always_ be a `**kwargs` argument, that you are not allowed to use in this method.
+        - There should _always_ be a `**kwargs` argument, that you are not allowed to use in this method (basically, they are the arguments of other actions).
         - The rest of the parameters are fed back to the user in the shell:
           1. They must have a type annotation (and they can only be `bool`, `int`, `string`, or `float`)
           2. They _can_ have a default, in which case the argument in the shell will be non-mandatory. If they don't, they will be mandatory (like in this case, the user will not be able to issue `reconfigure`, they will always have to specify `reconfigure --configuration-identifier`).
+          3. Bad things can happen if 2 FSMaction use the same parameter name for the same transition (I've never tested it, but I pretty much guarantee it)
      3. This function must always return a dictionary `_input_data`, even if it doesn't do anything to it.
      4. Anything in between that is more or less free ([create a file](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/fsm/actions/file_logbook.py), [connect to ELisA](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/fsm/actions/usvc_elisa_logbook.py), [issue calls to a microservice](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/fsm/actions/db_run_registry.py), or more prosaically, [ask the run number and run type to the user](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/fsm/actions/user_provided_run_number.py)).
 
-Finally, the action needs to be registered in drunc by adding it in the FSMActionFactory [here](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/fsm/action_factory.py#L54).
+Finally, the action needs to be registered in `drunc` by adding it in the `FSMActionFactory` [here](https://github.com/DUNE-DAQ/drunc/blob/develop/src/drunc/fsm/action_factory.py#L54).
 
+OK, that concludes the changes to `drunc`.
 
-OK, that concludes the changes to `drunc`. With this, if you have a module that [registers](https://github.com/DUNE-DAQ/dfmodules/blob/develop/plugins/DFOModule.cpp#L53-L56) a `do_reconfigure` function to the `reconfigure` command and implements it as such:
-```
-void MyFancyModule::do_reconfigure(const data_t& payload)
-{
-   TLOG() << "Reconfiguring with " << payload["new_oks_file"];
-   reconfigure(payload["new_oks_file"]); // whatever that may do
-   TLOG() << "DONE Reconfiguring";
-}
-
-We are not done though. If we want our `Reconfigurer` action to be used, we have to go an modify OKS once more.
+We are not done though. If we want our `Reconfigurer` action to be used, we have to go and modify OKS once more.
 
 ### Linking an FSMaction to a FSMConfiguration
 Note: I know this isn't nice, we are working on getting this better and redesigning the FSM schema.
@@ -171,24 +197,23 @@ First thing is the configuration of the FSMAction itself, for this you need to a
  <attr name="value" type="string" val="/some/oks/file/somewhere.data.xml"/>
 </obj>
 
-[...]
+<!-- ... -->
 ```
 
-As you see, the `FSMaction` can only have key-value configuration, which are all in the parameters relationship. Yes, this isn't great, but believe me, you do not want to go and define a schema for every `FSMaction` (at least, not right now).
+As you see, the `FSMaction` can only have key-value configuration, which are all in the `parameters` relationship. Yes, this isn't great, but believe me, you do not want to go and define a schema for every `FSMaction` (at least, not right now).
 
-Now, let's hook our action into the `FSMconfiguration`. First we need to tell `drunc` we want this action, so let's add it in the `actions`:
+Now, let's hook our action into the `FSMconfiguration`. First, we need to tell `drunc` we want to use this action, so let's add it in the `actions` relationships:
 ```xml
 <obj class="FSMconfiguration" id="fsmConf-test">
- [...]
+ <!-- ... -->
  <rel name="actions">
-  [...]
+  <!-- ... -->
   <ref class="FSMaction" id="reconfigurer"/>
  </rel>
 </obj>
 ```
 
-Then, we need to say when and how the `pre_reconfigure` action gets executed. In this case, this is a bit useless, however there are cases where the execution order of these actions matter. Similarly, if an exception get thrown by the action, whether you want to abort the execution of the transition needs to be configured. All of the above is encoded in the `FSMxTransition` (where `x` is either `pre` or `post`).
-
+Then, we need to say when and how the `pre_reconfigure` action gets executed. In this case, this is a bit useless, however, there are cases where the execution order of these actions matter. Similarly, if an exception get thrown by the action, whether you want to abort the execution of the transition needs to be configured. All of the above information is encoded in the `FSMxTransition` configuration object (where `x` stands either for `pre` or `post`).
 
 Let's have a look at an example for a [pre start transition](https://github.com/DUNE-DAQ/daqsystemtest/blob/develop/config/daqsystemtest/fsm.data.xml#L411-L421):
 ```xml
@@ -205,7 +230,7 @@ Let's have a look at an example for a [pre start transition](https://github.com/
 </obj>
 ```
 
-You can see that the order at which the action are executed is in the order attribute. Similarly, if an exception get thrown in any of the mandatory pre_transition or post_transition, the transition is interrupted (in this case if the user didn't provide a viable run type, run number or trigger rate, and if the configuration cannot be saved in PWD).
+You can see that the order at which the actions are executed is in the `order` attribute. Similarly, if an exception get thrown in any of the `mandatory` actions, the transition is interrupted (in this case, if the user didn't provide a viable run type, run number or trigger rate, and if the configuration cannot be saved in PWD).
 
 So, our `reconfigure` pre_transition could look like:
 ```xml
@@ -223,11 +248,11 @@ So, our `reconfigure` pre_transition could look like:
 We can then add our `pre_reconfigure` in our `FSMConfiguration`:
 ```xml
 <obj class="FSMconfiguration" id="fsmConf-test">
- [...]
+ <!-- ... -->
  <rel name="pre_transitions">
   <ref class="FSMxTransition" id="pre_reconfigure"/>
  </rel>
- [...]
+ <!-- ... -->
 </obj>
 ```
 
