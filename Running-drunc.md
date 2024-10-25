@@ -104,10 +104,11 @@ Several things to note:
 You can now head to the [controller documentation](https://github.com/DUNE-DAQ/drunc/wiki/Controller) for more information.
 
 ## Changing the log file location
-This is a parameter controlled at both the session level and at the application level. The attribute `log_path` controls the location to which this is set. 
+There are 2 parameters which control the location of the application and controller at both the session level and at the application level. The attribute `log_path` in the OKS' `Session` and `Application` controls the location to which this is set (note that `SmartDAQApplication` inherits from `Application`, and so does `RCApplication`).
  - Applications will log to their `log_path` defined in the `Application` schema.
  - If above is not set, the applications will log to their Session’s `log_path` defined in the `session` schema.
  - If above are not set, the applications will log to `pwd`.
+Note that if you set any of the `log_path`, you will get non overriding, timestamped logs. Otherwise you get non-overriding log if you pass `--no-override-log` to `boot`.
 
 # Shutting down
 ```bash
