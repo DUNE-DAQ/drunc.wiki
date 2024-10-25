@@ -107,7 +107,7 @@ You can now head to the [controller documentation](https://github.com/DUNE-DAQ/d
 This is a parameter controlled at both the session level and at the application level. The attribute `log_path` controls the location to which this is set. 
  - Applications will log to their log_path (defined in the Application schema).
  - If above is not set, the applications will log to their Session’s log_path.
- - If above are not set, the applications will log to PWD.
+ - If above are not set, the applications will log to `pwd`.
 
 # Shutting down
 ```bash
