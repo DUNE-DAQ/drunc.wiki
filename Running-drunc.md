@@ -103,6 +103,9 @@ Several things to note:
 
 You can now head to the [controller documentation](https://github.com/DUNE-DAQ/drunc/wiki/Controller) for more information.
 
+## Changing the log file location
+This is a parameter controlled at both the session level and at the application level. The attribute `log_path` controls the location to which this is set. Further information about setting the log path is explained [here](https://github.com/DUNE-DAQ/confmodel/pull/51). 
+
 # Shutting down
 ```bash
 drunc-unified-shell > kill --session test-session
