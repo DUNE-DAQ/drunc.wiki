@@ -104,7 +104,10 @@ Several things to note:
 You can now head to the [controller documentation](https://github.com/DUNE-DAQ/drunc/wiki/Controller) for more information.
 
 ## Changing the log file location
-This is a parameter controlled at both the session level and at the application level. The attribute `log_path` controls the location to which this is set. Further information about setting the log path is explained [here](https://github.com/DUNE-DAQ/confmodel/pull/51). 
+This is a parameter controlled at both the session level and at the application level. The attribute `log_path` controls the location to which this is set. 
+ - Applications will log to their log_path (defined in the Application schema).
+ - If above is not set, the applications will log to their Session’s log_path.
+ - If above are not set, the applications will log to PWD.
 
 # Shutting down
 ```bash
