@@ -6,7 +6,7 @@ Loggers for classes are named as
 ```
 self.log = get_logger(<path_from_drunc_root>.<file_name_no_ext>.<class_name>)
 ```
-aside from children nodes which also contain the child name. Loggers for functions and static methods are named as
+aside from children nodes which have `.<child_name>` appended. Loggers for functions and static methods are named as
 ```
 self.log = get_logger(<path_from_drunc_root>.<file_name_no_ext>.<function_name>)
 ```
