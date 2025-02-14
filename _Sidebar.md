@@ -1,7 +1,8 @@
-* [Home](https://github.com/DUNE-DAQ/drunc/wiki)
-* [Release notes](https://github.com/DUNE-DAQ/drunc/wiki/Release-notes)
-* [Roadmap](https://github.com/DUNE-DAQ/drunc/wiki/Roadmap)
-* [Check before merging](https://github.com/DUNE-DAQ/drunc/wiki/Before-merging)
+* Base
+    * [Home](https://github.com/DUNE-DAQ/drunc/wiki)
+    * [Release notes](https://github.com/DUNE-DAQ/drunc/wiki/Release-notes)
+    * [Roadmap](https://github.com/DUNE-DAQ/drunc/wiki/Roadmap)
+    * [Check before merging](https://github.com/DUNE-DAQ/drunc/wiki/Before-merging)
 * Setup
     * [Setup drunc with DUNE DAQ](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ)
     * [Setup drunc without DUNE DAQ](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-without-DUNE-DAQ)
