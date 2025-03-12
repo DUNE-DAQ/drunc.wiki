@@ -25,7 +25,7 @@ If you need more details:
  - [Instructions for v4.2.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0)
 
 # Developing
-If you are a drunc developer, read this [before merging](https://github.com/DUNE-DAQ/drunc/wiki/Before-merging).
+If you are a drunc developer, read [these instructions](https://github.com/DUNE-DAQ/drunc/wiki/Developping-guidelines) and the [before merging instructions](https://github.com/DUNE-DAQ/drunc/wiki/Before-merging).
 
 If are developing a user interface for `drunc`.
 
