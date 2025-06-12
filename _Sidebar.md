@@ -29,3 +29,5 @@
     * [Testing for v4.2.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0)
     * [Testing drunc with v5.0.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-v5.0.0)
     * [Testing drunc with the latest nightly](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-the-latest-nightly)
+* FAQs
+    * [Troubleshooting common problems])(https://github.com/DUNE-DAQ/drunc/wiki/Troubleshooting)
