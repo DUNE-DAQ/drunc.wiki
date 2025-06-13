@@ -39,3 +39,6 @@ Include this in your `.ssh/config` on your standard np04 server (I suggest `np04
 Host github.com
     ProxyCommand ssh -q lxplus nc %h %p
 ```
+
+# I cannot ssh to `localhost`
+To use `drunc`, you need to be able to `ssh` to localhost
