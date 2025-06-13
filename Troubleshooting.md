@@ -32,3 +32,10 @@ To break this down:
  - ServerAliveCountMax - after the SSH client sends 6 unanswered keep-alives, it assumes the server is dead and disconnects
  - ForwardX11 - disables X11 forwarding
  - Protocol - for legacy support, forces use of SSH protocol version 2 which is more secure than protocol 1
+
+# I cannot ssh from NP04 servers to `github`
+Include this in your `.ssh/config` on your standard np04 server (I suggest `np04-srv-019`)
+```bash
+Host github.com
+    ProxyCommand ssh -q lxplus nc %h %p
+```
