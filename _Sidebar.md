@@ -17,6 +17,7 @@
     * [FSM](https://github.com/DUNE-DAQ/drunc/wiki/FSM)
     * [Connectivity service](https://github.com/DUNE-DAQ/drunc/wiki/Connectivity-service)
 * Developers
+    * [Installing `drunc` as a developer](https://github.com/DUNE-DAQ/drunc/wiki/Developer-install-instructions)
     * gRPC message format
         * [Messaging format](https://github.com/DUNE-DAQ/drunc/wiki/Messaging-format)
         * [Process manager interface](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface)
