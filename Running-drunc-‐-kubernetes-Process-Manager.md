@@ -29,9 +29,11 @@ drunc-process-manager-shell grpc://10.73.136.36:5001
 where you will be able to send process manager commands like: `boot`, `ps`, `kill`, etc..
 
 # Running a session
+Note: session name must match the RFC1123 format: lowercase alphanumeric or '-', start/end with alphanumeric, max 63 chars.
+
 ## 1. Boot the applications
 ```bash
-boot oksconflibs:/nfs/home/wasu/NFD_DEV_250721_A9/sourcecode/daqsystemtest/config/daqsystemtest/example-configs.data.xml ehn1-local-1x1-config claudia-test
+boot oksconflibs:config/daqsystemtest/example-configs.data.xml ehn1-local-1x1-config claudia-test
 ```
 
 ## 2. In a third shell, connect to the controller:
@@ -42,5 +44,7 @@ Now you can send FSM commands as usual.
 
 ## 3. To delete all the pods, from process manager shell
 ```bash
-kill —session claudia-test
+kill —session claudia-test 
+or
+terminate
 ```
