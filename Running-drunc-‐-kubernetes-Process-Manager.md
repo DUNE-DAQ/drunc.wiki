@@ -14,6 +14,17 @@ git switch k8s
 pip install -e .[dev]
 ```
 
+## You can then boot a session with `drunc-unified-shell`
+
+## 3. Launch the `k8s` process manager and boot a session with `drunc-unified-shell`
+```bash
+drunc-unified-shell k8s config/daqsystemtest/example-configs.data.xml [configuration_session_id] [session_name]
+```
+From here you can use all the commands as usual.
+
+# For run control experts:
+You can also run 3 terminals, one for the `drunc-process-manager`, another for the `drunc-process-manager-shell` and one more for the `drunc-controller-shell`.
+
 ## 3. Launch the `k8s` process manager on a chosen port (e.g., `5001`)
 ```bash
 drunc-process-manager k8s 5001
@@ -33,7 +44,7 @@ Note: session name must match the RFC1123 format: lowercase alphanumeric or '-',
 
 ## 1. Boot the applications
 ```bash
-boot oksconflibs:config/daqsystemtest/example-configs.data.xml ehn1-local-1x1-config claudia-test
+boot oksconflibs:config/daqsystemtest/example-configs.data.xml [configuration_session_id] [session_name]
 ```
 
 ## 2. In a third shell, connect to the controller:
@@ -44,7 +55,7 @@ Now you can send FSM commands as usual.
 
 ## 3. To delete all the pods, from process manager shell
 ```bash
-kill —session claudia-test 
+kill —session [session_name]
 or
 terminate
 ```
