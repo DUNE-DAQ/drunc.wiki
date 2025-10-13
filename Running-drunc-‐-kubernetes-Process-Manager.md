@@ -6,11 +6,10 @@
 export KUBECONFIG=/nfs/home/np04daq/.kube/config.016
 ```
 
-## 2. Clone `drunc` and switch to the `k8s` branch
+## 2. Clone `drunc` 
 ```bash
-git clone git@github.com:DUNE-DAQ/drunc.git
+git clone git@github.com:DUNE-DAQ/drunc.git -b develop
 cd drunc
-git switch k8s
 pip install -e .[dev]
 ```
 
