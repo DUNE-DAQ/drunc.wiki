@@ -4,7 +4,7 @@ These are instructions for how to set up your SSH keys once you are able to acce
 # Setting up ssh keys for running `drunc`
 You will need a key to access every node in the `np04` cluster. To do this, add the following to your `~/.ssh/config` file
 ```bash
-Host np04* np02* localhost
+Host np0* localhost
   User <YOUR_CERN_USERNAME>
   PreferredAuthentications publickey
   PasswordAuthentication no
