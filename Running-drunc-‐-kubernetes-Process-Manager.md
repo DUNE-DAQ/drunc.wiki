@@ -61,8 +61,15 @@ terminate
 
 
 
-# Run commands from inside a pod
-open an interactive shell for a pod
+# Run commands for a pod
+
+## run commands directly
+```bash
+kubectl -n [namespace/session name] exec -- <command> [args...]
+```
+
+
+## run commands from an interactive shell
 ```bash
 kubectl -n [namespace/session name] exec -it [podname/application] -- bash
 ```
