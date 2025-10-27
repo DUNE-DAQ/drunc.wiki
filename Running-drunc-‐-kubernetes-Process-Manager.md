@@ -63,14 +63,15 @@ terminate
 
 # Run commands for a pod
 
-## run commands directly
-```bash
-kubectl -n [namespace/session name] exec -- <command> [args...]
-```
-
-
 ## run commands from an interactive shell
 ```bash
 kubectl -n [namespace/session name] exec -it [podname/application] -- bash
 ```
 now you are able to run the commands like `lscpu` , `htop`and `taskset` as usual.
+
+
+## run commands directly
+```bash
+kubectl -n [namespace/session name] exec [podname/application]] -- <command> [args...]
+```
+
