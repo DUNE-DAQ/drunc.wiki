@@ -58,3 +58,12 @@ kill —session [session_name]
 or
 terminate
 ```
+
+
+
+# Run commands from inside a pod
+open an interactive shell for a pod
+```bash
+kubectl -n [namespace/session name] exec -it [podname/application] -- bash
+```
+now you are able to run the commands as usual
