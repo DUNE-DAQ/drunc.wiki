@@ -73,4 +73,4 @@ kubectl -n [namespace/session name] exec -- <command> [args...]
 ```bash
 kubectl -n [namespace/session name] exec -it [podname/application] -- bash
 ```
-now you are able to run the commands like `lscpu` and `taskset` as usual.
+now you are able to run the commands like `lscpu` , `htop`and `taskset` as usual.
