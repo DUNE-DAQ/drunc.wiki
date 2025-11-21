@@ -1,9 +1,10 @@
-The idea here is that you will need to start Kafka yourself and modify the `drunc`'s configuration to point to your instance.
+# Why?
 
-In which situations would you do this?
- - You are not at EHN1.
-
-This is relatively easy with [pocket](https://github.com/DUNE-DAQ/pocket), but you will need to have `docker` on your machine.
+If you want to work on a machine that is not managed by a HEP department, or at a lab, you will need to have 
+ - Access to [CVMFS](https://cvmfs.readthedocs.io/en/stable/) - this is CERN's software distribution service. You will also need access to the `dunedaq-development.opensciencegrid.org` area.
+ - Installations of 
+    - [`docker`](https://docs.docker.com/engine/install/#server).
+    - [`pocket`](https://github.com/DUNE-DAQ/pocket).
 
 # Setting up Kafka with pocket
 Here are the steps you need to follow:
