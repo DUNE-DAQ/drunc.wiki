@@ -16,7 +16,7 @@ When installing as a developer, you should install as follows
 ```bash
 pip install -e .[dev]
 ```
-the `[dev]` installs the `[dev] dependencies declared in the `pyproject.toml`, this will import all the tools configured with `pre-commit`
+the `[dev]` installs the `[dev]` dependencies declared in the `pyproject.toml`, this will import all the tools configured with `pre-commit`
 
 ## `pre-commit`
 Defines CI style toolkit that runs locally when you `git commit`. To make use of the hooks, after installing, you should run
