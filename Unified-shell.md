@@ -1,7 +1,7 @@
 ## Starting
-... can be done directly with the address of the process manager
+... can be done directly with the address of the process manager, as well as the configuration file path, session ID, and session name.
 ```bash
-drunc-unified-shell np04-srv-019:10054
+drunc-unified-shell np04-srv-019:10054 config/daqsystemtest/example-configs.data.xml local-1x1-config pawel
 ```
 
 You then have access to all the functionality in the [`process_manager`](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager) and the [`controller`](https://github.com/DUNE-DAQ/drunc/wiki/Controller).
