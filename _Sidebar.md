@@ -35,3 +35,5 @@
 * FAQs
     * [SSH key setup](https://github.com/DUNE-DAQ/drunc/wiki/SSH-key-setup)
     * [Troubleshooting common problems](https://github.com/DUNE-DAQ/drunc/wiki/Troubleshooting)
+* Update documentation
+    * [How to Update Developer Documentation](https://github.com/DUNE-DAQ/drunc/wiki/How-to-Update-Developer-Documentation)
