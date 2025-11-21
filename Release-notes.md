@@ -1,3 +1,10 @@
+# v1.0.1
+Release for `fddaq-v5.5.0`. Key changes include
+ - Stabilizing the gRPC servers
+ - Introducing a non-forking SSH process manager that uses `paramiko` as an SSH client
+ - Lots of new tests written
+ - Kubernetes is now in a functional state for unit testing, hardware use is currently in development
+
 # v0.10.1
 Adds a hierarchy to the processes when they're spawned, so the trees with `ps` get correctly constructed
 
