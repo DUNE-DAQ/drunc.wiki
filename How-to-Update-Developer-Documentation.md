@@ -1,19 +1,19 @@
 All changes to the developer documentation are managed through the **GitHub Wiki**.  
 There are three common scenarios:
 
-- **Editing an existing page**
-  - Make your changes directly in the [Wiki page](https://github.com/DUNE-DAQ/drunc/wiki).  
-  - Updates will automatically appear in the [GitHub Pages documentation](https://dune-daq.github.io/drunc/).  
-  - The documentation site is rebuilt every **Saturday** via a [CI workflow](https://github.com/DUNE-DAQ/drunc/actions/workflows/pages/pages-build-deployment).
+* **Editing an existing page**
+    1. Make your changes directly in the [Wiki page](https://github.com/DUNE-DAQ/drunc/wiki).
+    * Updates will automatically appear in the [GitHub Pages documentation](https://dune-daq.github.io/drunc/).  
+    * The documentation site is rebuilt every **Saturday** via a [CI workflow](https://github.com/DUNE-DAQ/drunc/actions/workflows/pages/pages-build-deployment).
 
-- **Adding a new page**
-  - Use the **“New Page”** option in the GitHub Wiki to create your page.  
-  - Once that is done, add the page to the **Wiki Sidebar** by editing the `Sidebar.md` [file](https://github.com/DUNE-DAQ/drunc/wiki/_Sidebar/_edit).  
-  - Ensure the sidebar entry correctly links to your new Wiki page.
+* **Adding a new page**
+    1. Use the **“New Page”** option in the GitHub Wiki to create your page.  
+    2. Once that is done, add the page to the **Wiki Sidebar** by editing the `Sidebar.md` [file](https://github.com/DUNE-DAQ/drunc/wiki/_Sidebar/_edit).  
+    3. Ensure the sidebar entry correctly links to your new Wiki page.
 
-- **Removing a page**
-  - Delete the page from the Wiki.  
-  - Remove any references to it in the `Sidebar` or elsewhere in the Wiki.
+* **Removing a page**
+    1. Delete the page from the Wiki.  
+    2. Remove any references to it in the `Sidebar` or elsewhere in the Wiki.
 
 ---
 
