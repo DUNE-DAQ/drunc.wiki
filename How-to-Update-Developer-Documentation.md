@@ -1,5 +1,3 @@
-## Updating Developer Documentation
-
 All changes to the developer documentation are managed through the **GitHub Wiki**.  
 There are three common scenarios:
 
