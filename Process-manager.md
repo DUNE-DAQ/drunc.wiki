@@ -1,8 +1,7 @@
-# `process_manager`
 This app is responsible for the `drunc` processes, with the available process commands defined in [available commands](#Available-commands). If you are running with `drunc-unified-shell`, both the `proces_manager` and `process-manager-shell` outputs will be dumped to the `drunc-unified-shell` `stdout`.
 For a standalone `process_manager` you will need two shells - one shell to run the `process_manager`, and the other will interact with the `process_manager` through a `process-manager-shell`
 
-## Configurations
+# Configurations
 To boot a `process_manager`, you will need to choose the most appropriate configuration that applies to the use case. The configurations that are packaged with `drunc` are defined in `drunc/src/data/process_manager/`, which are
  - `ssh-standalone.json` - `ssh` based standalone implementation without a `kafka` feed.
  - `ssh-kafka.json` - `ssh` based implementation with `kafka` for message broadcasting.
@@ -11,7 +10,7 @@ To boot a `process_manager`, you will need to choose the most appropriate config
 
 This is also the appropriate place to define new `process_manager` configurations should they be necessary.
 
-## Run a standalone `process_manager`
+# Run a standalone `process_manager`
 This goes as
 ```
 drunc-process-manager file://<configuration_file_dir>
@@ -38,9 +37,9 @@ For the `test-session` spawned above, in the `process-manager-shell` this is
 drunc-process-manager-shell grpc://localhost:10054
 ```
 
-## Available commands
+# Available commands
 All the `test-session` examples provided in this section come from the `test-session` defined in the `appmodel` repository in `test/config/test-session.data.xml`.
-### `boot`
+## `boot`
 Spawns the DAQ system processes defined in a system configuration file.
 Required arguments (in this order):
  - `boot_configuration`: path to the system configuration file (written in `OKS`).
@@ -199,7 +198,7 @@ test/config/test-session.data.xml
            INFO     "ssh-process-manager": Booted local-connection-server uid: 1285a63b-637b-4ac8-a30a-62cd419505bc                                                   ssh_process_manager.py:299
 ```
 
-### `ps`
+## `ps`
 Lists running processes.
 
 There are no mandatory arguments. This command will by default list all the processes from any session, with any name, spawned by any user, and with any UUID as long as its under the management of the current instance of `process_manger`.
@@ -239,7 +238,7 @@ drunc-process-manager > ps
 ```
 There is no output in `process_manager` when using this command.
 
-### `kill`
+## `kill`
 Kills processes and frees their memory. `kill`ed processes will not appear with `ps`.
 
 There are no mandatory arguments. This command will by default not kill anything.
@@ -270,7 +269,7 @@ drunc-process-manager > kill -n mlt
            INFO     "ssh-process-manager": Process 'mlt' (session: 'test-session', user: 'pplesnia') process exited with exit code 255                                ssh_process_manager.py:198
 ```
 
-### `flush`
+## `flush`
 Removes dead processes from `process_manager` memory, effectively rendering them not restartable and not appearing in `ps`.
 
 There are no mandatory arguments. This command will by default flush all the dead processes.
@@ -365,7 +364,7 @@ drunc-process-manager > restart -n df-02
 [14:17:14] INFO     "ssh-process-manager": Booted df-02 uid: eefc8fce-2b4d-4de1-9d20-1c209902f98e                                                                     ssh_process_manager.py:299
 ```
 
-### `logs`
+## `logs`
 Prints logs from individual processes.
 
 The `process_manager` will ensure that you are trying to fetch the logs from exactly one process. At least one of these arguments is required
