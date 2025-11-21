@@ -1,3 +1,5 @@
+Note - these instructions are outdated and not maintained. You should follow the instructions on how to set up a nightly release, as is documented [here](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/?h=#creating-a-work-area), and follow the instructions on how to take a run, as is documented [here](https://github.com/DUNE-DAQ/daqconf/wiki/Setting-up-a-fddaq%E2%80%90v5.5.0-development-area).
+
 # Setup
 
 You first need to set up an OKS nightly/release.
