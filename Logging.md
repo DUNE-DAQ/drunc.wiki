@@ -15,7 +15,7 @@ for which `subcategory` is a parameter which can be freely named typically by th
 The parent handlers are primarily where handlers are initialised and defined. Through inheritance, further descendants will inheret the loggers of the parent, so that they can be shared and repeated code can be minimised.
 
 
-<img width="1630" height="593" alt="inheritance" src="https://github.com/user-attachments/assets/6501c4d2-8c97-4316-b3b3-051834514dbb" />
+<img width="815" height="297" alt="inheritance" src="https://github.com/user-attachments/assets/6501c4d2-8c97-4316-b3b3-051834514dbb" />
 
 
 
@@ -27,7 +27,7 @@ Each logger has either a `RichHandler` for viewing terminal output which will no
 The `controller`s are split into two further subcategories. The core `controller.core` primarily has the `StreamHandler` output which dumps all the logs to stream which gets redirected by the bash output. The interface `controller.iface` has the `RichHandler` and serves as the controller 'utilities', and puts the log messages in the terminal with Rich formatting. 
 There is also optional file handling with the `FileHandler`, but this is only used for the `process_manager` as the spawned processes have their logs defined when the ouptu is redirected from `stdout` and `stderr` to the log file. 
 
-<img width="1700" height="608" alt="handlers" src="https://github.com/user-attachments/assets/e30b7f02-df15-413f-90ed-c79c1c708c09" />
+<img width="850" height="304" alt="handlers" src="https://github.com/user-attachments/assets/e30b7f02-df15-413f-90ed-c79c1c708c09" />
 
 
 
@@ -35,7 +35,7 @@ There is also optional file handling with the `FileHandler`, but this is only us
 
 Aside from the core set of loggers and handlers defined natively in drunc, there are several other configurations that interplay with drunc. These can be best thought of as 'streams' which in interact with several other handlers. 
 
-<img width="1021" height="1122" alt="streams" src="https://github.com/user-attachments/assets/de95f47c-fe30-48f3-ac96-0f7c091bbc17" />
+<img width="510" height="561" alt="streams" src="https://github.com/user-attachments/assets/de95f47c-fe30-48f3-ac96-0f7c091bbc17" />
 
 The native implementation in drunc is referred to as the 'base' stream and interacts with the three core handlers already discussed. 
 Other streams include the 'Opmon' stream interacting with its own set of handlers, and the 'ERS' stream that interacts with different handlers based on the log message's severity level. 
@@ -45,9 +45,9 @@ The 'ERS' configuration is configured in OKS ([for example here](https://github.
 
 To deal with the constraints set above, a handler configuration dataclass is constructed to define the relevant configurations and a system of filters is initialised with every handler. When passing a log record that needs to be processed via a specific stream, the log record and the handler configuration is passed to the relevant logger, after which it is processed. 
 
-<img width="753" height="386" alt="loghandlerstream" src="https://github.com/user-attachments/assets/1acdf16c-7246-4dbb-8788-7f4e16feb31e" />
+<img width="376" height="173" alt="loghandlerstream" src="https://github.com/user-attachments/assets/1acdf16c-7246-4dbb-8788-7f4e16feb31e" />
 
 
 The logger passes the two objects to each of filters attached to the handlers, which will only transmit the log message if allowed by the handler configuration. 
 
-<img width="1220" height="807" alt="flowdiagram" src="https://github.com/user-attachments/assets/f7f6cb9e-04bd-481a-b598-d2748f922351" />
+<img width="610" height="404" alt="flowdiagram" src="https://github.com/user-attachments/assets/f7f6cb9e-04bd-481a-b598-d2748f922351" />
