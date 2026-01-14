@@ -341,7 +341,7 @@ drunc-process-manager > ps
                     tree_id: "1.2.4"                                                                                                                                                            
 ```
 
-### `restart`
+### `restart` (Currently under development! Do NOT use it unless you are an expert)
 Restarts a `process_manager` process. If the process is alive, it `kill`s it and `boot`s it again.
 
 There are no mandatory arguments. `process_manager` will ensure that you are restarting one and only one process. The `CLI` will check that you have provided at least one option below.
