@@ -16,7 +16,7 @@ dbt-build                                                      # builds any loca
 dbt-workarea-env                                               # sets up the PATH type env vars
 ```
 
-The output of this looks approximately like [this](https://github.com/DUNE-DAQ/drunc/wiki/Sample-outputs#for-setting-up-dunedaq-work-environment). 
+The output of this looks approximately like [this](https://github.com/DUNE-DAQ/drunc/wiki/Sample-outputs#setting-up-dunedaq-work-environment). 
 
 _Note_ - Installing the nightly will install the latest version (develop) of `drunc` as of midnight of the day previous to the specified version. Installing with a `fddaq` release will include a packaged version.
 
@@ -42,11 +42,11 @@ pip install -e .
 ```
 This way you will not need to keep running `pip uninstall` and reinstalling every time you `git pull`. Both `drunc` and `druncschema` are needed in the model as `druncschema` is a dependency of `drunc`, and `druncschema` defines the `gRPC` inter-process messaging structure.
 
-## _Optional_ - starting a `kafka` instance
+## _Optional_ - starting a `kafka` instancess
 Reasons for doing this:
 - You are not at EHN1.
 
-You need to set up a `kafka` instance and do modifications to the configurations using a dockerized version. This is uses the [`pocket` repository](https://github.com/DUNE-DAQ/pocket). Setup instructions are [here](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-with-pocket-kafka#to-achieve-the-following-with-a-containerized-kafka).
+You need to set up a `kafka` instance and do modifications to the configurations using a dockerized version. This is uses the [`pocket` repository](https://github.com/DUNE-DAQ/pocket) sample.
 
 # What next?
 Head to [the running instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc) to start `drunc`.
