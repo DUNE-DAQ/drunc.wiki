@@ -25,7 +25,11 @@ Starting 'SSHProcessManager'
            INFO     "Controller": DummyAuthoriser ready                                                                                                                                              dummy_authoriser.py:13
 ProcessManager was started on np04-srv-019:10054
 ```
-Once this is done, you will not be able to send commands to the process from the current shell with the `process_manager` acting in the foreground. To interact with a standalone instance of `process_manager` you will need to [connect to it](https://github.com/DUNE-DAQ/drunc/wiki/Process-manager/_edit#connecting-to-a-standalone-process_manager).
+Once this is done, you will not be able to send commands to the process from the current shell with the `process_manager` acting in the foreground. To interact with a standalone instance of `process_manager` you will need to connect to it as
+
+```bash
+drunc-process-manager-shell <process_manager_address>
+```
 
 ## Connect to a standalone `process_manager`
 This is done directly with the address of the process manager in a separate shell. When spawning a standalone instance, the port to connect through is printed in the last line. Communication is done using `gRPC`. The connection command is
