@@ -8,7 +8,7 @@ There are three common scenarios:
 
 * **Adding a new page**
     1. Use the **“New Page”** option in the GitHub Wiki to create your page.  
-    2. Once that is done, add the page to the **Wiki Sidebar** by editing the `Sidebar.md` [file](https://github.com/DUNE-DAQ/drunc/wiki/_Sidebar/_edit).  
+    2. Once that is done, add the page to the **Wiki Sidebar** by editing the `Sidebar.md` file.  
     3. Ensure the sidebar entry correctly links to your new Wiki page.
 
 * **Removing a page**
