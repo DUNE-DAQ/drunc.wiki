@@ -1,5 +1,5 @@
 # Set up the virtual environment
-Once you have set up `drunc` [with](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ) or [without](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-without-DUNE-DAQ) DUNE-DAQ, in the working directory root run 
+Once you have [set up `drunc`](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ), in the working directory root run 
 ```bash
 source env.sh
 ```
@@ -27,7 +27,7 @@ At this point the `process_manager` has been spawned, and you can interface it d
 ```bash
 drunc-unified-shell > boot
 ```
-An example of the expected output is provided [here](https://github.com/DUNE-DAQ/drunc/wiki/Sample-outputs#for-running-process_manager-boot). You can then check the running processes with `ps` as
+You can then check the running processes with `ps` as
 ```bash
 drunc-unified-shell > ps
                                                       Processes running                                                       
@@ -42,7 +42,6 @@ drunc-unified-shell > ps
 | ...          | ...                       | ...      | ...       | ...                                  | ...   | ...       |
 └──────────────┴───────────────────────────┴──────────┴───────────┴──────────────────────────────────────┴───────┴───────────┘
 ```
-The full expected output is shown [here](https://github.com/DUNE-DAQ/drunc/wiki/Sample-outputs#checking-the-processes-with-ps).
 
 We have started a couple of processes - the standard DAQ applications organized into segments each with a controller, and a `root-controller` that will control all the segments. The logs and work directory is the `${PWD}` where you executed the `drunc-unified-shell`. From here you can use the `process_manger` commands 
  - `ps` - list all the processes
