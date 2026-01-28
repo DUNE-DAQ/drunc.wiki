@@ -1,6 +1,6 @@
 The command outputs here are separated for the application shells and the `drunc-unified-shell` unless the output in both shells is the same.
 Also note that the output from `drunc-unified-shell` is likely to be the same as the output from `drunc-controller-shell` if it is connected to `root-controller`.
-# For setting up `dunedaq` work environment
+# Setting up `dunedaq` work environment
 
 ```bash
 [pplesnia@np04-srv-019 nightlyDev]$ source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
