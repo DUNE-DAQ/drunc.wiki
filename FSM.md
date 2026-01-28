@@ -1,5 +1,5 @@
 # Schematic
-![FSM](https://github.com/DUNE-DAQ/drunc/blob/develop/docs/FSM.png)
+![FSM](https://raw.githubusercontent.com/DUNE-DAQ/drunc/develop/docs/FSM.png)
 The FSM operates the DAQ infrastructure. The FSM commands are executed as
 ```bash
 <command> <options>
@@ -41,7 +41,7 @@ These are the black arrows defined in the diagram. They are:
 # actions
  - usvc-provided-run-number - microservice (usvc) generates the run number. Will be used in production, not so much at the moment.
  - file-logbook - generates a logbook as a file in the directory from which `drunc` was spawned. Takes the file name as an argument.
- - elisa-logbook - pushes an entry to the ELisA logbook ([instructions](https://github.com/DUNE-DAQ/drunc/wiki/Elisa-microservice))
+ - elisa-logbook - pushes an entry to one of the the ELisA logbooks [ProtoDUNE - Single Phase](https://pddp-elog.app.cern.ch/elisa/display?logbook=ProtoDUNE-SP) or [ProtoDUNE - Dual Phase](https://pddp-elog.app.cern.ch/elisa/display?logbook=ProtoDUNE-DP)
  - db-run-registry - 
  - thread-pinning - has a `pre-conf`, `post-conf`, and `post-start` variable. Contains the file with the thread pinning configuration to attach specific processes to specific threads. 
 
