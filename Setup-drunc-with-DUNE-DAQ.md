@@ -16,7 +16,7 @@ dbt-build                                                      # builds any loca
 dbt-workarea-env                                               # sets up the PATH type env vars
 ```
 
-The output of this looks approximately like [this](https://github.com/DUNE-DAQ/drunc/wiki/Sample-outputs#setting-up-dunedaq-work-environment). 
+The output of this looks approximately like [this](../../wiki/Sample-outputs). 
 
 _Note_ - Installing the nightly will install the latest version (develop) of `drunc` as of midnight of the day previous to the specified version. Installing with a `fddaq` release will include a packaged version.
 
