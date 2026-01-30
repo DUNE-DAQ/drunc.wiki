@@ -1,9 +1,12 @@
 # Schematic
 <img src="https://github.com/DUNE-DAQ/drunc/raw/develop/docs/FSM.png" alt="FSM">
 The FSM operates the DAQ infrastructure. The FSM commands are executed as
+
+
 ```bash
 <command> <options>
 ```
+
 for which <command> is one of the FSMCommands (black arrow) defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmconfiguration-states) and each state (green box) is an FSMConfiguration defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmconfiguration-states). FSMCommands can be run as FSMSequences (yellow lines) which execute a series of FSMCommands, as described [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#fsmsequence). These are ran analogously to FSMCommands.
 
 Before and after certain transitions, there are FSMactions that are associated with certain FSMCommands, as defined [here](https://github.com/DUNE-DAQ/drunc/wiki/FSM#actions).
