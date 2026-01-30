@@ -28,9 +28,6 @@
 * Design
     * [Error state](https://github.com/DUNE-DAQ/drunc/wiki/Error_State)
 * Testing
-    * [Testing for v4.2.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-for-v4.2.0)
-    * [Testing drunc with v5.0.0](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-v5.0.0)
-    * [Testing drunc with the latest nightly](https://github.com/DUNE-DAQ/drunc/wiki/Testing-drunc-with-the-latest-nightly)
     * [Testing prior to PR merges](https://github.com/DUNE-DAQ/drunc/wiki/Testing-prior-to-PR-merges)
 * FAQs
     * [SSH key setup](https://github.com/DUNE-DAQ/drunc/wiki/SSH-key-setup)
