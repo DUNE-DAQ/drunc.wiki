@@ -1,5 +1,5 @@
 # Preface
-These are instructions for how to set up your SSH keys once you are able to access the `np04` cluster. If you are unable to do so, please follow the guidance [here](https://twiki.cern.ch/twiki/bin/view/CENF/AccessRequirements).
+These are instructions for how to set up your SSH keys once you are able to access the `np04` cluster. If you are unable to do so, please follow the guidance in https://twiki.cern.ch/twiki/bin/view/CENF/AccessRequirements .
 
 # Setting up ssh keys for running `drunc`
 You will need a key to access every node in the `np04` cluster. To do this, add the following to your `~/.ssh/config` file
