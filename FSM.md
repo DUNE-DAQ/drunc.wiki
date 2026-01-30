@@ -1,5 +1,5 @@
 # Schematic
-![FSM](https://github.com/DUNE-DAQ/drunc/raw/develop/docs/FSM.png?raw=true)
+<img src="https://github.com/DUNE-DAQ/drunc/raw/develop/docs/FSM.png" alt="FSM">
 The FSM operates the DAQ infrastructure. The FSM commands are executed as
 ```bash
 <command> <options>
