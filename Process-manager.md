@@ -6,7 +6,7 @@ To boot a `process_manager`, you will need to choose the most appropriate config
  - `ssh-standalone.json` - OS-native `ssh` based standalone implementation without a `kafka` feed.
  - `ssh-CERN-kafka.json` - `ssh` based implementation with `kafka` service running at ENH1.
  - `k8s.json` - `kubernetes` implementation (not recommended unless you are an expert user).
- - `k8s.json` - `kubernetes` implementation with `kafka` service running at ENH1 (not recommended unless you are an expert user).
+ - `k8s-CERN.json` - `kubernetes` implementation with `kafka` service running at ENH1 (not recommended unless you are an expert user).
 
 _**The following configurations are also available but not actively managed. If the listed process manager implementation is required, please reach out to the developers and this can be updated accordingly**_
  - `ssh-standalone-paramiko-client.json` - paramiko based `ssh` based standalone implementation without a `kafka` feed.
