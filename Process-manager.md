@@ -3,10 +3,15 @@ For a standalone `process_manager` you will need two shells - one shell to run t
 
 # Configurations
 To boot a `process_manager`, you will need to choose the most appropriate configuration that applies to the use case. The configurations that are packaged with `drunc` are defined in `drunc/src/data/process_manager/`, which are
- - `ssh-standalone.json` - `ssh` based standalone implementation without a `kafka` feed.
- - `ssh-kafka.json` - `ssh` based implementation with `kafka` for message broadcasting.
+ - `ssh-standalone.json` - OS-native `ssh` based standalone implementation without a `kafka` feed.
  - `ssh-CERN-kafka.json` - `ssh` based implementation with `kafka` service running at ENH1.
  - `k8s.json` - `kubernetes` implementation (not recommended unless you are an expert user).
+ - `k8s.json` - `kubernetes` implementation with `kafka` service running at ENH1 (not recommended unless you are an expert user).
+
+_**The following configurations are also available but not actively managed. If the listed process manager implementation is required, please reach out to the developers and this can be updated accordingly**_
+ - `ssh-standalone-paramiko-client.json` - paramiko based `ssh` based standalone implementation without a `kafka` feed.
+ - `ssh-pocket-kafka.json` - `ssh` based implementation with `kafka` for message broadcasting running in an instance of pocket.
+ - `process-manager-k8s-pocket.json` - `k8s` based implementation that lives in pocket as a service
 
 This is also the appropriate place to define new `process_manager` configurations should they be necessary.
 
