@@ -29,6 +29,7 @@
     * [Error state](https://github.com/DUNE-DAQ/drunc/wiki/Error_State)
 * Testing
     * [Testing prior to PR merges](https://github.com/DUNE-DAQ/drunc/wiki/Testing-prior-to-PR-merges)
+    * [Testing when not at CERN/FNAL](https://github.com/DUNE-DAQ/drunc/wiki/Testing-when-not-at-cern-fnal)
 * FAQs
     * [SSH key setup](https://github.com/DUNE-DAQ/drunc/wiki/SSH-key-setup)
     * [Troubleshooting common problems](https://github.com/DUNE-DAQ/drunc/wiki/Troubleshooting)
