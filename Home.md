@@ -14,8 +14,8 @@ Welcome to `drunc` wiki!
 ## Future topics
 * Authorization service - Miruna, Aurash
 * Authentication - Miruna, Aurash
-* Run Control service definition
-* Migration to service architecture
+* Run Control service definition - TBC
+* Migration to service architecture - TBC
 
 # Users with access to clusters for running `daqsystemtest_integtest_bundle.sh`
 ## EHN1
