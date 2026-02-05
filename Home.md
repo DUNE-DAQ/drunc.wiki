@@ -1,5 +1,29 @@
 Welcome to `drunc` wiki!
 
+# Active developers
+## Current topics
+* Controller - James Pawel
+* PM (broadly) - Aurash Miruna
+* K8s - Claudia Michal
+* Session Manager - Aurash Miruna Claudia
+* Utilities, other repositories - Emir Pawel Claudia
+* Architecture, Deisgn (pulling branches, testing, discussions) - Aurash, Pawel, James, Marco
+* Resource Manager - Marco, Pawel, James, Michal
+* gRPC changes (rich error handling) - Miruna, Aurash
+
+## Future topics
+* Authorization service - Miruna, Aurash
+* Authentication - Miruna, Aurash
+* Run Control service definition
+* Migration to service architecture
+
+# Users with access to clusters for running `daqsystemtest_integtest_bundle.sh`
+## EHN1
+Marco Pawel Michal James Claudia Emir
+
+## daq.fnal.gov
+Marco Pawel Michal
+
 # Setting up
 If you are trying to run `drunc` you now need to have a DUNE-DAQ environment, with `cvmfs` available, see setup instructions [here](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ).
 
