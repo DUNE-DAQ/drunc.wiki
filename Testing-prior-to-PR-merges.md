@@ -13,6 +13,8 @@ It is expected that in any other cases where new markers are introduced, they ar
 
 # Regression tests
 
+Note - this section is a work in progress, and should be `@pytest.mark.skip(reason="Not yet implemented")` (skipped) for now.
+
 With the development of multiple process managers and use of various parts systems depending on the congfiguration, there will be a set of integration tests purely focused on the various methods in which the `drunc` infrastructure can work. These will be run in a separate `integtest` repo. To run them, you will run 
 ```
 pytest --test-drunc-integrated
