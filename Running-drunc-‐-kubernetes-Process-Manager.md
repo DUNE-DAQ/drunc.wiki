@@ -1,5 +1,5 @@
 # To run the `k8s` process manager
-**Note** - while in the development period, if testing on the np04 machines, you must use the ones that belong to k8s cluster, ie `np04-srv-016` or `np04-srv-019`.
+**Note** - while in the development period, if testing on the np04 machines, you must use the one that is part of the k8s cluster, ie `np04-srv-016` or `np04-srv-019`.
 
 ## 1. SSH into np04-srv-016 and set the k8s configuration:
 ```bash
