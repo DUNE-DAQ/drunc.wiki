@@ -28,6 +28,7 @@
     * [Logging](https://github.com/DUNE-DAQ/drunc/wiki/Logging)
     * [Env vars](https://github.com/DUNE-DAQ/drunc/wiki/EnvVars)
 * Design
+    * [Architecture](https://github.com/DUNE-DAQ/drunc/wiki/Architecture)
     * [Error state](https://github.com/DUNE-DAQ/drunc/wiki/Error_State)
 * Testing
     * [Testing prior to PR merges](https://github.com/DUNE-DAQ/drunc/wiki/Testing-prior-to-PR-merges)
