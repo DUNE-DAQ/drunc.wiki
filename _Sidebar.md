@@ -26,6 +26,7 @@
     * [Running drunc with pocket kafka](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-with-pocket-kafka)
     * [I need another command for my application](https://github.com/DUNE-DAQ/drunc/wiki/I-need-another-command-for-my-application)
     * [Logging](https://github.com/DUNE-DAQ/drunc/wiki/Logging)
+    * [Env vars](https://github.com/DUNE-DAQ/drunc/wiki/EnvVars)
 * Design
     * [Error state](https://github.com/DUNE-DAQ/drunc/wiki/Error_State)
 * Testing
