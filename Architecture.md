@@ -32,9 +32,45 @@ Before doing through documentation, this page will just serve as a central point
 
 
 ### Testing 2023
+
 [Google sheet](https://docs.google.com/spreadsheets/d/15vliuqYNvufHopZXSUW8jl8Ki8yDupwpy44ao3ZOWAE/edit?gid=0#gid=0)
 
 [PDF - 17.03.2026](https://github.com/user-attachments/files/26054075/K8s.testing.spreadsheet.-.Sheet1.pdf)
+
+
+### Testing 2026
+
+#### K8s restart
+
+[Google sheet](https://docs.google.com/presentation/d/1pV2AdB4UlMabUpdySfJ0rCB_xhxWayUuwa-gzNKpjqg/edit?slide=id.p#slide=id.p)
+
+[PDF - 17.03.2026](https://github.com/user-attachments/files/26055385/2025.07.21.-.K8s.restart.pdf)
+
+#### Planning
+
+[Google sheet](https://docs.google.com/presentation/d/1oGxd9CJqGonZ55D3Df-17zqAk3xBZqCs_CqzO9C8AwU/edit?slide=id.p#slide=id.p)
+
+[PDF - 17.03.2026](https://github.com/user-attachments/files/26055439/2025.07.17.-.K8s.revival.pdf)
+
+#### HW testing week 1
+
+[Google slides](https://docs.google.com/presentation/d/1jlwMANTVGRFT5wMq7q6DfI_ONnQw3mrE_vdkjXDzYKI/edit?slide=id.p#slide=id.p)
+
+[PDF - 17.03.2026](https://github.com/user-attachments/files/26055477/2026.02.11.-.k8s.runs.pdf)
+
+#### HW testing week 2
+
+[Google slides](https://docs.google.com/presentation/d/1jePU6JYnmLqOeHyVymiTkMmQxOBRWn6eQ2tyvbHyktI/edit?slide=id.p#slide=id.p)
+
+[PDF - 17.03.2026](https://github.com/user-attachments/files/26055509/2026.02.18.-.K8s.HW.testing.week.2.1.pdf)
+
+#### HW testing week 3
+
+[Google slides](https://docs.google.com/presentation/d/10pKFRyNh--XsMLpmo4JQUo7zWoUYXscqdNUSo10wFF8/edit?slide=id.p#slide=id.p)
+
+[PDF - 17.03.2026](https://github.com/user-attachments/files/26055531/2026.03.02.-.K8s.HWTW3.pdf)
+
+
 
 
 ## Other reference docs
