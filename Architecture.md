@@ -24,8 +24,10 @@ Before doing through documentation, this page will just serve as a central point
 [PDF - 17.03.2026](https://github.com/user-attachments/files/26054018/Kubernetes%40CCM.pdf)
 
 
-### Testing against reuqirements 2023
+### Testing against requirements 2023
+
 [Google doc](https://docs.google.com/document/d/1OIayEg5A_mtaSzNss_uxfQ7PJOw6brfyRtftBNJG6N8/edit?tab=t.0#heading=h.dcd6znbewsm8)
+
 [PDF - 17.03.2026](https://github.com/user-attachments/files/26054220/Drunk.R.D.pdf)
 
 
