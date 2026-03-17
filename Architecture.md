@@ -17,7 +17,7 @@ Before doing through documentation, this page will just serve as a central point
 ## Notes on kubernetes
 
 
-### Architecture 2023
+### Architecture 2023
 
 [Google doc](https://docs.google.com/document/d/1u8AURW1X48kHKgXrxSAHgrApRXGRlqrkXzecjudYUMc/edit?tab=t.0#heading=h.ezfk4aluc042)
 
