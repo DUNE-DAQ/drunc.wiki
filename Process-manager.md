@@ -67,6 +67,10 @@ Also, note that you will not be able to start the connectivity server. This comm
 
 It is most likely impossible to specify a `user` different from the one that is running the `process_manager`, simply because that user will likely not have the ssh keys necessary to ssh on a different host as a different user.
 
+Structure
+
+The `ProcessDescription` defines the environemnt and commands to execute once a connecttion has been established. The `ProcessMetadata` defines the information that is used to keep track of the process.
+
 `test-session` output in the `process-manager-shell`
 ```bashdrunc-process-manager > boot test/config/test-session.data.xml test-session
 test/config/test-session.data.xml
