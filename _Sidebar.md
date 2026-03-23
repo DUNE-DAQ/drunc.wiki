@@ -15,6 +15,7 @@
     * [FSM](https://github.com/DUNE-DAQ/drunc/wiki/FSM)
     * [Connectivity service](https://github.com/DUNE-DAQ/drunc/wiki/Connectivity-service)
     * [Operation with Mellanox NIC](https://github.com/DUNE-DAQ/drunc/wiki/OperationWithMellanoxNIC)
+    * [Data handling policy](https://github.com/DUNE-DAQ/drunc/wiki/DataHandlingPolicy)
 * Developers
     * [Installing `drunc` as a developer](https://github.com/DUNE-DAQ/drunc/wiki/Developer-install-instructions)
     * gRPC message format
