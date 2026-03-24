@@ -1,5 +1,3 @@
-Example outputs for each of these commands is provided [here](Sample-outputs.md).
-
 # `controller`
 This app is responsible for propagating commands to its children, and ensuring that they are correctly defined. It is spawned directly when you use `process_manager`'s `boot`. The `root-controller` is in charge of communicating with all of the segment controllers, and the segment `controller`s (subcontrollers) are in charge of communicating with all the segment applications. You can interface with the `root-controller` directly through either `drunc-unified-shell` or `drunc-controller-shell`, and you can interact with the subcontrollers through `drunc-controller-shell`. The port through which the communication is sent is defined in the connectivity service, or can be accessed through the `controller`'s logs. 
 
