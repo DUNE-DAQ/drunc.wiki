@@ -2,7 +2,7 @@ Welcome to `drunc` wiki!
 
 # Active developers
 ## Current topics
-* Controller - James Pawel
+* Controller - James Pawel Aurash
 * PM (broadly) - Aurash Miruna
 * K8s - Claudia Michal
 * Session Manager - Aurash Miruna Claudia
