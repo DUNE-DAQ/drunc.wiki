@@ -70,7 +70,9 @@ Before doing through documentation, this page will just serve as a central point
 
 [PDF - 17.03.2026](https://github.com/user-attachments/files/26055531/2026.03.02.-.K8s.HWTW3.pdf)
 
+#### HW testing weeks 5-8 
 
+[CCM PDF](https://indico.fnal.gov/event/74228/contributions/339049/attachments/197258/274391/K8s_Performance_tests.pdf)
 
 
 ## Other reference docs
