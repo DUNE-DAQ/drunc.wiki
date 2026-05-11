@@ -74,6 +74,10 @@ Before doing through documentation, this page will just serve as a central point
 
 [CCM PDF](https://indico.fnal.gov/event/74228/contributions/339049/attachments/197258/274391/K8s_Performance_tests.pdf)
 
+#### HW testing weeks 9-10
+
+[CCM PDF](https://indico.fnal.gov/event/74406/contributions/339937/attachments/197600/274880/2026.05.11%20-%20K8s%20AMD%20BDE%20update.pdf)
+
 
 ## Other reference docs
 ### DQM use cases
