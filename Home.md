@@ -3,11 +3,11 @@ Welcome to `drunc` wiki!
 # Active developers
 ## Current topics
 * Controller - James Pawel Aurash
-* PM (broadly) - Aurash Miruna
+* PM (broadly) - Aurash Miruna Emir
 * K8s - Claudia Michal
 * Session Manager - Aurash Miruna Claudia
 * Utilities, other repositories - Emir Pawel Claudia
-* Architecture, Deisgn (pulling branches, testing, discussions) - Aurash, Pawel, James, Marco
+* Architecture, Deisgn (pulling branches, testing, discussions) - Aurash, Pawel, James, Marco, Emir
 * Resource Manager - Marco, Pawel, James, Michal
 * gRPC changes (rich error handling) - Miruna, Aurash
 * Testing and maintenance - All
