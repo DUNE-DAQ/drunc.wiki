@@ -91,3 +91,7 @@ Before doing through documentation, this page will just serve as a central point
 
 [PDF - 17.03.2026](https://github.com/user-attachments/files/26054693/DUNE.DAQ.Use.Cases.Workshop.Active.Notes.pdf)
 
+
+### Performance profiles of the applications
+
+[CCM - 11.06.2026](https://indico.fnal.gov/event/74406/contributions/339937/attachments/197600/274880/2026.05.11%20-%20K8s%20AMD%20BDE%20update.pdf)
