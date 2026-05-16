@@ -94,4 +94,4 @@ Before doing through documentation, this page will just serve as a central point
 
 ### Performance profiles of the applications
 
-[CCM - 11.06.2026](https://indico.fnal.gov/event/74406/contributions/339937/attachments/197600/274880/2026.05.11%20-%20K8s%20AMD%20BDE%20update.pdf)
+[CCM - 11.06.2026](https://indico.fnal.gov/event/74406/contributions/339937/attachments/197600/275176/2026.05.13%20-%20Process%20CPU%20and%20Memory%20usage%20profiles%20%281%29.pdf)
