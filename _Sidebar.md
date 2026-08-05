@@ -28,6 +28,7 @@
     * [I need another command for my application](https://github.com/DUNE-DAQ/drunc/wiki/I-need-another-command-for-my-application)
     * [Logging](https://github.com/DUNE-DAQ/drunc/wiki/Logging)
     * [Env vars](https://github.com/DUNE-DAQ/drunc/wiki/EnvVars)
+    * [Unit and integration tests](https://github.com/DUNE-DAQ/drunc/wiki/Unit-and-integration-tests)
 * Design
     * [Architecture](https://github.com/DUNE-DAQ/drunc/wiki/Architecture)
     * [Error state](https://github.com/DUNE-DAQ/drunc/wiki/Error_State)
