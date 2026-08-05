@@ -28,8 +28,8 @@ Marco Pawel Michal
 # Setting up
 If you are trying to run `drunc` you now need to have a DUNE-DAQ environment, with `cvmfs` available, see setup instructions [here](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ).
 
-# [Running drunc](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc)
-Once you have drunc, you can look at the [quick start instructions](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc).
+# [Running drunc](https://dune-daq.github.io/drunc/Running-drunc/)
+Once you have drunc, you can look at the [quick start instructions](https://dune-daq.github.io/drunc/Running-drunc/).
 
 The connectivity service currently has statically defined ports, hence you need to check if there are any other `drunc` users on the physical host you are running on. If there are, when you `boot` you will likely get an error of 
 ```
