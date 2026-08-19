@@ -75,3 +75,34 @@ now you are able to run the commands like `lscpu` , `htop`and `taskset` as usual
 kubectl -n [namespace/session name] exec [podname/application]] -- <command> [args...]
 ```
 
+
+# Troubleshooting
+## Hugepages Cleanup for Switching Between SSH PM and K8s/
+The problem mainly appears when switching between the two PMs, where resources associated with a previously terminated session may still be occupied and interfere with the next session.
+
+Until the resource lifecycle and cleanup responsibility are fully understood, the following procedure provides a safe way to recover these resources without blindly deleting or releasing resources that may still be in use.
+
+When booting a K8s session, after verifying that the configuration requests the correct amount of resources for the server, the following error:
+```
+EAL: Error - exiting with code: 1
+  Cause: ERROR: Cannot create rte_mempool!
+
+```
+may indicate that there are not enough hugepages available on the required NUMA node.
+
+Check the available hugepages on that server:
+```
+ node in 0 1; do     d=/sys/devices/system/node/node${node}/hugepages/hugepages-2048kB;     pages=$(cat "$d/free_hugepages");     awk -v n="$node" -v p="$pages"         'BEGIN {printf "NUMA%d: %d pages = %.3f GiB free\n",n,p,p*2/1024}'; done
+```
+If the expected hugepages are not available, first verify that no active readout process is still using them.
+
+After consulting a readout expert and confirming that the remaining hugepage files belong to a terminated session and are safe to remove, delete the stale files:```
+sudo find /dev/hugepages \
+    -maxdepth 1 \
+    -type f \
+    -name '0000:3d:00.0map_*' \
+    -delete
+
+```
+Afterwards, check the available hugepages again to confirm that the resources have been released.
+
