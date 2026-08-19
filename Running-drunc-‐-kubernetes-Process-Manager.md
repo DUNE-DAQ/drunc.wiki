@@ -96,7 +96,8 @@ Check the available hugepages on that server:
 ```
 If the expected hugepages are not available, first verify that no active readout process is still using them.
 
-After consulting a readout expert and confirming that the remaining hugepage files belong to a terminated session and are safe to remove, delete the stale files:```
+After consulting a readout expert and confirming that the remaining hugepage files belong to a terminated session and are safe to remove, delete the stale files:
+```
 sudo find /dev/hugepages \
     -maxdepth 1 \
     -type f \
