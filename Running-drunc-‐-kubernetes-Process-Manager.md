@@ -1,10 +1,18 @@
-# To run the `k8s` process manager
+# To run the `k8s` process manager in ehn1.
 **Note** - while in the development period, if testing on the np04 machines, you must use the one that is part of the k8s cluster, ie `np04-srv-016` or `np04-srv-019`.
 
 ## 1. SSH into np04-srv-016 and set the k8s configuration:
-```bash
-export KUBECONFIG=/nfs/home/np04daq/.kube/config.016
-```
+Set KUBECONFIG to the configuration file corresponding to the server you are using. The configuration suffix must match the server number.
+
+For example, on np04-srv-016:
+
+`export KUBECONFIG=/nfs/home/np04daq/.kube/config.016`
+
+On np04-srv-019:
+
+`export KUBECONFIG=/nfs/home/np04daq/.kube/config.019`
+
+This needs to be set each time you open a new shell.
 
 ## 2. Clone `drunc` 
 ```bash
