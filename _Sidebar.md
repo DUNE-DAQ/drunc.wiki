@@ -5,7 +5,6 @@
 * Setup
     * [Setup drunc with DUNE DAQ](https://github.com/DUNE-DAQ/drunc/wiki/Setup-drunc-with-DUNE-DAQ)
     * [Setup drunc without kafka](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-with-pocket-kafka)
-    * [Developer workflow](https://github.com/DUNE-DAQ/drunc/wiki/Developer-workflow)
     * [Running drunc - SSH Process Manager](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-fddaq-v5.1.0)
     * [Running drunc - kubernetes Process Manager](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-%E2%80%90-kubernetes-process-manager)
     * [Running drunc - fddaq-v5.1.0](https://github.com/DUNE-DAQ/drunc/wiki/Running-drunc-fddaq-v5.1.0)
@@ -20,6 +19,7 @@
     * [Data handling policy](https://github.com/DUNE-DAQ/drunc/wiki/Data-Handling-Policy)
 * Developers
     * [Installing `drunc` as a developer](https://github.com/DUNE-DAQ/drunc/wiki/Developer-install-instructions)
+    * [Developer workflow](https://github.com/DUNE-DAQ/drunc/wiki/Developer-workflow)
     * gRPC message format
         * [Messaging format](https://github.com/DUNE-DAQ/drunc/wiki/Messaging-format)
         * [Process manager interface](https://github.com/DUNE-DAQ/drunc/wiki/Process-Manager-interface)
