@@ -13,6 +13,7 @@ Welcome to `drunc` wiki!
 * Testing and maintenance - Emir, James, Pawel
 * Documentation - Pawel
 * Run Control - Emir, Pawel, James
+* CI - Emir, Pawel, Aurash
 
 ## Future topics
 * Authorization service - Miruna, Aurash
