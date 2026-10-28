@@ -10,7 +10,7 @@ Welcome to `drunc` wiki!
 * Architecture, Deisgn (pulling branches, testing, discussions) - Aurash, Pawel, James, Marco, Emir
 * Resource Manager - Marco, Pawel, James, Michal
 * gRPC changes (rich error handling) - Miruna, Aurash
-* Testing and maintenance - All
+* Testing and maintenance - Emir, James, Pawel
 
 ## Future topics
 * Authorization service - Miruna, Aurash
