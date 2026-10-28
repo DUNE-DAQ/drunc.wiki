@@ -5,12 +5,14 @@ Welcome to `drunc` wiki!
 * Controller - James Pawel Aurash
 * PM (broadly) - Aurash Miruna Emir
 * K8s - Claudia Michal
-* Session Manager - Aurash Miruna Claudia
+* Session Manager - Aurash Miruna Pawel
 * Utilities, other repositories - Emir Pawel Claudia
 * Architecture, Deisgn (pulling branches, testing, discussions) - Aurash, Pawel, James, Marco, Emir
 * Resource Manager - Marco, Pawel, James, Michal
-* gRPC changes (rich error handling) - Miruna, Aurash
+* gRPC(rich error handling) - Miruna, Aurash
 * Testing and maintenance - Emir, James, Pawel
+* Documentation - Pawel
+* Run Control - Emir, Pawel, James
 
 ## Future topics
 * Authorization service - Miruna, Aurash
