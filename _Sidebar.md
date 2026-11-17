@@ -17,6 +17,7 @@
     * [Connectivity service](https://github.com/DUNE-DAQ/drunc/wiki/Connectivity-service)
     * [Operation with Mellanox NIC](https://github.com/DUNE-DAQ/drunc/wiki/OperationWithMellanoxNIC)
     * [Data handling policy](https://github.com/DUNE-DAQ/drunc/wiki/Data-Handling-Policy)
+    * [Unclear logs due to ASCII?](https://github.com/DUNE-DAQ/drunc/wiki/ASCII-logs)
 * Developers
     * [Installing `drunc` as a developer](https://github.com/DUNE-DAQ/drunc/wiki/Developer-install-instructions)
     * [Developer workflow](https://github.com/DUNE-DAQ/drunc/wiki/Developer-workflow)
