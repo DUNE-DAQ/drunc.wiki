@@ -70,5 +70,9 @@ is deprecated and will be removed; use
 ```
 
 In order to make these easier to read, these are the recommended tools to make this easier to read:
- - `less -R <file_path>` - the `-R` option tells `less` to render the ASCII characters correctly.
- - `sed -u 's/\x1b\[[0-9;]*m//g' logfile.log | vim -R -` - this strips out the ASCII characters and allows the user to use `vim` as normal.
+ - `less -R <file_path>` - the `-R` option tells `less` to render the ASCII characters correctly. The following screenshot shows the rendering with this tool.
+<img width="999" height="861" alt="image" src="https://github.com/user-attachments/assets/4539adb2-41a0-4e8c-a395-2b333481b642" />
+
+
+ - `sed -u 's/\x1b\[[0-9;]*m//g' logfile.log | vim -R -` - this strips out the ASCII characters and allows the user to use `vim` as normal. The following screenshot shows the rendering with this tool.
+<img width="1005" height="819" alt="image" src="https://github.com/user-attachments/assets/52d1fc75-221f-4b2a-abcd-64400e042488" />
